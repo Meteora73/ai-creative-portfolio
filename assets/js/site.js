@@ -160,7 +160,12 @@
         event.clientY < bounds.top || event.clientY > bounds.bottom) box.close();
   });
   box.addEventListener("close", () => {
-    boxContent.querySelector("video")?.pause();
+    const video = boxContent.querySelector("video");
+    if (video) {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    }
     boxContent.replaceChildren();
     document.body.classList.remove("dialog-open");
     smooth?.start();
