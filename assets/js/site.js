@@ -46,11 +46,17 @@
     const previous = controls.querySelector('[data-gallery-step="-1"]');
     const next = controls.querySelector('[data-gallery-step="1"]');
     const counter = controls.querySelector(".gallery-count");
+    const rotation = controls.querySelector("[data-gallery-rotation]");
     const announcement = gallery.querySelector(".gallery-announcement");
     let active = -1;
     let scrollFrame = 0;
     let drag;
     let suppressClick = false;
+    let rotating = !reducedMotion.matches;
+    let galleryInView = false;
+    let mouseOverGallery = false;
+    let rotationTimer;
+    let rotationDirection = 1;
 
     function nearestSlide() {
       const left = track.scrollLeft;
@@ -79,8 +85,51 @@
       track.scrollTo({ left: slides[target].offsetLeft, behavior: reducedMotion.matches ? "instant" : "smooth" });
     }
 
-    previous.addEventListener("click", () => scrollToSlide(active - 1));
-    next.addEventListener("click", () => scrollToSlide(active + 1));
+    function planRotation() {
+      clearTimeout(rotationTimer);
+      if (!rotating || !galleryInView || mouseOverGallery || document.hidden || box.open) return;
+      rotationTimer = setTimeout(() => {
+        if (active === 0) rotationDirection = 1;
+        if (active === slides.length - 1) rotationDirection = -1;
+        scrollToSlide(active + rotationDirection);
+        planRotation();
+      }, 4400);
+    }
+
+    function setRotation(enabled) {
+      rotating = enabled;
+      rotation.textContent = enabled ? "暂停轮播" : "开始轮播";
+      announcement.setAttribute("aria-live", enabled ? "off" : "polite");
+      planRotation();
+    }
+
+    function selectManually(index) {
+      setRotation(false);
+      scrollToSlide(index);
+    }
+
+    previous.addEventListener("click", () => selectManually(active - 1));
+    next.addEventListener("click", () => selectManually(active + 1));
+    rotation.addEventListener("click", () => setRotation(!rotating));
+    track.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "mouse") return;
+      mouseOverGallery = true;
+      planRotation();
+    });
+    track.addEventListener("pointerleave", event => {
+      if (event.pointerType !== "mouse") return;
+      mouseOverGallery = false;
+      planRotation();
+    });
+    track.addEventListener("focusin", () => setRotation(false));
+    track.addEventListener("wheel", event => {
+      if (event.deltaX || event.shiftKey) setRotation(false);
+    }, { passive: true });
+    document.addEventListener("visibilitychange", planRotation);
+    reducedMotion.addEventListener("change", event => {
+      rotation.hidden = event.matches;
+      if (event.matches) setRotation(false);
+    });
     track.addEventListener("scroll", () => {
       if (scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => {
@@ -98,10 +147,11 @@
       };
       if (typeof destinations[event.key] !== "number") return;
       event.preventDefault();
-      scrollToSlide(destinations[event.key]);
+      selectManually(destinations[event.key]);
     });
 
     track.addEventListener("pointerdown", event => {
+      setRotation(false);
       if (event.pointerType !== "mouse" || event.button !== 0) return;
       suppressClick = false;
       drag = { id: event.pointerId, start: event.clientX, left: track.scrollLeft, moved: false };
@@ -142,7 +192,14 @@
     }, true);
 
     controls.hidden = false;
+    rotation.hidden = reducedMotion.matches;
+    setRotation(rotating);
     updateActive();
+    const galleryObserver = new IntersectionObserver(([entry]) => {
+      galleryInView = entry.intersectionRatio >= .35;
+      planRotation();
+    }, { threshold: .35 });
+    galleryObserver.observe(track);
   }
 
   const motion = window.gsap;
@@ -168,17 +225,17 @@
       });
     }
 
-    motion.from(".gallery", {
-      clipPath: "inset(0 0 24% 0 round 12px)",
+    motion.from(".gallery-track", {
+      clipPath: "inset(0 14% 0 0)",
       opacity: .60,
       y: 29,
       duration: .88,
       ease: "power3.out",
       clearProps: "clipPath,opacity,transform",
-      scrollTrigger: { trigger: ".gallery", start: "top 88%", once: true }
+      scrollTrigger: { trigger: ".gallery-track", start: "top 88%", once: true }
     });
 
-    for (const group of document.querySelectorAll(".feature-grid, .reel-grid, .project-list")) {
+    for (const group of document.querySelectorAll(".feature-grid, .reel-grid, .project-list, .auto-works")) {
       const projects = [...group.querySelectorAll("[data-project-reveal]")];
       projects.forEach((project, index) => {
         const reveal = motion.timeline({
