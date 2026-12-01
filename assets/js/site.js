@@ -66,8 +66,9 @@
   wallPlay.addEventListener("click", () => {
     if (hostedMedia) {
       const panel = wallPanels[activeWall];
+      if (!panel.dataset.bvid) return;
       wallPlay.dataset.title = panel.querySelector("h3").textContent;
-      openBox(wallPlay, makeBilibiliPlayer(panel.dataset.bvid, wallPlay.dataset.title));
+      openBilibiliBox(wallPlay, panel.dataset.bvid);
       return;
     }
     wallPaused = !wallPaused;
@@ -135,11 +136,14 @@
   let smooth;
   const boxTitle = box.querySelector("#lightbox-title");
   const boxContent = box.querySelector("#lightbox-content");
+  const boxWatch = box.querySelector("#lightbox-watch");
   let boxOpener;
 
-  function openBox(opener, media) {
+  function openBox(opener, media, bvid) {
     boxOpener = opener;
     boxTitle.textContent = opener.dataset.title;
+    boxWatch.hidden = !bvid;
+    if (bvid) boxWatch.href = `https://www.bilibili.com/video/${bvid}/`;
     boxContent.replaceChildren(media);
     box.showModal();
     document.body.classList.add("dialog-open");
@@ -157,6 +161,10 @@
     iframe.allowFullscreen = true;
     iframe.src = url.href;
     return iframe;
+  }
+
+  function openBilibiliBox(opener, bvid) {
+    openBox(opener, makeBilibiliPlayer(bvid, opener.dataset.title), bvid);
   }
 
   box.querySelector(".close-button").addEventListener("click", () => box.close());
@@ -180,7 +188,7 @@
     const preview = button.querySelector("video, img");
     if (hostedMedia) {
       if (button.dataset.bvid) {
-        button.addEventListener("click", () => openBox(button, makeBilibiliPlayer(button.dataset.bvid, button.dataset.title)));
+        button.addEventListener("click", () => openBilibiliBox(button, button.dataset.bvid));
       } else {
         const cover = document.createElement("div");
         cover.className = button.className;

@@ -204,6 +204,8 @@ footer { background: #e8edf8; border-top: 1px solid #d8e0f0; }
 .lightbox::backdrop { background: #0e1527d9; }
 .lightbox-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px 8px 17px; }
 .lightbox h2 { font-size: 1.04rem; line-height: 1.4; }
+.lightbox-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.lightbox-actions a { color: #d0ddff; }
 .close-button { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; padding: 0; border: 1px solid #596988; border-radius: 50%; background: transparent; color: white; font-size: 1.5rem; line-height: 1; }
 .close-button:hover { background: #3c537e; }
 .lightbox-content { display: grid; place-items: center; background: #111522; }
