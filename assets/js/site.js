@@ -153,13 +153,12 @@
     const entrance = motion.timeline({ defaults: { ease: "power3.out" } });
     entrance
       .from(".hero h1 span", { yPercent: 108, duration: .86, clearProps: "transform" })
-      .from(".hero-role, .hero-summary, .primary-link", {
+      .from(".hero-role, .hero-summary, .hero-actions", {
         y: 25, opacity: .28, stagger: .09, duration: .68, clearProps: "opacity,transform"
       }, "-=.62")
-      .from(".profile-ledger", {
-        clipPath: "inset(0 0 24% 0)", y: 24, opacity: .52, duration: .78,
-        clearProps: "clipPath,opacity,transform"
-      }, "-=.64");
+      .from(".hero-note", {
+        y: 19, opacity: .40, stagger: .12, duration: .7, clearProps: "opacity,transform"
+      }, "-=.58");
 
     for (const heading of document.querySelectorAll(".section-head h2, .works-heading h2, .ip-heading")) {
       motion.from(heading, {
@@ -182,15 +181,19 @@
     for (const group of document.querySelectorAll(".feature-grid, .reel-grid, .project-list")) {
       const projects = [...group.querySelectorAll("[data-project-reveal]")];
       projects.forEach((project, index) => {
-        motion.from(project, {
-          y: 47,
-          opacity: .20,
-          delay: group.matches(".project-list") ? 0 : (index % 2) * .17,
-          duration: .83,
-          ease: "power3.out",
-          clearProps: "opacity,transform",
-          scrollTrigger: { trigger: project, start: "top 88%", once: true }
+        const reveal = motion.timeline({
+          delay: group.matches(".project-list") ? 0 : (index % 2) * .13,
+          scrollTrigger: { trigger: project, start: "top 90%", once: true }
         });
+        reveal.from(project, {
+          y: 33, opacity: .43, duration: .76, ease: "power3.out", clearProps: "opacity,transform"
+        }, 0);
+        const media = project.querySelector(".inline-player");
+        if (media) {
+          reveal.from(media, {
+            clipPath: "inset(0 17% 16% 0 round 7px)", duration: .82, ease: "power2.out", clearProps: "clipPath"
+          }, 0);
+        }
       });
     }
   });
