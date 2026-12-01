@@ -150,32 +150,46 @@
   if (!motion || !scrollTrigger) return;
   motion.registerPlugin(scrollTrigger);
   motion.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-    motion.from(".hero h1 span", { yPercent: 104, duration: .68, ease: "power3.out", clearProps: "transform" });
-    motion.to(".hero-scene img", {
-      scale: 1.09,
-      ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
-    });
+    const entrance = motion.timeline({ defaults: { ease: "power3.out" } });
+    entrance
+      .from(".hero h1 span", { yPercent: 108, duration: .86, clearProps: "transform" })
+      .from(".hero-role, .hero-summary, .primary-link", {
+        y: 25, opacity: .28, stagger: .09, duration: .68, clearProps: "opacity,transform"
+      }, "-=.62")
+      .from(".profile-ledger", {
+        clipPath: "inset(0 0 24% 0)", y: 24, opacity: .52, duration: .78,
+        clearProps: "clipPath,opacity,transform"
+      }, "-=.64");
+
+    for (const heading of document.querySelectorAll(".section-head h2, .works-heading h2, .ip-heading")) {
+      motion.from(heading, {
+        y: 28, opacity: .26, duration: .72, ease: "power2.out",
+        clearProps: "opacity,transform",
+        scrollTrigger: { trigger: heading, start: "top 96%", once: true }
+      });
+    }
+
     motion.from(".gallery", {
-      clipPath: "inset(0 0 9% 0 round 12px)",
-      opacity: .76,
-      y: 18,
-      duration: .72,
-      ease: "power2.out",
+      clipPath: "inset(0 0 24% 0 round 12px)",
+      opacity: .60,
+      y: 29,
+      duration: .88,
+      ease: "power3.out",
       clearProps: "clipPath,opacity,transform",
-      scrollTrigger: { trigger: ".gallery", start: "top 89%", once: true }
+      scrollTrigger: { trigger: ".gallery", start: "top 88%", once: true }
     });
+
     for (const group of document.querySelectorAll(".feature-grid, .reel-grid, .project-list")) {
       const projects = [...group.querySelectorAll("[data-project-reveal]")];
       projects.forEach((project, index) => {
         motion.from(project, {
-          y: 24,
-          opacity: .42,
-          delay: group.matches(".project-list") ? 0 : index * .1,
-          duration: .66,
-          ease: "power2.out",
+          y: 47,
+          opacity: .20,
+          delay: group.matches(".project-list") ? 0 : (index % 2) * .17,
+          duration: .83,
+          ease: "power3.out",
           clearProps: "opacity,transform",
-          scrollTrigger: { trigger: project, start: "top 91%", once: true }
+          scrollTrigger: { trigger: project, start: "top 88%", once: true }
         });
       });
     }

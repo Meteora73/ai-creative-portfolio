@@ -30,3 +30,12 @@
   src: url(../fonts/InstrumentSerif-normal-400.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(NotoSerifSC-headings-600.woff2) format('woff2');
+  unicode-range: U+4e0e, U+4ed6, U+4f5c, U+5176-5177, U+521b, U+529b, U+52a8, U+5386, U+539f, U+53d1, U+541b, U+54c1, U+58c1, U+5de5, U+5f00, U+6001, U+6280, U+62c9, U+77ed, U+7c73, U+7cbe, U+7cfb, U+7eb8, U+7ecf, U+8054, U+80fd, U+89c6, U+8fea, U+9009, U+95ee, U+9891;
+}
