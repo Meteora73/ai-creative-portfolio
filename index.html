@@ -36,9 +36,9 @@
         </div>
       </div>
       <div class="hero-proof" aria-label="代表成果">
-        <a href="#phoebe-meme-1" class="proof">
-          <strong>70.9<span> 万</span></strong>
-          <span>菲比表情包模仿 第一期<small>抖音播放</small></span>
+        <a href="#vr-headsets" class="proof">
+          <strong>17.7<span> 万</span></strong>
+          <span>全球五大顶级 VR 头显<small>抖音播放</small></span>
         </a>
         <a href="#about" class="proof">
           <strong>20<span> 余期</span></strong>
@@ -55,10 +55,11 @@
       <div class="feature-grid">
         <article class="feature-card" id="marisa-wallpaper">
           <h3 class="feature-title">魔理沙飞行壁纸</h3>
-          <button type="button" class="feature-media" data-bvid="BV12QTb61EP5" data-title="魔理沙飞行壁纸" aria-label="播放魔理沙飞行壁纸的 B 站发布版">
+          <div class="inline-player">
             <img src="assets/img/marisa-loop.webp" alt="魔理沙骑着扫帚高速飞过草地和山谷" width="1280" height="720" fetchpriority="high">
-            <span class="media-label"><i class="triangle" aria-hidden="true"></i> 播放 B 站版</span>
-          </button>
+            <iframe src="https://player.bilibili.com/player.html?bvid=BV12QTb61EP5&amp;autoplay=0&amp;danmaku=0"
+                    title="魔理沙飞行壁纸 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+          </div>
           <div class="card-copy">
             <p>用 HappyHorse 1.1 生成高速穿梭的镜头，后期处理循环接缝和画面清晰度。</p>
             <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>HappyHorse 1.1</li><li>循环接缝处理</li><li>超分修复</li></ul>
@@ -67,14 +68,18 @@
         </article>
         <article class="feature-card" id="phoebe-wallpaper">
           <h3 class="feature-title">菲比飞行壁纸</h3>
-          <button type="button" class="feature-media" data-bvid="BV1WVTB6YErd" data-title="菲比飞行壁纸" aria-label="播放菲比飞行壁纸的 B 站发布版">
+          <div class="inline-player">
             <img src="assets/img/phoebe-loop.webp" alt="菲比在蓝天与云层间穿梭飞行" width="1600" height="900">
-            <span class="media-label"><i class="triangle" aria-hidden="true"></i> 播放视频</span>
-          </button>
+            <iframe src="https://player.bilibili.com/player.html?bvid=BV1WVTB6YErd&amp;autoplay=0&amp;danmaku=0"
+                    title="菲比飞行壁纸 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+          </div>
           <div class="card-copy">
             <p>用 Seedance 2.0 生成穿云飞行的镜头，完成无缝循环处理并上架创意工坊。</p>
             <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>Seedance 2.0</li><li>无缝循环</li><li>Wallpaper Engine</li></ul>
-            <a class="quiet-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3755791346" target="_blank" rel="noopener">在 Steam 创意工坊查看</a>
+            <div class="media-links">
+              <a class="quiet-link" href="https://www.bilibili.com/video/BV1WVTB6YErd/" target="_blank" rel="noopener">在 B 站观看</a>
+              <a class="quiet-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3755791346" target="_blank" rel="noopener">在 Steam 创意工坊查看</a>
+            </div>
           </div>
         </article>
       </div>
@@ -83,54 +88,77 @@
     <section class="section shell" id="shorts" aria-labelledby="shorts-title">
       <div class="section-head">
         <div><p class="eyebrow"><span class="label-line"></span>发布作品</p><h2 id="shorts-title">高播放短视频</h2></div>
-        <p>抖音播放量为创作者记录。B 站数据截至 2026 年 12 月 2 日。</p>
+        <p>抖音播放量来自创作者后台。B 站数据截至 2026 年 12 月 2 日。</p>
       </div>
       <div class="reel-grid">
-        <article class="reel-card" id="phoebe-meme-1">
-          <button type="button" class="reel-media reel-vertical" data-bvid="BV1yu6qBVE4C" data-title="菲比表情包模仿 第一期" aria-label="播放菲比表情包模仿 第一期的 B 站版">
-            <img src="assets/img/meme-1.webp" alt="菲比表情包模仿第一期的动画画面" width="720" height="1280" loading="lazy">
-            <span class="media-label"><i class="triangle" aria-hidden="true"></i> 播放 B 站版</span>
-          </button>
+        <article class="reel-card" id="vr-headsets">
+          <div class="inline-player">
+            <img src="assets/img/vr-headsets-cover.jpg" alt="五款 VR 头显与视频标题" width="1920" height="1080" loading="lazy">
+            <iframe src="https://player.bilibili.com/player.html?bvid=BV1rV3B6MEnv&amp;autoplay=0&amp;danmaku=0"
+                    title="全球五大顶级 VR 头显 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+          </div>
           <div class="card-copy">
-            <p class="reel-stat">抖音 70.9 万 · B 站 19.5 万播放</p>
-            <h3>菲比表情包模仿 第一期</h3>
-            <p>把网络表情包改编成角色动画，剪成一组连续的竖屏片段。</p>
-            <ul class="chain" aria-label="制作类型与平台"><li>3D 角色动画</li><li>竖屏剪辑</li><li>B 站</li></ul>
+            <p class="reel-stat">抖音 17.7 万播放 · B 站 1.2 万播放</p>
+            <h3>盘点全球五大顶级 VR 头显</h3>
+            <p>用 87 秒介绍五款 VR 头显，把产品画面和要点剪成一条数码盘点。</p>
+            <ul class="chain" aria-label="制作类型与平台"><li>数码选题</li><li>盘点剪辑</li><li>抖音</li><li>B 站</li></ul>
+            <a class="quiet-link" href="https://www.bilibili.com/video/BV1rV3B6MEnv/" target="_blank" rel="noopener">在 B 站观看</a>
           </div>
         </article>
         <article class="reel-card" id="film">
-          <button type="button" class="reel-media" data-bvid="BV12QTb61EP5" data-title="达成成就：天空即为极限" aria-label="播放达成成就：天空即为极限">
+          <div class="inline-player">
             <img src="assets/img/sky-cover.webp" alt="魔理沙低空掠过山谷" width="1280" height="720" loading="lazy">
-            <span class="media-label"><i class="triangle" aria-hidden="true"></i> 播放</span>
-          </button>
+            <iframe src="https://player.bilibili.com/player.html?bvid=BV12QTb61EP5&amp;autoplay=0&amp;danmaku=0"
+                    title="达成成就：天空即为极限 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+          </div>
           <div class="card-copy">
             <p class="reel-stat">B 站 50.3 万播放</p>
             <h3>达成成就：天空即为极限</h3>
             <p>即梦未能生成所需镜头，改用 HappyHorse 1.1 完成魔理沙的高速飞行画面。</p>
             <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>HappyHorse 1.1</li><li>剪辑</li></ul>
-          </div>
-        </article>
-        <article class="reel-card">
-          <button type="button" class="reel-media reel-vertical" data-bvid="BV1AmFVzZEUj" data-title="菲比表情包模仿 第二期" aria-label="播放菲比表情包模仿 第二期">
-            <img src="assets/img/meme-2.webp" alt="菲比表情包模仿第二期的动画画面" width="720" height="1280" loading="lazy">
-            <span class="media-label"><i class="triangle" aria-hidden="true"></i> 播放</span>
-          </button>
-          <div class="card-copy">
-            <p class="reel-stat">B 站 4.2 万播放</p>
-            <h3>菲比表情包模仿 第二期</h3>
-            <p>沿用系列形式，继续制作和发布竖屏角色动画。</p>
-            <ul class="chain" aria-label="制作类型与平台"><li>3D 角色动画</li><li>竖屏剪辑</li><li>B 站</li></ul>
+            <a class="quiet-link" href="https://www.bilibili.com/video/BV12QTb61EP5/" target="_blank" rel="noopener">在 B 站观看</a>
           </div>
         </article>
       </div>
       <details class="more-work">
         <summary>更多影像作品</summary>
         <div class="more-grid">
-          <button type="button" data-bvid="BV17cTZ6VEvy" data-title="弗糯糯海底坠落"><img src="assets/img/fronoru-loop.webp" alt="" width="1280" height="720" loading="lazy"><strong>弗糯糯海底坠落</strong><span>GPT Image 2 · Seedance 2.0 · 循环处理</span></button>
-          <button type="button" data-bvid="BV1ZsZjBpESA" data-title="菲比表情包模仿 第三期"><img src="assets/img/meme-3.webp" alt="" width="720" height="1280" loading="lazy"><strong>菲比表情包模仿 第三期</strong><span>3D 角色动画 · 竖屏剪辑</span></button>
-          <button type="button" data-bvid="BV1NT6qByEYF" data-title="菲比仿拍"><img src="assets/img/fangpai.webp" alt="" width="720" height="1280" loading="lazy"><strong>菲比仿拍</strong><span>3D 角色动画 · 竖屏剪辑</span></button>
-          <button type="button" data-bvid="BV1ydF6zTEMZ" data-title="修女素食餐厅"><img src="assets/img/nun.webp" alt="" width="720" height="1280" loading="lazy"><strong>修女素食餐厅</strong><span>3D 角色动画 · 竖屏剪辑</span></button>
-          <button type="button" data-image="touhou" data-title="东方角色表情包混剪"><img src="assets/img/touhou.webp" alt="" width="720" height="1280" loading="lazy"><strong>东方角色表情包混剪</strong><span>GPT Image 2 · 混剪 · 封面</span></button>
+          <article class="more-card">
+            <div class="inline-player">
+              <img src="assets/img/fronoru-loop.webp" alt="" loading="lazy">
+              <iframe src="https://player.bilibili.com/player.html?bvid=BV17cTZ6VEvy&amp;autoplay=0&amp;danmaku=0"
+                      title="弗糯糯海底坠落 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="more-copy"><h3>弗糯糯海底坠落</h3><p>GPT Image 2 · Seedance 2.0 · 循环处理</p>
+              <a class="quiet-link" href="https://www.bilibili.com/video/BV17cTZ6VEvy/" target="_blank" rel="noopener" aria-label="在 B 站观看弗糯糯海底坠落">在 B 站观看</a>
+            </div>
+          </article>
+          <article class="more-card">
+            <div class="inline-player">
+              <img src="assets/img/fangpai.webp" alt="" loading="lazy">
+              <iframe src="https://player.bilibili.com/player.html?bvid=BV1NT6qByEYF&amp;autoplay=0&amp;danmaku=0"
+                      title="菲比仿拍 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="more-copy"><h3>菲比仿拍</h3><p>3D 角色动画 · 竖屏剪辑</p>
+              <a class="quiet-link" href="https://www.bilibili.com/video/BV1NT6qByEYF/" target="_blank" rel="noopener" aria-label="在 B 站观看菲比仿拍">在 B 站观看</a>
+            </div>
+          </article>
+          <article class="more-card">
+            <div class="inline-player">
+              <img src="assets/img/nun.webp" alt="" loading="lazy">
+              <iframe src="https://player.bilibili.com/player.html?bvid=BV1ydF6zTEMZ&amp;autoplay=0&amp;danmaku=0"
+                      title="修女素食餐厅 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="more-copy"><h3>修女素食餐厅</h3><p>3D 角色动画 · 竖屏剪辑</p>
+              <a class="quiet-link" href="https://www.bilibili.com/video/BV1ydF6zTEMZ/" target="_blank" rel="noopener" aria-label="在 B 站观看修女素食餐厅">在 B 站观看</a>
+            </div>
+          </article>
+          <article class="more-card">
+            <button type="button" class="more-cover" data-image="touhou" data-title="东方角色表情包混剪" aria-label="查看东方角色表情包混剪封面">
+              <img src="assets/img/touhou.webp" alt="" width="720" height="1280" loading="lazy">
+            </button>
+            <div class="more-copy"><h3>东方角色表情包混剪</h3><p>GPT Image 2 · 混剪 · 封面</p></div>
+          </article>
         </div>
       </details>
     </section>
@@ -263,10 +291,7 @@
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-top">
       <h2 id="lightbox-title"></h2>
-      <div class="lightbox-actions">
-        <a class="quiet-link" id="lightbox-watch" target="_blank" rel="noopener" hidden>在 B 站观看</a>
-        <button type="button" class="close-button" aria-label="关闭" autofocus>×</button>
-      </div>
+      <button type="button" class="close-button" aria-label="关闭" autofocus>×</button>
     </div>
     <div class="lightbox-content" id="lightbox-content"></div>
   </dialog>

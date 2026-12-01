@@ -4,29 +4,14 @@
   const box = document.querySelector("#lightbox");
   const boxTitle = box.querySelector("#lightbox-title");
   const boxContent = box.querySelector("#lightbox-content");
-  const boxWatch = box.querySelector("#lightbox-watch");
   let boxOpener;
 
-  function openBox(opener, media, bvid) {
+  function openBox(opener, media) {
     boxOpener = opener;
     boxTitle.textContent = opener.dataset.title;
-    boxWatch.hidden = !bvid;
-    if (bvid) boxWatch.href = `https://www.bilibili.com/video/${bvid}/`;
     boxContent.replaceChildren(media);
     box.showModal();
     document.body.classList.add("dialog-open");
-  }
-
-  function makeBilibiliPlayer(bvid, title) {
-    const iframe = document.createElement("iframe");
-    const url = new URL("https://player.bilibili.com/player.html");
-    url.searchParams.set("bvid", bvid);
-    url.searchParams.set("autoplay", "0");
-    iframe.title = `B 站播放器 · ${title}`;
-    iframe.allow = "autoplay; fullscreen; picture-in-picture";
-    iframe.allowFullscreen = true;
-    iframe.src = url.href;
-    return iframe;
   }
 
   box.querySelector(".close-button").addEventListener("click", () => box.close());
@@ -41,13 +26,6 @@
     document.body.classList.remove("dialog-open");
     boxOpener?.focus({ preventScroll: true });
   });
-
-  for (const button of document.querySelectorAll("button[data-bvid]")) {
-    button.addEventListener("click", () => {
-      const { bvid, title } = button.dataset;
-      openBox(button, makeBilibiliPlayer(bvid, title), bvid);
-    });
-  }
 
   for (const button of document.querySelectorAll("button[data-image]")) {
     button.addEventListener("click", () => {
