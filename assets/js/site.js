@@ -36,41 +36,148 @@
     });
   }
 
-  const compare = document.querySelector("#compare-range");
-  function paintCompare() {
-    compare.parentElement.style.setProperty("--split", `${compare.value}%`);
-    compare.setAttribute("aria-valuetext", `${compare.value}% 彩色`);
+  const tracks = document.querySelectorAll(".gallery-track");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const track of tracks) {
+    const gallery = track.closest(".gallery");
+    const slides = [...track.querySelectorAll(".gallery-slide")];
+    const controls = gallery.querySelector(".gallery-controls");
+    const previous = controls.querySelector('[data-gallery-step="-1"]');
+    const next = controls.querySelector('[data-gallery-step="1"]');
+    const counter = controls.querySelector(".gallery-count");
+    const announcement = gallery.querySelector(".gallery-announcement");
+    let active = -1;
+    let scrollFrame = 0;
+    let drag;
+    let suppressClick = false;
+
+    function nearestSlide() {
+      const left = track.scrollLeft;
+      return slides.reduce((nearest, slide, index) => {
+        const distance = Math.abs(slide.offsetLeft - left);
+        return distance < Math.abs(slides[nearest].offsetLeft - left) ? index : nearest;
+      }, 0);
+    }
+
+    function updateActive() {
+      const index = nearestSlide();
+      if (active === index) return;
+      slides[active]?.removeAttribute("data-active");
+      active = index;
+      slides[active].setAttribute("data-active", "");
+      previous.disabled = active === 0;
+      next.disabled = active === slides.length - 1;
+      const position = String(active + 1).padStart(2, "0");
+      counter.textContent = `${position} / ${slides.length}`;
+      const caption = slides[active].querySelector("figcaption strong").textContent;
+      announcement.textContent = `第 ${active + 1} 张，共 ${slides.length} 张，${caption}`;
+    }
+
+    function scrollToSlide(index) {
+      const target = Math.max(0, Math.min(slides.length - 1, index));
+      track.scrollTo({ left: slides[target].offsetLeft, behavior: reducedMotion.matches ? "instant" : "smooth" });
+    }
+
+    previous.addEventListener("click", () => scrollToSlide(active - 1));
+    next.addEventListener("click", () => scrollToSlide(active + 1));
+    track.addEventListener("scroll", () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        updateActive();
+      });
+    }, { passive: true });
+    track.addEventListener("keydown", event => {
+      if (event.target !== track) return;
+      const destinations = {
+        ArrowLeft: active - 1,
+        ArrowRight: active + 1,
+        Home: 0,
+        End: slides.length - 1
+      };
+      if (typeof destinations[event.key] !== "number") return;
+      event.preventDefault();
+      scrollToSlide(destinations[event.key]);
+    });
+
+    track.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      suppressClick = false;
+      drag = { id: event.pointerId, start: event.clientX, left: track.scrollLeft, moved: false };
+    });
+    track.addEventListener("pointermove", event => {
+      if (drag?.id !== event.pointerId) return;
+      const distance = event.clientX - drag.start;
+      if (!drag.moved && Math.abs(distance) < 7) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        track.setPointerCapture(event.pointerId);
+        track.classList.add("is-dragging");
+      }
+      track.scrollLeft = drag.left - distance;
+    });
+
+    function finishDrag(event) {
+      if (drag?.id !== event.pointerId) return;
+      const moved = drag.moved;
+      drag = undefined;
+      if (!moved) return;
+      const destination = nearestSlide();
+      track.classList.remove("is-dragging");
+      scrollToSlide(destination);
+      suppressClick = true;
+    }
+    track.addEventListener("pointerup", finishDrag);
+    track.addEventListener("pointercancel", finishDrag);
+    track.addEventListener("lostpointercapture", finishDrag);
+    track.addEventListener("pointerleave", () => {
+      if (!drag?.moved) drag = undefined;
+    });
+    track.addEventListener("click", event => {
+      if (!suppressClick || event.detail === 0) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+
+    controls.hidden = false;
+    updateActive();
   }
-  compare.addEventListener("input", paintCompare);
-  paintCompare();
 
-  const routines = [
-    { until: 6, activity: "已经睡着了", lines: ["「嘘，灯留一盏就好。」", "「被子给我留一半。」", "「有话明早再说也行。」"] },
-    { until: 9, activity: "在客厅吃早餐", lines: ["「先吃点东西，再开始忙。」", "「窗边的位子给你留着呢。」", "「你想喝热的还是凉的？」"] },
-    { until: 12, activity: "在窗边读书", lines: ["「这一页看完就陪你。」", "「阳光刚好照到书角。」", "「这本我给你也留了个书签。」"] },
-    { until: 14, activity: "在客厅休息", lines: ["「坐一会儿吧，我给你留了位置。」", "「午饭吃过了？那就歇两分钟。」", "「靠垫在沙发右边，要的话自己拿。」"] },
-    { until: 17, activity: "在咖啡店打工", lines: ["「这杯算我请，下次你来帮忙。」", "「我今天记住了好几个客人的口味。」", "「等我把这一单做完。」"] },
-    { until: 19, activity: "在外滩散步", lines: ["「再走几步，江面就看得见了。」", "「风有点大，要回去拿外套吗？」", "「别赶路，我想等灯亮一下。」"] },
-    { until: 22, activity: "在迪士尼看夜景", lines: ["「城堡的灯亮了，往这边看。」", "「夜里人少一点，正好慢慢走。」", "「我想在这里再站一会儿。」"] },
-    { until: 24, activity: "在客厅读睡前故事", lines: ["「再念一页，今天就读到这儿。」", "「早点睡，明天醒了再一起出门。」", "「晚安。窗帘我来拉。」"] }
-  ];
-  const clock = document.querySelector("#local-clock");
-  const activity = document.querySelector("#midila-activity");
-  const quote = document.querySelector("#midila-quote");
-  const clockFormat = new Intl.DateTimeFormat("zh-CN", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-
-  function updateClock() {
-    const now = new Date();
-    const routine = routines.find(item => now.getHours() < item.until);
-    clock.textContent = clockFormat.format(now);
-    clock.dateTime = clock.textContent;
-    activity.textContent = routine.activity;
-    quote.textContent = routine.lines[(now.getDate() + now.getHours()) % routine.lines.length];
-  }
-  updateClock();
-  setInterval(updateClock, 15000);
-
-  window.gsap?.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.from(".hero-line > span", { yPercent: 105, duration: .64, ease: "power3.out", clearProps: "transform" });
+  const motion = window.gsap;
+  const scrollTrigger = window.ScrollTrigger;
+  if (!motion || !scrollTrigger) return;
+  motion.registerPlugin(scrollTrigger);
+  motion.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    motion.from(".hero h1 span", { yPercent: 104, duration: .68, ease: "power3.out", clearProps: "transform" });
+    motion.to(".hero-scene img", {
+      scale: 1.09,
+      ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+    });
+    motion.from(".gallery", {
+      clipPath: "inset(0 0 9% 0 round 12px)",
+      opacity: .76,
+      y: 18,
+      duration: .72,
+      ease: "power2.out",
+      clearProps: "clipPath,opacity,transform",
+      scrollTrigger: { trigger: ".gallery", start: "top 89%", once: true }
+    });
+    for (const group of document.querySelectorAll(".feature-grid, .reel-grid, .project-list")) {
+      const projects = [...group.querySelectorAll("[data-project-reveal]")];
+      projects.forEach((project, index) => {
+        motion.from(project, {
+          y: 24,
+          opacity: .42,
+          delay: group.matches(".project-list") ? 0 : index * .1,
+          duration: .66,
+          ease: "power2.out",
+          clearProps: "opacity,transform",
+          scrollTrigger: { trigger: project, start: "top 91%", once: true }
+        });
+      });
+    }
   });
 })();

@@ -4,56 +4,190 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="问君的 AI 视频制作作品集，展示飞行动态壁纸、短视频、剪辑经历与制作工具。">
-  <meta name="theme-color" content="#f5f6fa">
-  <title>问君 · AI 视频制作作品集</title>
+  <meta name="description" content="问君的个人作品集，包含 AI 视频、动态壁纸，以及围绕原创 IP 米迪拉开发的软件和游戏。">
+  <meta name="theme-color" content="#f3f3f8">
+  <title>问君｜AI 视频制作与原创 IP 开发</title>
   <link rel="icon" href="assets/img/midila-avatar.webp" type="image/webp">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="assets/js/site.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="masthead" id="top">
-    <div class="shell mast-inner">
-      <a class="identity" href="#top" aria-label="问君作品集首页"><span class="mark" aria-hidden="true">问</span>问君</a>
+    <div class="mast-inner shell">
+      <a class="identity" href="#top" aria-label="问君作品集首页">问君</a>
       <nav aria-label="主导航">
-        <a href="#works">作品</a><a href="#tools">技能</a><a href="#about">关于我</a>
+        <a href="#about">关于我</a><a href="#tools">能力</a><a href="#works">作品</a>
       </nav>
-      <a class="nav-contact" href="#contact">联系</a>
+      <a class="nav-contact" href="#contact">联系我</a>
     </div>
   </header>
+
   <main id="main">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div>
-        <p class="eyebrow"><span class="label-line"></span>问君<span class="hero-dot"></span>湖南长沙</p>
-        <h1 id="hero-title"><span class="hero-line"><span>AI 视频制作</span></span></h1>
-        <p class="hero-summary">我能独立完成选题、分镜、AI 素材制作、剪辑与发布，也有电视节目拍摄和剪辑经验。</p>
-        <div class="hero-actions">
-          <a class="pill pill-primary" href="#works">看代表作品</a>
-          <a class="quiet-link" href="#tools">查看技能与工具</a>
-        </div>
+    <section class="hero" id="about" aria-labelledby="hero-title">
+      <div class="hero-scene" aria-hidden="true">
+        <img src="assets/img/midila-2.webp" width="600" height="800" fetchpriority="high" alt="">
       </div>
-      <div class="hero-proof" aria-label="代表成果">
-        <a href="#vr-headsets" class="proof">
-          <strong>17.7<span> 万</span></strong>
-          <span>全球五大顶级 VR 头显<small>抖音播放</small></span>
-        </a>
-        <a href="#about" class="proof">
-          <strong>20<span> 余期</span></strong>
-          <span>电视端汽车节目<small>正片剪辑</small></span>
-        </a>
+      <div class="hero-inner shell">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span>问君</span></h1>
+          <p class="hero-role">AI 视频制作与原创 IP 开发</p>
+          <p class="hero-summary">我在湖南长沙，做 AI 影像和短视频剪辑，也用 AI 编程为自己的原创角色开发软件和游戏。</p>
+          <a class="primary-link" href="#works">查看作品</a>
+        </div>
       </div>
     </section>
 
-    <section class="section shell featured" id="works" aria-labelledby="works-title">
+    <section class="section shell skills-section" id="tools" aria-labelledby="tools-title">
+      <div class="skills-layout">
+        <div class="skills-intro">
+          <h2 id="tools-title">能力与工具</h2>
+          <p>独立完成选题、制作、剪辑和发布。曾参与外景拍摄与航拍，剪辑过 <strong>20 余期</strong> 电视端汽车节目。</p>
+        </div>
+        <dl class="skill-list">
+          <div class="skill-row">
+            <dt>生图与画面处理</dt>
+            <dd><p>制作角色与场景参考图，修图、抠图和画质修复。</p><p class="skill-tools">GPT Image 2、Z-Image-Turbo、Moss、Photoshop</p></dd>
+          </div>
+          <div class="skill-row">
+            <dt>视频生成与分镜</dt>
+            <dd><p>把参考图和分镜做成镜头，保持角色一致并控制镜头运动。</p><p class="skill-tools">Seedance 2.0、MiniMax H3、HappyHorse 1.1</p></dd>
+          </div>
+          <div class="skill-row">
+            <dt>剪辑与内容发布</dt>
+            <dd><p>做剪辑、声音、字幕与封面，在抖音和 B 站发布并复盘数据。</p><p class="skill-tools">Premiere Pro、剪映</p></dd>
+          </div>
+          <div class="skill-row">
+            <dt>AI 辅助编程</dt>
+            <dd><p>开发可试玩的应用，搭建本地 AI 流程，用脚本减少重复操作。</p><p class="skill-tools">Codex、DSH</p></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="works-band" id="works" aria-labelledby="works-title">
+      <div class="shell works-inner">
+        <header class="works-heading">
+          <h2 id="works-title">精选作品</h2>
+        </header>
+        <article class="ip-project" id="apps" aria-labelledby="apps-title">
+          <div class="ip-heading">
+            <div>
+              <p class="ip-category">原创 IP</p>
+              <h3 id="apps-title">米迪拉</h3>
+            </div>
+            <p>我用 AI 编程为原创角色米迪拉开发系列软件和游戏，已发布陪伴养成与工作伴侣。</p>
+          </div>
+
+          <div class="ip-layout">
+            <div class="ip-releases">
+              <section class="ip-release" aria-labelledby="passport-title">
+                <p class="release-platform">FoloToy AI Passport</p>
+                <h4 id="passport-title">米迪拉陪伴养成</h4>
+                <p>到不同地点与角色对话、打工、玩小游戏。对话会随着时间、地点和亲密度改变。</p>
+                <div class="release-links">
+                  <a href="https://apsimulator.folotoy.cn/?play=1020" target="_blank" rel="noopener">在线试玩</a>
+                  <a href="https://ai-passport.folotoy.cn/plays/1020/" target="_blank" rel="noopener">玩法详情</a>
+                </div>
+              </section>
+              <section class="ip-release" aria-labelledby="ink-title">
+                <p class="release-platform">阅星曈 InkApp</p>
+                <h4 id="ink-title">米迪拉工作伴侣</h4>
+                <p>在米迪拉的陪伴下查看天气时钟、使用番茄钟，或在休息时和她聊几句。</p>
+                <div class="release-links">
+                  <a href="https://xtapp-ai.xteink.cn/443-mi-di-la-gong-zuo-ban-lv" target="_blank" rel="noopener">查看应用</a>
+                </div>
+              </section>
+            </div>
+
+            <section class="gallery" aria-labelledby="gallery-title">
+              <div class="gallery-toolbar">
+                <h4 id="gallery-title">应用实机截图</h4>
+                <div class="gallery-controls" hidden>
+                  <span class="gallery-count" aria-hidden="true">01 / 10</span>
+                  <button type="button" data-gallery-step="-1" aria-label="上一张截图" aria-controls="app-screenshots" disabled><i aria-hidden="true"></i></button>
+                  <button type="button" data-gallery-step="1" aria-label="下一张截图" aria-controls="app-screenshots"><i aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <p class="visually-hidden gallery-announcement" role="status"></p>
+              <div class="gallery-track" id="app-screenshots" tabindex="0" role="region" aria-label="左右滑动浏览米迪拉的应用实机截图">
+                <figure class="gallery-slide" data-active>
+                  <button type="button" data-image="midila-1" data-title="客厅陪伴" aria-label="放大客厅陪伴截图">
+                    <img src="assets/img/midila-1.webp" alt="" width="600" height="800" loading="lazy" draggable="false">
+                  </button>
+                  <figcaption><strong>客厅陪伴</strong><small>陪伴养成</small></figcaption>
+                </figure>
+                <figure class="gallery-slide">
+                  <button type="button" data-image="midila-2" data-title="迪士尼夜游" aria-label="放大迪士尼夜游截图">
+                    <img src="assets/img/midila-2.webp" alt="" width="600" height="800" loading="lazy" draggable="false">
+                  </button>
+                  <figcaption><strong>迪士尼夜游</strong><small>陪伴养成</small></figcaption>
+                </figure>
+                <figure class="gallery-slide">
+                  <button type="button" data-image="midila-3" data-title="星巴克打工" aria-label="放大星巴克打工截图">
+                    <img src="assets/img/midila-3.webp" alt="" width="600" height="800" loading="lazy" draggable="false">
+                  </button>
+                  <figcaption><strong>星巴克打工</strong><small>陪伴养成</small></figcaption>
+                </figure>
+                <figure class="gallery-slide">
+                  <button type="button" data-image="midila-4" data-title="联机拔河" aria-label="放大联机拔河截图">
+                    <img src="assets/img/midila-4.webp" alt="" width="600" height="800" loading="lazy" draggable="false">
+                  </button>
+                  <figcaption><strong>联机拔河</strong><small>陪伴养成</small></figcaption>
+                </figure>
+                <figure class="gallery-slide">
+                  <button type="button" data-image="eink-1" data-title="天气时钟" aria-label="放大天气时钟截图">
+                    <img src="assets/img/eink-1.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
+                  </button>
+                  <figcaption><strong>天气时钟</strong><small>工作伴侣</small></figcaption>
+                </figure>
+                <figure class="gallery-slide">
+                  <button type="button" data-image="eink-2" data-title="锁屏夜景" aria-label="放大锁屏夜景截图">
+                    <img src="assets/img/eink-2.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
+                  </button>
+                  <figcaption><strong>锁屏夜景</strong><small>工作伴侣</small></figcaption>
+                </figure>
+                <figure class="gallery-slide">
+                  <button type="button" data-image="eink-3" data-title="番茄钟" aria-label="放大番茄钟截图">
+                    <img src="assets/img/eink-3.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
+                  </button>
+                  <figcaption><strong>番茄钟</strong><small>工作伴侣</small></figcaption>
+                </figure>
+                <figure class="gallery-slide">
+                  <button type="button" data-image="eink-4" data-title="公园聊天" aria-label="放大公园聊天截图">
+                    <img src="assets/img/eink-4.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
+                  </button>
+                  <figcaption><strong>公园聊天</strong><small>工作伴侣</small></figcaption>
+                </figure>
+                <figure class="gallery-slide">
+                  <button type="button" data-image="eink-5" data-title="商场进食" aria-label="放大商场进食截图">
+                    <img src="assets/img/eink-5.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
+                  </button>
+                  <figcaption><strong>商场进食</strong><small>工作伴侣</small></figcaption>
+                </figure>
+                <figure class="gallery-slide">
+                  <button type="button" data-image="eink-6" data-title="喂食菜单" aria-label="放大喂食菜单截图">
+                    <img src="assets/img/eink-6.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
+                  </button>
+                  <figcaption><strong>喂食菜单</strong><small>工作伴侣</small></figcaption>
+                </figure>
+              </div>
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="wallpapers" aria-labelledby="wallpapers-title">
       <div class="section-head">
-        <div><p class="eyebrow"><span class="label-line"></span>代表作品</p><h2 id="works-title">从飞行镜头到动态壁纸</h2></div>
+        <h2 id="wallpapers-title">AI 动态壁纸</h2>
         <p>生成构图和镜头，处理循环接缝，再做超分修复，交付可循环使用的桌面壁纸。</p>
       </div>
       <div class="feature-grid">
-        <article class="feature-card" id="marisa-wallpaper">
+        <article class="feature-card" data-project-reveal id="marisa-wallpaper">
           <h3 class="feature-title">魔理沙飞行壁纸</h3>
           <div class="inline-player">
             <img src="assets/img/marisa-loop.webp" alt="魔理沙骑着扫帚高速飞过草地和山谷" width="1280" height="720" fetchpriority="high">
@@ -66,7 +200,7 @@
             <a class="quiet-link" href="https://www.bilibili.com/video/BV12QTb61EP5/" target="_blank" rel="noopener">在 B 站观看</a>
           </div>
         </article>
-        <article class="feature-card" id="phoebe-wallpaper">
+        <article class="feature-card" data-project-reveal id="phoebe-wallpaper">
           <h3 class="feature-title">菲比飞行壁纸</h3>
           <div class="inline-player">
             <img src="assets/img/phoebe-loop.webp" alt="菲比在蓝天与云层间穿梭飞行" width="1600" height="900">
@@ -87,11 +221,11 @@
 
     <section class="section shell" id="shorts" aria-labelledby="shorts-title">
       <div class="section-head">
-        <div><p class="eyebrow"><span class="label-line"></span>发布作品</p><h2 id="shorts-title">高播放短视频</h2></div>
+        <h2 id="shorts-title">短视频</h2>
         <p>抖音播放量来自创作者后台。B 站数据截至 2026 年 12 月 2 日。</p>
       </div>
       <div class="reel-grid">
-        <article class="reel-card" id="vr-headsets">
+        <article class="reel-card" data-project-reveal id="vr-headsets">
           <div class="inline-player">
             <img src="assets/img/vr-headsets-cover.jpg" alt="五款 VR 头显与视频标题" width="1920" height="1080" loading="lazy">
             <iframe src="https://player.bilibili.com/player.html?bvid=BV1rV3B6MEnv&amp;autoplay=0&amp;danmaku=0"
@@ -105,7 +239,7 @@
             <a class="quiet-link" href="https://www.bilibili.com/video/BV1rV3B6MEnv/" target="_blank" rel="noopener">在 B 站观看</a>
           </div>
         </article>
-        <article class="reel-card" id="phoebe-meme-1">
+        <article class="reel-card" data-project-reveal id="phoebe-meme-1">
           <div class="inline-player vertical-player">
             <img src="assets/img/meme-1.webp" alt="菲比表情包模仿第一期的动画画面" width="720" height="1280" loading="lazy">
             <iframe src="https://player.bilibili.com/player.html?bvid=BV1yu6qBVE4C&amp;autoplay=0&amp;danmaku=0"
@@ -119,7 +253,7 @@
             <a class="quiet-link" href="https://www.bilibili.com/video/BV1yu6qBVE4C/" target="_blank" rel="noopener">在 B 站观看</a>
           </div>
         </article>
-        <article class="reel-card" id="film">
+        <article class="reel-card" data-project-reveal id="film">
           <div class="inline-player">
             <img src="assets/img/sky-cover.webp" alt="魔理沙低空掠过山谷" width="1280" height="720" loading="lazy">
             <iframe src="https://player.bilibili.com/player.html?bvid=BV12QTb61EP5&amp;autoplay=0&amp;danmaku=0"
@@ -177,129 +311,22 @@
       </details>
     </section>
 
-    <section class="section shell" id="tools" aria-labelledby="tools-title">
-      <div class="section-head"><div><p class="eyebrow"><span class="label-line"></span>技能与工具</p><h2 id="tools-title">我能完成的工作</h2></div></div>
-      <div class="skill-grid">
-        <article class="skill">
-          <h3>生图与画面处理</h3>
-          <p>做角色和场景参考图，修图、抠图、排版与画质修复。</p>
-          <ul class="chain" aria-label="常用工具"><li>GPT Image 2</li><li>Z-Image-Turbo</li><li>Moss</li><li>Photoshop</li></ul>
-        </article>
-        <article class="skill">
-          <h3>视频生成与分镜</h3>
-          <p>做图生视频、分镜控制、角色一致性和镜头运动设计。</p>
-          <ul class="chain" aria-label="常用工具"><li>Seedance 2.0</li><li>MiniMax H3</li><li>HappyHorse 1.1</li></ul>
-        </article>
-        <article class="skill">
-          <h3>拍摄、剪辑与发布</h3>
-          <p>外景拍摄和航拍、素材整理、节奏和声音处理、字幕、封面、发布与数据复盘。</p>
-          <ul class="chain" aria-label="常用工具与平台"><li>Premiere Pro</li><li>剪映</li><li>抖音</li><li>B 站</li></ul>
-        </article>
-        <article class="skill">
-          <h3>AI 辅助编程</h3>
-          <p>做可试玩的交互应用，搭建本地 AI 流程，写脚本处理重复操作。</p>
-          <ul class="chain" aria-label="常用工具"><li>Codex</li><li>DSH</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="section shell about" id="about" aria-labelledby="about-title">
-      <div class="section-head"><div><p class="eyebrow"><span class="label-line"></span>关于我</p><h2 id="about-title">问君</h2></div><p>湖南长沙 · AI 视频制作与短视频剪辑</p></div>
-      <div class="experience">
-        <article><h3>独立内容创作</h3><p>运营抖音和 B 站个人账号，自己做选题、AI 素材、剪辑、封面、发布和基础数据复盘。AI 动态壁纸发布在 Wallpaper Engine 创意工坊。</p></article>
-        <article><h3>电视与企业短视频</h3><p>参与脚本执行、外景拍摄和后期制作，剪辑 20 余期电视端汽车节目，部分项目独立完成拍摄。负责企业抖音账号的短视频剪辑、发布和维护。</p></article>
-      </div>
-    </section>
-
-    <section class="section shell" id="apps" aria-labelledby="apps-title">
-      <div class="section-head">
-        <div><p class="eyebrow"><span class="label-line"></span>交互项目</p><h2 id="apps-title">米迪拉的两个版本</h2></div>
-        <aside class="status-card" aria-label="此刻的米迪拉">
-          <img src="assets/img/midila-avatar.webp" alt="" width="44" height="44" loading="lazy">
-          <div>
-            <p class="status-meta">此刻的米迪拉 <time id="local-clock">本地时间</time></p>
-            <p class="status-activity" id="midila-activity">在客厅等你</p>
-            <p class="status-quote" id="midila-quote">「坐一会儿吧，我给你留了位置。」</p>
-          </div>
-        </aside>
-      </div>
-      <div class="app-grid">
-        <article class="app-card project">
-          <a class="app-cover cover-color" href="https://ai-passport.folotoy.cn/plays/1020/" target="_blank" rel="noopener" aria-label="打开米迪拉陪伴养成玩法页">
-            <img src="assets/img/midila-cover.webp" alt="米迪拉陪伴养成封面" loading="lazy" width="720" height="960">
-            <img src="assets/img/midila-2.webp" alt="" loading="lazy" width="600" height="800">
-          </a>
-          <div class="app-body">
-            <p class="eyebrow">FoloToy AI Passport <span class="mini-dot"></span> 平台周精选</p>
-            <h3>米迪拉陪伴养成</h3>
-            <p>对话随地点、时间、状态和亲密度变化。外滩、迪士尼、秋叶原等地点有日夜景，也能打工、玩小游戏和双机互访。7.6 MB，支持离线游玩。</p>
-            <ul class="chain" aria-label="工具链"><li>AI 辅助编程</li><li>AI Passport</li></ul>
-            <div class="app-links">
-              <a class="pill pill-small magnet" href="https://apsimulator.folotoy.cn/?play=1020" target="_blank" rel="noopener">在线试玩</a>
-              <a class="quiet-link" href="https://ai-passport.folotoy.cn/plays/1020/" target="_blank" rel="noopener">玩法页</a>
-            </div>
-            <div class="gallery" aria-label="陪伴养成截图">
-              <button type="button" data-image="midila-1" data-title="客厅陪伴" aria-label="查看客厅陪伴截图"><img src="assets/img/midila-1.webp" alt="" loading="lazy" width="600" height="800"></button>
-              <button type="button" data-image="midila-2" data-title="迪士尼夜游" aria-label="查看迪士尼夜游截图"><img src="assets/img/midila-2.webp" alt="" loading="lazy" width="600" height="800"></button>
-              <button type="button" data-image="midila-3" data-title="星巴克打工" aria-label="查看星巴克打工截图"><img src="assets/img/midila-3.webp" alt="" loading="lazy" width="600" height="800"></button>
-              <button type="button" data-image="midila-4" data-title="联机拔河" aria-label="查看联机拔河截图"><img src="assets/img/midila-4.webp" alt="" loading="lazy" width="600" height="800"></button>
-            </div>
-          </div>
-        </article>
-        <article class="app-card project">
-          <a class="app-cover cover-ink" href="https://xtapp-ai.xteink.cn/443-mi-di-la-gong-zuo-ban-lv" target="_blank" rel="noopener" aria-label="打开米迪拉工作伴侣 InkApp 页面">
-            <img src="assets/img/eink-cover.webp" alt="米迪拉工作伴侣墨水屏封面" loading="lazy" width="1200" height="675">
-          </a>
-          <div class="app-body">
-            <p class="eyebrow">阅星曈 X4 Pro / S4 <span class="mini-dot"></span> 1.0.1 已发布</p>
-            <h3>米迪拉工作伴侣</h3>
-            <p>天气时钟、番茄钟、计时器和锁屏陪伴。四个场景各有日夜景，用设备按键操作。2.0 MB，1.0.1 版于 2026 年 12 月 1 日发布。</p>
-            <ul class="chain" aria-label="工具链"><li>AI 辅助编程</li><li>阅星曈 InkApp</li></ul>
-            <div class="app-links"><a class="pill pill-small magnet" href="https://xtapp-ai.xteink.cn/443-mi-di-la-gong-zuo-ban-lv" target="_blank" rel="noopener">查看 InkApp</a></div>
-            <div class="gallery" aria-label="工作伴侣截图">
-              <button type="button" data-image="eink-1" data-title="天气时钟" aria-label="查看天气时钟截图"><img src="assets/img/eink-1.webp" alt="" loading="lazy" width="600" height="1000"></button>
-              <button type="button" data-image="eink-2" data-title="锁屏夜景" aria-label="查看锁屏夜景截图"><img src="assets/img/eink-2.webp" alt="" loading="lazy" width="600" height="1000"></button>
-              <button type="button" data-image="eink-3" data-title="番茄钟" aria-label="查看番茄钟截图"><img src="assets/img/eink-3.webp" alt="" loading="lazy" width="600" height="1000"></button>
-              <button type="button" data-image="eink-4" data-title="公园聊天" aria-label="查看公园聊天截图"><img src="assets/img/eink-4.webp" alt="" loading="lazy" width="600" height="1000"></button>
-              <button type="button" data-image="eink-5" data-title="商场进食" aria-label="查看商场进食截图"><img src="assets/img/eink-5.webp" alt="" loading="lazy" width="600" height="1000"></button>
-              <button type="button" data-image="eink-6" data-title="喂食菜单" aria-label="查看喂食菜单截图"><img src="assets/img/eink-6.webp" alt="" loading="lazy" width="600" height="1000"></button>
-            </div>
-          </div>
-        </article>
-      </div>
-      <figure class="comparison">
-        <figcaption>
-          <p class="eyebrow">角色对比</p>
-          <h3>彩色屏与墨水屏</h3>
-          <p id="compare-instructions">拖动分割线查看两种屏幕上的米迪拉。</p>
-        </figcaption>
-        <div class="compare-stage">
-          <div class="compare-images">
-            <img class="compare-ink" src="assets/img/midila-ink.webp" alt="墨水屏黑白头像" loading="lazy" width="192" height="192">
-            <img class="compare-color" src="assets/img/midila-avatar.webp" alt="掌机彩色头像" loading="lazy" width="192" height="192">
-            <div class="compare-divider" aria-hidden="true"><span>‹ ›</span></div>
-            <input type="range" min="0" max="100" value="50" id="compare-range" aria-label="彩色头像可见比例" aria-describedby="compare-instructions">
-          </div>
-          <div class="compare-labels"><span>彩色屏</span><span>墨水屏</span></div>
-        </div>
-      </figure>
-    </section>
-
     <section class="section shell" id="experiments" aria-labelledby="experiments-title">
-      <div class="section-head"><div><p class="eyebrow"><span class="label-line"></span>侧项目</p><h2 id="experiments-title">本地 AI 与自动化</h2></div></div>
+      <div class="section-head"><h2 id="experiments-title">其他开发作品</h2></div>
       <div class="project-list">
-        <article class="project project-row"><h3>本地图生视频</h3><p>用 ComfyUI 在本地运行 MiniMax H3 图生视频。</p><ul class="chain" aria-label="工具链"><li>ComfyUI</li><li>MiniMax H3</li></ul></article>
-        <article class="project project-row"><h3>本地实时语音对话</h3><p>用 Codex 把本地 LLM、语音识别和语音合成接成实时对话。</p><ul class="chain" aria-label="工具链"><li>Codex</li><li>LM Studio</li><li>IndexTTS2</li></ul></article>
-        <article class="project project-row"><h3>桌面聊天客户端</h3><p>用 Tauri 实现桌面聊天客户端。</p><ul class="chain" aria-label="工具链"><li>Tauri</li></ul></article>
-        <article class="project project-row"><h3>图像批处理</h3><p>用脚本通过 COM 批量执行 Photoshop 操作。</p><ul class="chain" aria-label="工具链"><li>Python</li><li>Photoshop COM</li></ul></article>
+        <article class="project-row" data-project-reveal><h3>本地图生视频</h3><p>用 ComfyUI 在本地运行 MiniMax H3 图生视频。</p><ul class="chain" aria-label="工具链"><li>ComfyUI</li><li>MiniMax H3</li></ul></article>
+        <article class="project-row" data-project-reveal><h3>本地实时语音对话</h3><p>用 Codex 把本地 LLM、语音识别和语音合成接成实时对话。</p><ul class="chain" aria-label="工具链"><li>Codex</li><li>LM Studio</li><li>IndexTTS2</li></ul></article>
+        <article class="project-row" data-project-reveal><h3>桌面聊天客户端</h3><p>用 Tauri 实现桌面聊天客户端。</p><ul class="chain" aria-label="工具链"><li>Tauri</li></ul></article>
+        <article class="project-row" data-project-reveal><h3>图像批处理</h3><p>用脚本通过 COM 批量执行 Photoshop 操作。</p><ul class="chain" aria-label="工具链"><li>Python</li><li>Photoshop COM</li></ul></article>
       </div>
     </section>
 
   </main>
+
   <footer id="contact">
     <div class="shell foot-inner">
-      <div><p class="eyebrow"><span class="label-line"></span>联系问君</p><a class="contact-email" href="mailto:rerwf@qq.com">rerwf@qq.com</a></div>
-      <a class="quiet-link" href="#top">返回顶部</a>
+      <div><h2>联系问君</h2><a class="contact-email" href="mailto:rerwf@qq.com">rerwf@qq.com</a></div>
+      <a class="back-top" href="#top">返回顶部</a>
     </div>
   </footer>
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
