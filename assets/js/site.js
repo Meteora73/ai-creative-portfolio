@@ -27,12 +27,19 @@
     if (video.paused) video.play().catch(() => {});
   }
 
+  function releaseVideo(video) {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  }
+
   function syncPreviews() {
     if (hostedMedia) return;
     const wallVideo = wallPanels[activeWall].querySelector("video");
     for (const video of previews) {
       const active = video === wallVideo ? !wallPaused : video === hoveredVideo && !reduced.matches;
       if (active && !document.hidden && !box.open && inViewport(video)) playPreview(video);
+      else if (video !== wallVideo && video.hasAttribute("src")) releaseVideo(video);
       else video.pause();
     }
   }
@@ -161,11 +168,7 @@
   });
   box.addEventListener("close", () => {
     const video = boxContent.querySelector("video");
-    if (video) {
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
-    }
+    if (video) releaseVideo(video);
     boxContent.replaceChildren();
     document.body.classList.remove("dialog-open");
     smooth?.start();
