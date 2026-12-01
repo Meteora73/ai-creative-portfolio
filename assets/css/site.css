@@ -149,6 +149,8 @@ footer { background: #e8ebf5; border-top: 1px solid #d6ddeb; }
 .foot-inner { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding-block: clamp(30px, 6vw, 65px); }
 .foot-inner h2 { font-size: clamp(1.4rem, 2.7vw, 2.15rem); letter-spacing: -.045em; }
 .contact-email { display: inline-block; margin-top: 5px; font-size: 1.05rem; font-weight: 610; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 6px 21px; }
+.profile-links a { display: inline-flex; min-height: 40px; align-items: center; font-size: .94rem; font-weight: 620; white-space: nowrap; }
 .back-top { padding-block: 4px; font-size: .88rem; }
 
 .lightbox { position: fixed; width: min(94vw, 765px); max-width: none; max-height: 94dvh; padding: 0; overflow: auto; border: 1px solid #64728d; border-radius: 10px; background: var(--night); color: var(--night-text); overscroll-behavior: contain; }
@@ -201,6 +203,9 @@ footer { background: #e8ebf5; border-top: 1px solid #d6ddeb; }
   .feature-grid, .reel-grid, .more-grid, .project-row { grid-template-columns: 1fr; }
   .project-row { gap: 5px; }
   .feature-grid, .reel-grid, .more-grid { gap: 22px; }
+  .foot-inner { display: grid; grid-template-columns: 1fr auto; row-gap: 9px; align-items: center; }
+  .profile-links { grid-row: 2; gap: 6px 15px; }
+  .back-top { grid-column: 2; grid-row: 2; white-space: nowrap; }
 }
 @media (max-width: 350px) {
   :root { --shell: calc(100% - 28px); }
