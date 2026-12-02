@@ -12,4 +12,4 @@ FoloToy 陪伴养成的实机画面在玩法场景中展示，宽屏随滚动切
 - 短视频的响应式网格取自 [Video Portfolio Template](https://github.com/highbread/Video-Portfolio-Template)，四条作品按单平台最高播放量排列。许可证见 `assets/vendor/licenses/video-portfolio-template-MIT.txt`。
 - 以上组件来自开源模板，封面和播放链接使用本站作品。
 
-卡片底纹改编自 [Pattern Craft](https://github.com/megh-bari/pattern-craft) 的遮罩网格和点阵。底部线条入场改编自 [Magic CSS](https://github.com/miniMAC/magic/blob/master/assets/scss/math/_swashIn.scss) 的 swashIn。原始 MIT 许可证保存在 `assets/vendor/licenses/`；底纹仅在卡片进入视口时播放，系统开启减少动态效果时显示静态底纹。
+全宽栏目背景参考 [Scroll Shaders](https://scrollshaders.com/) 的等高线、柔光、玻璃折射与水光。汽车案例的网格沿用 [Pattern Craft](https://github.com/megh-bari/pattern-craft) 的 MIT 底纹，原始许可证保存在 `assets/vendor/licenses/`。背景只在所属栏目进入视口时播放，系统开启减少动态效果时显示静态背景。

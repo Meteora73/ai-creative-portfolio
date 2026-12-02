@@ -147,15 +147,6 @@
   color-scheme: light;
 }
 
-.skills-section {
-  box-shadow: 0 0 0 100vmax #f3ede3;
-  clip-path: inset(0 -100vmax);
-  background-image: repeating-linear-gradient(90deg, transparent 0 79px, rgb(58 72 86 / .055) 79px 80px);
-  background-size: clamp(135px, 24vw, 340px) 100%;
-  background-position: right -48px top;
-  background-repeat: no-repeat;
-}
-
 .skills-section .skill-list { grid-template-columns: minmax(0, 1fr); }
 
 .skills-section .skill-row {
@@ -196,9 +187,7 @@
   padding: clamp(18px, 2.1vw, 26px);
   border: 1px solid var(--line);
   border-top: 2px solid #586b70;
-  background:
-    radial-gradient(circle, rgb(61 82 87 / .13) .6px, transparent .9px) 0 0 / 13px 13px,
-    rgb(255 254 250 / .53);
+  background: rgb(255 254 250 / .62);
 }
 
 .screening-section {
@@ -215,17 +204,6 @@
     linear-gradient(106deg, rgb(181 170 207 / .29), transparent 42%),
     var(--screen);
   color-scheme: light;
-}
-
-.screening-section::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto 50%;
-  height: clamp(150px, 28vw, 390px);
-  background: repeating-linear-gradient(135deg, transparent 0 16px, rgb(81 65 102 / .13) 16px 17px);
-  mask-image: radial-gradient(ellipse at 78% 15%, #000, transparent 69%);
-  pointer-events: none;
-  content: "";
 }
 
 .screening-section :focus-visible { outline-color: var(--accent-hover); }
@@ -354,12 +332,6 @@
 
 .wallpaper-grid .media-links a:hover { border-color: var(--accent); }
 
-.auto-works {
-  background-image:
-    linear-gradient(120deg, #f3ede3 38%, rgb(235 225 210 / .63)),
-    repeating-linear-gradient(148deg, transparent 0 23px, rgb(117 101 84 / .21) 23px 24px);
-}
-
 .auto-works .photo-button { outline: 1px solid #aa9a86; }
 
 #contact {
@@ -369,61 +341,6 @@
   background:
     radial-gradient(ellipse at 85% 0%, rgb(141 73 83 / .69), transparent 59%),
     #422733;
-}
-
-/* Adapted from Pattern Craft's masked grids and dot texture (MIT). */
-.decorated-card {
-  --detail-ink: var(--accent);
-  --detail-tile: 15px 15px;
-  --detail-pattern:
-    linear-gradient(to right, var(--detail-ink) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--detail-ink) 1px, transparent 1px);
-  --detail-offset: -5px;
-  position: relative;
-  isolation: isolate;
-}
-
-.decorated-card:is(.credential, .skill-row, .experience-list, .ink-project, .ink-feature, .gallery-slide) {
-  --detail-tile: 13px 13px;
-  --detail-pattern: radial-gradient(circle at 1px 1px, var(--detail-ink) .85px, transparent 1px);
-}
-
-.decorated-card:is(.reel-card, .feature-card) {
-  --detail-tile: 26px 15px;
-  --detail-pattern:
-    linear-gradient(to right, var(--detail-ink) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--detail-ink) 1px, transparent 1px),
-    radial-gradient(circle, var(--detail-ink) .7px, transparent 1px);
-}
-
-.decorated-card:is(.credential, .experience-list, .ink-project, .foot-inner) {
-  --detail-offset: 0px;
-}
-
-.decorated-card::before,
-.decorated-card::after {
-  position: absolute;
-  z-index: -1;
-  bottom: var(--detail-offset);
-  pointer-events: none;
-  content: "";
-}
-
-.decorated-card::before {
-  inset-inline: 0;
-  height: clamp(13px, 24%, 39px);
-  background-image: var(--detail-pattern);
-  background-size: var(--detail-tile);
-  mask-image: radial-gradient(ellipse at 100% 100%, #000 9%, transparent 72%);
-  opacity: .24;
-}
-
-.decorated-card::after {
-  inset-inline-start: 0;
-  width: min(67px, 30%);
-  height: 1px;
-  background: linear-gradient(90deg, var(--detail-ink) 28%, transparent);
-  opacity: .56;
 }
 
 @media (min-width: 960px) {

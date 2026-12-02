@@ -72,31 +72,6 @@
     filter: brightness(.82);
   }
 
-  .decorated-card::before {
-    animation: card-texture-drift 18s ease-in-out infinite alternate paused;
-  }
-
-  .decorated-card[data-motion-in-view]::before { animation-play-state: running; }
-
-  .decorated-card[data-motion-in-view]::after {
-    transform-origin: left center;
-    animation: card-line-in .63s var(--motion-ease) both;
-  }
-
-  [aria-hidden="true"] .decorated-card::before { animation-play-state: paused; }
-
-  @keyframes card-texture-drift {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(-11px, -3px, 0); }
-  }
-
-  /* Magic CSS swashIn, adapted to a one-dimensional decorative rule (MIT). */
-  @keyframes card-line-in {
-    0% { opacity: 0; transform: scaleX(0); }
-    90% { opacity: .56; transform: scaleX(.9); }
-    100% { opacity: .56; transform: scaleX(1); }
-  }
-
   .wallpaper-section::before,
   .wallpaper-section::after {
     animation-play-state: paused;

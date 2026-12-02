@@ -1,0 +1,130 @@
+.background-section {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The viewport-sized texture follows the section even when its content spans several screens. */
+.section-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.section-backdrop::before {
+  position: sticky;
+  inset-block-start: 0;
+  display: block;
+  height: min(100%, 100svh);
+  background: var(--section-texture);
+  background-size: var(--section-texture-size, auto);
+  transform: scale(1.13);
+  content: "";
+}
+
+.skills-section > .section-backdrop {
+  --section-texture:
+    repeating-radial-gradient(ellipse at 26% 29%, transparent 0 33px, rgb(79 103 109 / .18) 34px 35px, transparent 36px 46px),
+    radial-gradient(ellipse at 78% 15%, #dde6e4, transparent 66%),
+    radial-gradient(ellipse at 16% 72%, #f1dcc7, transparent 67%),
+    #f4eee6;
+  --section-animation: contour-drift;
+  --section-duration: 23s;
+}
+
+.works-band > .section-backdrop {
+  --section-texture:
+    radial-gradient(ellipse at 9% 16%, rgb(110 73 108 / .70), transparent 60%),
+    radial-gradient(ellipse at 90% 30%, rgb(74 82 130 / .59), transparent 61%),
+    radial-gradient(ellipse at 46% 87%, rgb(121 58 82 / .59), transparent 57%),
+    #2c1d2e;
+  --section-animation: aurora-flow;
+  --section-duration: 19s;
+}
+
+.ink-project > .section-backdrop {
+  --section-texture:
+    radial-gradient(circle at 1px 1px, rgb(70 90 64 / .22) .8px, transparent 1.2px),
+    radial-gradient(ellipse at 90% 30%, #d9e1d1, transparent 68%),
+    linear-gradient(105deg, #efede4, #e7eadf);
+  --section-texture-size: 17px 17px, auto, auto;
+  --section-animation: grid-drift;
+  --section-duration: 30s;
+}
+
+.screening-section > .section-backdrop {
+  --section-texture:
+    repeating-linear-gradient(90deg, rgb(105 85 131 / .10) 0 1px, transparent 1px 13px, rgb(255 255 255 / .24) 20px 29px, transparent 36px 47px),
+    radial-gradient(ellipse at 21% 28%, #d6c5e4, transparent 58%),
+    radial-gradient(ellipse at 80% 77%, #e3d4df, transparent 63%),
+    #eeebf2;
+  --section-animation: glass-flow;
+  --section-duration: 25s;
+}
+
+.auto-works > .section-backdrop {
+  /* Pattern Craft's two-layer CSS grid, adapted to the sandy automotive palette (MIT). */
+  --section-texture:
+    linear-gradient(to right, rgb(88 112 109 / .17) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(88 112 109 / .17) 1px, transparent 1px),
+    radial-gradient(ellipse at 76% 12%, #dfdfd5 0%, transparent 65%),
+    linear-gradient(125deg, #f4efe6 35%, #e5d5bd);
+  --section-texture-size: 51px 51px, 51px 51px, auto, auto;
+  --section-animation: grid-drift;
+  --section-duration: 28s;
+}
+
+#contact > .section-backdrop {
+  --section-texture:
+    radial-gradient(ellipse at 71% 13%, rgb(162 93 100 / .53), transparent 66%),
+    radial-gradient(ellipse at 13% 100%, rgb(119 63 91 / .43), transparent 68%),
+    linear-gradient(172deg, #4d2d39, #39232d 71%);
+  --section-animation: aurora-flow;
+  --section-duration: 24s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-backdrop::before {
+    animation: var(--section-animation) var(--section-duration) ease-in-out infinite alternate paused;
+  }
+
+  .background-section[data-motion-in-view] > .section-backdrop::before {
+    animation-play-state: running;
+  }
+
+  @keyframes contour-drift {
+    from { transform: translate3d(-3%, 1%, 0) scale(1.13); }
+    to { transform: translate3d(4%, -2%, 0) scale(1.18); }
+  }
+
+  @keyframes aurora-flow {
+    from { transform: translate3d(-5%, -3%, 0) scale(1.16); }
+    to { transform: translate3d(5%, 3%, 0) scale(1.23); }
+  }
+
+  @keyframes glass-flow {
+    from { transform: translate3d(-4%, 0, 0) scale(1.13); }
+    to { transform: translate3d(4%, 0, 0) scale(1.13); }
+  }
+
+  @keyframes grid-drift {
+    from { transform: translate3d(-3%, -3%, 0) scale(1.13); }
+    to { transform: translate3d(3%, 3%, 0) scale(1.13); }
+  }
+}
+
+@media (max-width: 700px) {
+  .skills-section > .section-backdrop {
+    --section-texture:
+      repeating-radial-gradient(ellipse at 21% 29%, transparent 0 24px, rgb(79 103 109 / .14) 25px 26px, transparent 27px 36px),
+      radial-gradient(ellipse at 75% 15%, #e0e8e6, transparent 66%),
+      radial-gradient(ellipse at 16% 72%, #f2e1d0, transparent 67%),
+      #f4eee6;
+  }
+
+  .auto-works > .section-backdrop {
+    --section-texture-size: 39px 39px, 39px 39px, auto, auto;
+  }
+}

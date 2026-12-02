@@ -299,7 +299,7 @@
       scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
     });
 
-    const decorations = document.querySelectorAll(".wallpaper-section, .decorated-card");
+    const decorations = document.querySelectorAll(".background-section, .wallpaper-section");
     const observeMotion = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
         target.toggleAttribute("data-motion-in-view", isIntersecting);
