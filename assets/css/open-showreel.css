@@ -1,5 +1,5 @@
-/* Rillmark's showreel frame, adapted from Freeframe's src/input.css (MIT). */
-.reel-primary .reel-monitor {
+/* Rillmark's landscape player frame, adapted from Freeframe's src/input.css (MIT). */
+.reel-monitor {
   position: relative;
   display: block;
   width: 100%;

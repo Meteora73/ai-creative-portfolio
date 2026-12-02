@@ -39,14 +39,9 @@
     --motion-delay: 0s;
   }
 
-  :is(.ip-feature, .gallery)[data-scroll-state] {
+  :is(.ip-feature, .ink-feature, .gallery)[data-scroll-state] {
     --motion-distance: 23px;
     --motion-edge: 9%;
-  }
-
-  .reel-lead[data-scroll-state] {
-    --motion-distance: 34px;
-    --motion-edge: 20%;
   }
 
   [data-scroll-state="below"] {
@@ -81,14 +76,6 @@
 
   [data-scroll-state="visible"]:not(:focus-within) > .gallery-track {
     transition-delay: .055s;
-  }
-
-  .reel-lead[data-scroll-state="visible"]:not(:focus-within) > .reel-monitor {
-    transition-duration: .42s, .72s, .72s;
-  }
-
-  .reel-lead[data-scroll-state="visible"]:not(:focus-within) > .card-copy {
-    transition-delay: .12s;
   }
 
   [data-scroll-state]:not([data-scroll-state="visible"]):not(:focus-within) > * {
@@ -135,14 +122,10 @@
       --motion-edge: 4%;
     }
 
-    :is(.ip-feature, .gallery)[data-scroll-state] {
+    :is(.ip-feature, .ink-feature, .gallery)[data-scroll-state] {
       --motion-distance: 17px;
       --motion-edge: 7%;
     }
 
-    .reel-lead[data-scroll-state] {
-      --motion-distance: 23px;
-      --motion-edge: 19%;
-    }
   }
 }

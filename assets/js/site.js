@@ -215,7 +215,8 @@
       previous.disabled = active === 0;
       next.disabled = active === slides.length - 1;
       const position = String(active + 1).padStart(2, "0");
-      counter.textContent = `${position} / ${slides.length}`;
+      const total = String(slides.length).padStart(2, "0");
+      counter.textContent = `${position} / ${total}`;
       const caption = slides[active].querySelector("figcaption strong").textContent;
       announcement.textContent = `第 ${active + 1} 张，共 ${slides.length} 张，${caption}`;
     }
@@ -377,7 +378,7 @@
     });
 
     const targets = document.querySelectorAll(
-      ".section-head, .reel-heading, .works-heading, .ip-feature, .gallery, .reel-card, .feature-card, .project-row, .auto-group-head, .auto-still"
+      ".section-head, .independent-heading, .ip-feature, .ink-feature, .gallery, .reel-card, .feature-card, .project-row, .auto-group-head, .auto-still"
     );
 
     for (const element of targets) {
