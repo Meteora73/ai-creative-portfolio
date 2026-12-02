@@ -207,51 +207,38 @@
   if (!motion || !scrollTrigger) return;
   motion.registerPlugin(scrollTrigger);
   motion.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-    const entrance = motion.timeline({ defaults: { ease: "power3.out" } });
-    entrance
-      .from(".hero h1 span", { yPercent: 108, duration: .86, clearProps: "transform" })
-      .from(".hero-role, .hero-summary, .hero-actions", {
-        y: 25, opacity: .28, stagger: .09, duration: .68, clearProps: "opacity,transform"
-      }, "-=.62")
-      .from(".hero-note", {
-        y: 19, opacity: .40, stagger: .12, duration: .7, clearProps: "opacity,transform"
-      }, "-=.58");
+    if (!location.hash && window.scrollY < 40) {
+      motion.timeline({ defaults: { ease: "power3.out" } })
+        .from(".hero-line > span", { yPercent: 104, duration: .69, stagger: .11, clearProps: "transform" })
+        .from(".hero-name, .hero-location, .hero-summary, .hero-actions", {
+          y: 13, opacity: .55, duration: .45, stagger: .055, clearProps: "opacity,transform"
+        }, .12)
+        .from(".hero-index", {
+          y: 17, opacity: .62, clipPath: "inset(0 0 10%)", duration: .63, clearProps: "opacity,transform,clipPath"
+        }, .21);
+    }
 
-    for (const heading of document.querySelectorAll(".section-head h2, .works-heading h2, .ip-heading")) {
-      motion.from(heading, {
-        y: 28, opacity: .26, duration: .72, ease: "power2.out",
-        clearProps: "opacity,transform",
-        scrollTrigger: { trigger: heading, start: "top 96%", once: true }
+    const targets = document.querySelectorAll(
+      ".section-head, .works-heading, .skill-row, .experience-list, [data-project-reveal], .auto-group-head, .auto-still"
+    );
+
+    for (const element of targets) {
+      const setScrollState = trigger => {
+        const position = trigger.scroll();
+        const state = position < trigger.start ? "below" : position > trigger.end ? "above" : "visible";
+        if (element.dataset.scrollState !== state) element.dataset.scrollState = state;
+      };
+      scrollTrigger.create({
+        trigger: element,
+        start: element.matches(".reel-card, .gallery") ? "top 90%" : "top 88%",
+        end: "bottom 12%",
+        onRefresh: setScrollState,
+        onUpdate: setScrollState
       });
     }
 
-    motion.from(".gallery-track", {
-      clipPath: "inset(0 14% 0 0)",
-      opacity: .60,
-      y: 29,
-      duration: .88,
-      ease: "power3.out",
-      clearProps: "clipPath,opacity,transform",
-      scrollTrigger: { trigger: ".gallery-track", start: "top 88%", once: true }
-    });
-
-    for (const group of document.querySelectorAll(".feature-grid, .reel-grid, .project-list, .auto-works")) {
-      const projects = [...group.querySelectorAll("[data-project-reveal]")];
-      projects.forEach((project, index) => {
-        const reveal = motion.timeline({
-          delay: group.matches(".project-list") ? 0 : (index % 2) * .13,
-          scrollTrigger: { trigger: project, start: "top 90%", once: true }
-        });
-        reveal.from(project, {
-          y: 33, opacity: .43, duration: .76, ease: "power3.out", clearProps: "opacity,transform"
-        }, 0);
-        const media = project.querySelector(".inline-player");
-        if (media) {
-          reveal.from(media, {
-            clipPath: "inset(0 17% 16% 0 round 7px)", duration: .82, ease: "power2.out", clearProps: "clipPath"
-          }, 0);
-        }
-      });
-    }
+    return () => {
+      for (const element of targets) delete element.dataset.scrollState;
+    };
   });
 })();

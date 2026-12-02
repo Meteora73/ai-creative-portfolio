@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="description" content="问君的个人作品集，包含 AI 视频、动态壁纸，以及围绕原创 IP 米迪拉开发的软件和游戏。">
-  <meta name="theme-color" content="#181a18">
+  <meta name="theme-color" content="#f7f5f0">
   <title>问君｜AI 视频制作与原创 IP 开发</title>
   <link rel="icon" href="assets/img/midila-avatar.webp" type="image/webp">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261202-orange">
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/site.js?v=20261202-orange"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
@@ -30,9 +30,11 @@
     <section class="hero" id="about" aria-labelledby="hero-title">
       <div class="hero-inner shell">
         <div class="hero-copy">
+          <h1 id="hero-title">
+            <span class="hero-name">问君</span>
+            <span class="hero-role"><span class="hero-line"><span>AI 影像制作</span></span><span class="hero-line"><span>与剪辑</span></span></span>
+          </h1>
           <p class="hero-location">湖南长沙</p>
-          <h1 id="hero-title"><span>问君</span></h1>
-          <p class="hero-role">AI 影像制作与剪辑</p>
           <div class="hero-summary">
             <p>我做短视频，从选题、分镜和素材制作做到剪辑与发布。拍角色表演时，我用动捕设备采集动作，在 VRChat 里完成拍摄。</p>
             <p>我也用 AI 编程做原创角色的应用和游戏，以及能在本地运行的 AI 工具。</p>
@@ -42,23 +44,23 @@
             <a class="quiet-link hero-secondary" href="#shorts">看短视频</a>
           </div>
         </div>
-        <aside class="hero-notes" aria-label="代表数据与资质">
-          <a class="hero-note" href="#phoebe-meme-1">
-            <span>代表作播放量</span>
-            <strong>70.9 <small>万</small></strong>
-            <span>抖音 · 模仿网络热门菲比表情包</span>
-          </a>
-          <div class="hero-note credential">
-            <span>技能证书</span>
-            <strong>人工智能训练师<span class="credential-level">（四级）</span></strong>
-          </div>
-        </aside>
+        <nav class="hero-index" aria-labelledby="hero-index-title">
+          <h2 id="hero-index-title">作品索引</h2>
+          <ul>
+            <li><a href="#apps"><strong>米迪拉</strong><span>原创 IP 与应用</span></a></li>
+            <li><a href="#shorts"><strong>短视频</strong><span>菲比表情包 · 抖音 70.9 万播放</span></a></li>
+            <li><a href="#experiments"><strong>本地 AI 工具</strong><span>语音对话、图生视频与图像批处理</span></a></li>
+            <li><a href="#wallpapers"><strong>AI 动态壁纸</strong><span>Wallpaper Engine 创意工坊</span></a></li>
+            <li><a href="#automotive"><strong>汽车节目与短视频</strong><span>电视节目与企业抖音</span></a></li>
+          </ul>
+        </nav>
       </div>
     </section>
 
     <section class="section shell skills-section" id="tools" aria-labelledby="tools-title">
       <div class="section-head">
         <h2 id="tools-title">能力与经历</h2>
+        <p class="credential">技能证书 <strong>人工智能训练师<span class="credential-level">（四级）</span></strong></p>
       </div>
       <div class="skills-layout">
         <dl class="skill-list" aria-label="制作能力">
@@ -112,16 +114,16 @@
           <h2 id="works-title">精选作品</h2>
         </header>
         <article class="ip-project" id="apps" aria-labelledby="apps-title">
-          <div class="ip-heading">
+          <div class="ip-heading" data-project-reveal>
             <div>
-              <p class="ip-category">原创 IP</p>
               <h3 id="apps-title">米迪拉</h3>
+              <p class="ip-category">原创 IP · 系列应用与游戏</p>
             </div>
             <p>我用 AI 编程为原创角色米迪拉开发系列软件和游戏，已发布陪伴养成与工作伴侣。</p>
           </div>
 
           <div class="ip-layout">
-            <section class="gallery" aria-labelledby="gallery-title">
+            <section class="gallery" data-project-reveal aria-labelledby="gallery-title">
               <div class="gallery-toolbar">
                 <h4 id="gallery-title">应用实机截图</h4>
                 <div class="gallery-controls" hidden>
@@ -196,18 +198,18 @@
               </div>
             </section>
             <div class="ip-releases">
-              <section class="ip-release" aria-labelledby="passport-title">
-                <p class="release-platform">FoloToy AI Passport</p>
+              <section class="ip-release" data-project-reveal aria-labelledby="passport-title">
                 <h4 id="passport-title">米迪拉陪伴养成</h4>
+                <p class="release-platform">FoloToy AI Passport</p>
                 <p>到不同地点与角色对话、打工、玩小游戏。对话会随着时间、地点和亲密度改变。</p>
                 <div class="release-links">
                   <a href="https://apsimulator.folotoy.cn/?play=1020" target="_blank" rel="noopener">在线试玩</a>
                   <a href="https://ai-passport.folotoy.cn/plays/1020/" target="_blank" rel="noopener">玩法详情</a>
                 </div>
               </section>
-              <section class="ip-release" aria-labelledby="ink-title">
-                <p class="release-platform">阅星曈 InkApp</p>
+              <section class="ip-release" data-project-reveal aria-labelledby="ink-title">
                 <h4 id="ink-title">米迪拉工作伴侣</h4>
+                <p class="release-platform">阅星曈 InkApp</p>
                 <p>在米迪拉的陪伴下查看天气时钟、使用番茄钟，或在休息时和她聊几句。</p>
                 <div class="release-links">
                   <a href="https://xtapp-ai.xteink.cn/443-mi-di-la-gong-zuo-ban-lv" target="_blank" rel="noopener">查看应用</a>
@@ -233,8 +235,8 @@
                     title="模仿网络热门菲比表情包 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="card-copy">
-            <p class="reel-stat">抖音 70.9 万播放 · B 站 19.5 万播放</p>
             <h3>模仿网络热门菲比表情包</h3>
+            <p class="reel-stat">抖音 70.9 万播放 · B 站 19.5 万播放</p>
             <p>我用动捕设备采集表演，把动作数据传入 VRChat，在里面拍摄后剪成竖屏短片。</p>
             <ul class="chain" aria-label="制作类型与平台"><li>动作捕捉设备</li><li>VRChat</li><li>竖屏剪辑</li></ul>
             <a class="quiet-link" href="https://www.bilibili.com/video/BV1yu6qBVE4C/" target="_blank" rel="noopener">在 B 站观看</a>
@@ -247,8 +249,8 @@
                     title="达成成就：天空即为极限 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="card-copy">
-            <p class="reel-stat">B 站 50.3 万播放</p>
             <h3>达成成就：天空即为极限</h3>
+            <p class="reel-stat">B 站 50.3 万播放</p>
             <p>即梦未能生成所需镜头，改用 HappyHorse 1.1 完成魔理沙的高速飞行画面。</p>
             <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>HappyHorse 1.1</li><li>剪辑</li></ul>
             <a class="quiet-link" href="https://www.bilibili.com/video/BV12QTb61EP5/" target="_blank" rel="noopener">在 B 站观看</a>
@@ -261,8 +263,8 @@
                     title="全球五大顶级VR头显 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="card-copy">
-            <p class="reel-stat">抖音 17.7 万播放 · B 站 1.2 万播放</p>
             <h3>全球五大顶级VR头显</h3>
+            <p class="reel-stat">抖音 17.7 万播放 · B 站 1.2 万播放</p>
             <p>解说文案由 ChatGPT 生成。我自行搜集和筛选素材，再把画面和解说剪成成片。</p>
             <ul class="chain" aria-label="制作类型与平台"><li>ChatGPT 文案</li><li>素材搜集</li><li>剪辑</li></ul>
             <a class="quiet-link" href="https://www.bilibili.com/video/BV1rV3B6MEnv/" target="_blank" rel="noopener">在 B 站观看</a>
@@ -275,8 +277,8 @@
                     title="当车万角色遇上菲比啾比～ · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="card-copy">
-            <p class="reel-stat">B 站 1.9 万播放</p>
             <h3>当车万角色遇上菲比啾比～</h3>
+            <p class="reel-stat">B 站 1.9 万播放</p>
             <p>用 GPT Image 2 生成东方角色的表情包图片，再把这些图剪成混剪短片。</p>
             <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>混剪</li></ul>
             <a class="quiet-link" href="https://www.bilibili.com/video/BV19GVH6DEDc/" target="_blank" rel="noopener">在 B 站观看</a>
@@ -295,44 +297,46 @@
       </div>
     </section>
 
-    <section class="section shell" id="wallpapers" aria-labelledby="wallpapers-title">
-      <div class="section-head">
-        <h2 id="wallpapers-title">AI 动态壁纸</h2>
-        <p>生成构图和镜头，处理循环接缝，再做超分修复，交付可循环使用的桌面壁纸。</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card" data-project-reveal id="fronoru-wallpaper">
-          <h3 class="feature-title">弗糯糯浅海漂浮</h3>
-          <div class="inline-player">
-            <img src="assets/img/fronoru-loop.webp" alt="弗糯糯漂浮在浅海中" width="1280" height="720" loading="lazy">
-            <iframe src="https://player.bilibili.com/player.html?bvid=BV17cTZ6VEvy&amp;autoplay=0&amp;danmaku=0"
-                    title="弗糯糯浅海漂浮 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="card-copy">
-            <p>制作浅海漂浮的画面，用首尾交叉淡化修正循环接缝，超分后上架 Wallpaper Engine 创意工坊。</p>
-            <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>Seedance 2.0</li><li>循环接缝处理</li><li>超分修复</li></ul>
-            <div class="media-links">
-              <a class="quiet-link" href="https://www.bilibili.com/video/BV17cTZ6VEvy/" target="_blank" rel="noopener">在 B 站观看</a>
-              <a class="quiet-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3756997043" target="_blank" rel="noopener">在 Steam 创意工坊查看</a>
+    <section class="section wallpaper-section" id="wallpapers" aria-labelledby="wallpapers-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="wallpapers-title">AI 动态壁纸</h2>
+          <p>生成构图和镜头，处理循环接缝，再做超分修复，交付可循环使用的桌面壁纸。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card" data-project-reveal id="fronoru-wallpaper">
+            <h3 class="feature-title">弗糯糯浅海漂浮</h3>
+            <div class="inline-player">
+              <img src="assets/img/fronoru-loop.webp" alt="弗糯糯漂浮在浅海中" width="1280" height="720" loading="lazy">
+              <iframe src="https://player.bilibili.com/player.html?bvid=BV17cTZ6VEvy&amp;autoplay=0&amp;danmaku=0"
+                      title="弗糯糯浅海漂浮 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
             </div>
-          </div>
-        </article>
-        <article class="feature-card" data-project-reveal id="phoebe-wallpaper">
-          <h3 class="feature-title">菲比飞行壁纸</h3>
-          <div class="inline-player">
-            <img src="assets/img/phoebe-loop.webp" alt="菲比在蓝天与云层间穿梭飞行" width="1600" height="900">
-            <iframe src="https://player.bilibili.com/player.html?bvid=BV1WVTB6YErd&amp;autoplay=0&amp;danmaku=0"
-                    title="菲比飞行壁纸 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="card-copy">
-            <p>用 Seedance 2.0 生成穿云飞行的镜头，完成无缝循环处理并上架创意工坊。</p>
-            <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>Seedance 2.0</li><li>无缝循环</li><li>Wallpaper Engine</li></ul>
-            <div class="media-links">
-              <a class="quiet-link" href="https://www.bilibili.com/video/BV1WVTB6YErd/" target="_blank" rel="noopener">在 B 站观看</a>
-              <a class="quiet-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3755791346" target="_blank" rel="noopener">在 Steam 创意工坊查看</a>
+            <div class="card-copy">
+              <p>制作浅海漂浮的画面，用首尾交叉淡化修正循环接缝，超分后上架 Wallpaper Engine 创意工坊。</p>
+              <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>Seedance 2.0</li><li>循环接缝处理</li><li>超分修复</li></ul>
+              <div class="media-links">
+                <a class="quiet-link" href="https://www.bilibili.com/video/BV17cTZ6VEvy/" target="_blank" rel="noopener">在 B 站观看</a>
+                <a class="quiet-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3756997043" target="_blank" rel="noopener">在 Steam 创意工坊查看</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+          <article class="feature-card" data-project-reveal id="phoebe-wallpaper">
+            <h3 class="feature-title">菲比飞行壁纸</h3>
+            <div class="inline-player">
+              <img src="assets/img/phoebe-loop.webp" alt="菲比在蓝天与云层间穿梭飞行" width="1600" height="900">
+              <iframe src="https://player.bilibili.com/player.html?bvid=BV1WVTB6YErd&amp;autoplay=0&amp;danmaku=0"
+                      title="菲比飞行壁纸 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="card-copy">
+              <p>用 Seedance 2.0 生成穿云飞行的镜头，完成无缝循环处理并上架创意工坊。</p>
+              <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>Seedance 2.0</li><li>无缝循环</li><li>Wallpaper Engine</li></ul>
+              <div class="media-links">
+                <a class="quiet-link" href="https://www.bilibili.com/video/BV1WVTB6YErd/" target="_blank" rel="noopener">在 B 站观看</a>
+                <a class="quiet-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3755791346" target="_blank" rel="noopener">在 Steam 创意工坊查看</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -341,35 +345,35 @@
         <h2 id="automotive-title">汽车节目与短视频</h2>
         <p>从汽车节目正片和抖音成片里选取的画面。</p>
       </div>
-      <article class="auto-group" data-project-reveal aria-labelledby="auto-tv-title">
+      <article class="auto-group" aria-labelledby="auto-tv-title">
         <div class="auto-group-head">
           <h3 id="auto-tv-title">电视节目</h3>
           <p>相机、稳定器和无人机拍摄，用 Premiere Pro 和剪映剪辑。</p>
         </div>
         <div class="auto-tv">
           <figure class="auto-still">
-            <img src="assets/img/auto-tv-epai008.webp" alt="黑色奕派 008 停在玻璃幕墙建筑前，展示完整车身侧面" width="1216" height="684" loading="lazy" decoding="async">
-            <figcaption><strong>奕派 008</strong><span>车身侧面</span></figcaption>
+            <img src="assets/img/auto-tv-epai008-sunset.webp" alt="银色奕派 008 在日落逆光下驶过开阔路面" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption><strong>奕派 008</strong><span>日落行驶</span></figcaption>
           </figure>
           <figure class="auto-still">
-            <img src="assets/img/auto-tv-defender110-detail.webp" alt="卫士 110 的外挂备胎和车尾细节" width="1120" height="630" loading="lazy" decoding="async">
+            <img src="assets/img/auto-tv-defender110-broadcast.webp" alt="树荫下的卫士 110 车尾，镜头对准外挂备胎与尾灯" width="1280" height="720" loading="lazy" decoding="async">
             <figcaption><strong>卫士 110</strong><span>车尾细节</span></figcaption>
           </figure>
           <figure class="auto-still">
-            <img src="assets/img/auto-tv-hyper-ht2024.webp" alt="昊铂 HT 2024 的电子后视镜与车顶控制区" width="1120" height="630" loading="lazy" decoding="async">
-            <figcaption><strong>昊铂 HT 2024</strong><span>座舱细节</span></figcaption>
+            <img src="assets/img/auto-tv-hyper-ht2024-front.webp" alt="蓝色昊铂 HT 2024 停在绿树和石板路旁的正面画面" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption><strong>昊铂 HT 2024</strong><span>正面外观</span></figcaption>
           </figure>
           <figure class="auto-still">
-            <img src="assets/img/auto-tv-tank700-headlamp.webp" alt="坦克 700 的圆形车灯和灯组纹理" width="1120" height="630" loading="lazy" decoding="async">
-            <figcaption><strong>坦克 700</strong><span>灯组特写</span></figcaption>
+            <img src="assets/img/auto-tv-tank700-front.webp" alt="从低机位取景的坦克 700 车头，可见灯组、格栅和轮胎" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption><strong>坦克 700</strong><span>低机位车头</span></figcaption>
           </figure>
           <figure class="auto-still">
-            <img src="assets/img/auto-tv-bao5-aerial.webp" alt="无人机俯拍停在高台上的黄色方程豹 豹 5" width="1088" height="612" loading="lazy" decoding="async">
+            <img src="assets/img/auto-tv-bao5-broadcast-aerial.webp" alt="无人机俯拍停在高台上的黄色方程豹 豹 5" width="1120" height="630" loading="lazy" decoding="async">
             <figcaption><strong>方程豹 豹 5</strong><span>无人机航拍</span></figcaption>
           </figure>
         </div>
       </article>
-      <article class="auto-group" data-project-reveal aria-labelledby="auto-social-title">
+      <article class="auto-group" aria-labelledby="auto-social-title">
         <div class="auto-group-head">
           <h3 id="auto-social-title">企业抖音</h3>
           <p>竖屏汽车短视频。用 Premiere Pro 和剪映完成剪辑与字幕。</p>
@@ -388,8 +392,12 @@
             <figcaption><strong>昊铂 GT</strong><span>前灯特写</span></figcaption>
           </figure>
           <figure class="auto-still">
-            <img src="assets/img/auto-social-gaoshan.webp" alt="高山 MPV 后排车门旁的扶手和内饰" width="660" height="1174" loading="lazy" decoding="async">
-            <figcaption><strong>高山 MPV</strong><span>内饰细节</span></figcaption>
+            <img src="assets/img/auto-social-gaoshan-cabin.webp" alt="从车尾看高山 MPV 的两张米色座椅、通道与中控台" width="660" height="1174" loading="lazy" decoding="async">
+            <figcaption><strong>高山 MPV</strong><span>座舱全景</span></figcaption>
+          </figure>
+          <figure class="auto-still">
+            <img src="assets/img/auto-social-wuling-starlight.webp" alt="浅蓝色五菱星光的前舱盖、车标和灯带" width="660" height="1174" loading="lazy" decoding="async">
+            <figcaption><strong>五菱星光</strong><span>前脸线条</span></figcaption>
           </figure>
           <figure class="auto-still">
             <img src="assets/img/auto-social-panda-mini.webp" alt="熊猫 mini 车内的方向盘和门板" width="660" height="1174" loading="lazy" decoding="async">
