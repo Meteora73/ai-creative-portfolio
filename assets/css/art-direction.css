@@ -246,7 +246,7 @@
   letter-spacing: -.04em;
 }
 
-.screening-section .card-copy :is(h3, h4) {
+.short-heading h4 {
   color: var(--screen-ink);
   font-size: clamp(1.2rem, 2.08vw, 1.68rem);
   font-weight: 670;
@@ -363,15 +363,37 @@
 
 @media (max-width: 768px) {
   .wallpaper-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .screening-section .reel-card { row-gap: 12px; }
+  .screening-section .inline-player { order: 0; margin-bottom: 0; }
+
+  .screening-section .vertical-player {
+    justify-self: center;
+    width: min(84%, 17rem);
+    aspect-ratio: 9 / 16;
+  }
+
+  .short-heading { gap: 5px; }
+  .screening-heading .ranking-note { font-size: .86rem; line-height: 1.55; }
+  .independent-heading { margin-bottom: clamp(26px, 8vw, 42px); }
 }
 
 @media (max-width: 700px) {
-  .mast-inner { gap: clamp(7px, 2.4vw, 17px); }
+  .mast-inner {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+    width: calc(100% - 16px);
+  }
 
   .mast-inner a {
-    font-size: clamp(.73rem, 3.33vw, .875rem);
-    letter-spacing: -.01em;
+    justify-content: center;
+    min-height: 48px;
+    font-size: clamp(.735rem, 3.25vw, .89rem);
+    letter-spacing: -.015em;
   }
+
+  .mast-inner a:focus-visible { outline-offset: -2px; }
 
   .hero::after {
     background:
