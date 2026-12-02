@@ -4,6 +4,7 @@
   const box = document.querySelector("#lightbox");
   const boxTitle = box.querySelector("#lightbox-title");
   const boxContent = box.querySelector("#lightbox-content");
+  const galleryRotation = new Set();
   let boxOpener;
 
   function openBox(opener, media) {
@@ -12,6 +13,7 @@
     boxContent.replaceChildren(media);
     box.showModal();
     document.body.classList.add("dialog-open");
+    galleryRotation.forEach(plan => plan());
   }
 
   box.querySelector(".close-button").addEventListener("click", () => box.close());
@@ -25,6 +27,7 @@
     boxContent.replaceChildren();
     document.body.classList.remove("dialog-open");
     boxOpener?.focus({ preventScroll: true });
+    galleryRotation.forEach(plan => plan());
   });
 
   for (const button of document.querySelectorAll("button[data-image]")) {
@@ -38,6 +41,104 @@
 
   const tracks = document.querySelectorAll(".gallery-track");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const tour = document.querySelector(".midila-tour");
+  if (tour) {
+    const chapters = [...tour.querySelectorAll("button[data-midila-image]")];
+    const media = tour.querySelector(".midila-stage-media");
+    const caption = tour.querySelector(".midila-stage figcaption");
+    const scrollChapters = matchMedia("(min-width: 880px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)");
+    let active = 0;
+    let requested = 0;
+    let scrollIndex = -1;
+    let frame = 0;
+
+    function markChapter(index) {
+      chapters[active].setAttribute("aria-pressed", "false");
+      chapters[index].setAttribute("aria-pressed", "true");
+      active = index;
+    }
+
+    function showChapter(index) {
+      if (index === requested) return;
+      requested = index;
+      if (index === active) return;
+
+      const chapter = chapters[index];
+      const image = new Image(600, 800);
+      image.alt = chapter.dataset.midilaAlt;
+      image.decoding = "async";
+      image.addEventListener("load", () => {
+        if (requested !== index || active === index) return;
+        const previous = media.lastElementChild;
+        const direction = index > active ? "forward" : "backward";
+        caption.textContent = chapter.dataset.midilaTitle;
+        markChapter(index);
+
+        if (reducedMotion.matches) {
+          media.replaceChildren(image);
+          return;
+        }
+
+        media.dataset.direction = direction;
+        previous.setAttribute("aria-hidden", "true");
+        previous.className = "midila-stage-outgoing";
+        image.className = "midila-stage-incoming";
+        image.addEventListener("animationend", () => {
+          previous.remove();
+          image.classList.remove("midila-stage-incoming");
+        }, { once: true });
+        media.replaceChildren(previous, image);
+      }, { once: true });
+      image.addEventListener("error", () => {
+        if (requested === index) requested = active;
+      }, { once: true });
+      image.src = `assets/img/${chapter.dataset.midilaImage}.webp`;
+    }
+
+    function updateFromScroll() {
+      frame = 0;
+      if (!scrollChapters.matches) return;
+      const referenceLine = Math.min(230, window.innerHeight * .27);
+      const bounds = tour.getBoundingClientRect();
+      if (bounds.top > referenceLine || bounds.bottom < referenceLine) return;
+
+      let nearest = 0;
+      let distance = Infinity;
+      chapters.forEach((chapter, index) => {
+        const rect = chapter.getBoundingClientRect();
+        const offset = Math.abs(rect.top + rect.height / 2 - referenceLine);
+        if (offset < distance) {
+          nearest = index;
+          distance = offset;
+        }
+      });
+
+      if (nearest === scrollIndex) return;
+      scrollIndex = nearest;
+      showChapter(nearest);
+    }
+
+    function scheduleChapters() {
+      if (!frame && scrollChapters.matches) frame = requestAnimationFrame(updateFromScroll);
+    }
+
+    chapters.forEach((chapter, index) => {
+      chapter.removeAttribute("aria-current");
+      chapter.setAttribute("aria-pressed", String(index === active));
+      chapter.addEventListener("click", () => showChapter(index));
+    });
+    tour.dataset.midilaReady = "";
+    window.addEventListener("scroll", scheduleChapters, { passive: true });
+    window.addEventListener("resize", scheduleChapters, { passive: true });
+    scrollChapters.addEventListener("change", scheduleChapters);
+    reducedMotion.addEventListener("change", event => {
+      if (!event.matches) return;
+      media.querySelector(".midila-stage-outgoing")?.remove();
+      media.lastElementChild.classList.remove("midila-stage-incoming");
+    });
+    scheduleChapters();
+  }
 
   for (const track of tracks) {
     const gallery = track.closest(".gallery");
@@ -69,9 +170,14 @@
     function updateActive() {
       const index = nearestSlide();
       if (active === index) return;
-      slides[active]?.removeAttribute("data-active");
+      if (active !== -1) {
+        slides[active].removeAttribute("data-active");
+        slides[active].querySelector("button").removeAttribute("aria-current");
+        gallery.dataset.galleryDirection = index > active ? "next" : "previous";
+      }
       active = index;
       slides[active].setAttribute("data-active", "");
+      slides[active].querySelector("button").setAttribute("aria-current", "true");
       previous.disabled = active === 0;
       next.disabled = active === slides.length - 1;
       const position = String(active + 1).padStart(2, "0");
@@ -126,6 +232,7 @@
       if (event.deltaX || event.shiftKey) setRotation(false);
     }, { passive: true });
     document.addEventListener("visibilitychange", planRotation);
+    galleryRotation.add(planRotation);
     reducedMotion.addEventListener("change", event => {
       rotation.hidden = event.matches;
       if (event.matches) setRotation(false);
@@ -208,18 +315,17 @@
   motion.registerPlugin(scrollTrigger);
   motion.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     if (!location.hash && window.scrollY < 40) {
-      motion.timeline({ defaults: { ease: "power3.out" } })
-        .from(".hero-line > span", { yPercent: 104, duration: .69, stagger: .11, clearProps: "transform" })
-        .from(".hero-name, .hero-location, .hero-summary, .hero-actions", {
-          y: 13, opacity: .55, duration: .45, stagger: .055, clearProps: "opacity,transform"
-        }, .12)
-        .from(".hero-index", {
-          y: 17, opacity: .62, clipPath: "inset(0 0 10%)", duration: .63, clearProps: "opacity,transform,clipPath"
-        }, .21);
+      motion.timeline({ defaults: { ease: "power4.out" } })
+        .from(".hero-line > span", {
+          yPercent: 110, duration: .58, stagger: .09, clearProps: "transform"
+        })
+        .from(".hero-byline, .hero-copy", {
+          y: 10, opacity: .55, duration: .44, stagger: .07, clearProps: "opacity,transform"
+        }, .19);
     }
 
     const targets = document.querySelectorAll(
-      ".section-head, .works-heading, .skill-row, .experience-list, [data-project-reveal], .auto-group-head, .auto-still"
+      ".section-head, .works-heading, .ip-feature, .gallery, .reel-card, .feature-card, .project-row, .auto-group-head, .auto-still"
     );
 
     for (const element of targets) {
@@ -230,15 +336,28 @@
       };
       scrollTrigger.create({
         trigger: element,
-        start: element.matches(".reel-card, .gallery") ? "top 90%" : "top 88%",
-        end: "bottom 12%",
+        start: "top 90%",
+        end: "bottom 9%",
         onRefresh: setScrollState,
         onUpdate: setScrollState
       });
     }
 
+    const masthead = document.querySelector(".masthead");
+    const updateProgress = trigger => {
+      const progress = trigger.progress.toFixed(4);
+      masthead.style.setProperty("--reading-progress", progress);
+    };
+    scrollTrigger.create({
+      start: 0,
+      end: "max",
+      onRefresh: updateProgress,
+      onUpdate: updateProgress
+    });
+
     return () => {
       for (const element of targets) delete element.dataset.scrollState;
+      masthead.style.removeProperty("--reading-progress");
     };
   });
 })();
