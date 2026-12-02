@@ -177,8 +177,26 @@ ul { padding: 0; list-style: none; }
 .auto-group-head h3 { color: var(--accent); font-size: clamp(1.26rem, 2.3vw, 1.92rem); font-weight: 660; letter-spacing: -.028em; }
 .auto-group-head p { color: var(--muted); }
 .auto-tv, .auto-social { display: grid; gap: clamp(12px, 2.2vw, 28px); align-items: start; }
-.auto-tv { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.auto-tv .auto-still:first-child { grid-column: span 2; grid-row: span 2; }
+.auto-tv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.auto-tv .auto-still:first-child { grid-column: 1 / -1; }
+.auto-tv .photo-button { aspect-ratio: 16 / 9; }
+.auto-tv .photo-button img { height: 100%; object-fit: contain; }
+
+@media (min-width: 1000px) {
+  .auto-tv {
+    --tv-column-gap: clamp(16px, 2.2vw, 28px);
+    --tv-row-gap: clamp(14px, 1.6vw, 24px);
+    --tv-caption-height: 2.1rem;
+    /* The wider frame absorbs the height of the captions and gap between the two smaller rows. */
+    --tv-feature-width: calc(50% - var(--tv-column-gap) + (var(--tv-caption-height) + var(--tv-row-gap)) / 1.125);
+    grid-template-columns: var(--tv-feature-width) repeat(2, minmax(0, 1fr));
+    gap: var(--tv-row-gap) var(--tv-column-gap);
+  }
+
+  .auto-tv .auto-still:first-child { grid-column: 1; grid-row: span 2; }
+  .auto-tv .auto-still figcaption { min-block-size: var(--tv-caption-height); }
+}
+
 .auto-social { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .auto-still { min-width: 0; }
 .auto-still img { width: 100%; height: auto; border-radius: var(--frame); background: var(--surface-deep); }
@@ -234,8 +252,6 @@ footer a:hover { color: var(--accent-hover); }
 
   .project-row { gap: 4px; }
   .auto-group-head { flex-direction: column; align-items: start; }
-  .auto-tv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .auto-tv .auto-still:first-child { grid-column: 1 / -1; grid-row: auto; }
   .auto-still figcaption { gap: 1px 7px; font-size: .89rem; }
   .auto-still figcaption span { font-size: .82rem; }
   .foot-inner { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 6px; }
