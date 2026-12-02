@@ -299,20 +299,14 @@
       scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
     });
 
-    motion.fromTo(".wallpaper-section", {
-      "--tide-x": "3%",
-      "--tide-y": "1%",
-      "--tide-angle": "-22deg"
-    }, {
-      "--tide-x": "-8%",
-      "--tide-y": "-9%",
-      "--tide-angle": "-9deg",
-      ease: "none",
-      scrollTrigger: { trigger: ".wallpaper-section", start: "top bottom", end: "bottom top", scrub: true }
+    const wallpaper = document.querySelector(".wallpaper-section");
+    const observeWater = new IntersectionObserver(([entry]) => {
+      wallpaper.toggleAttribute("data-water-motion", entry.isIntersecting);
     });
+    observeWater.observe(wallpaper);
 
     const targets = document.querySelectorAll(
-      ".section-head, .independent-heading, .ip-feature, .ink-feature, .midila-card, .gallery, .reel-card, .feature-card, .auto-group-head, .auto-still"
+      ".midila-card, .reel-card, .feature-card, .auto-still"
     );
 
     for (const element of targets) {
@@ -327,8 +321,8 @@
       };
       scrollTrigger.create({
         trigger: element,
-        start: "top 90%",
-        end: "bottom 9%",
+        start: "top 94%",
+        end: "bottom 6%",
         onRefresh: setScrollState,
         onUpdate: setScrollState
       });
@@ -347,6 +341,8 @@
     });
 
     return () => {
+      observeWater.disconnect();
+      wallpaper.removeAttribute("data-water-motion");
       for (const element of targets) delete element.dataset.scrollState;
       masthead.style.removeProperty("--reading-progress");
     };

@@ -10,7 +10,9 @@
   --on-accent: #2b1924;
   --midila-panel: #241620;
   --midila-frame: #513746;
-  background: var(--surface);
+  background:
+    radial-gradient(ellipse at 80% 19%, rgb(134 71 104 / .2), transparent 55%),
+    var(--surface);
   border-color: var(--line);
 }
 
@@ -89,8 +91,7 @@
   width: min(100%, 365px);
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border: clamp(4px, .65vw, 8px) solid var(--midila-panel);
-  border-radius: clamp(13px, 2vw, 24px);
+  border-radius: 12.5% / 9.375%;
   background: var(--midila-panel);
   box-shadow: 0 0 0 1px var(--line-strong), 0 20px 44px rgb(17 8 16 / .54);
 }
@@ -98,7 +99,8 @@
 .midila-story-frame img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  scale: 1.04;
 }
 
 .midila-story-caption {
@@ -142,6 +144,16 @@
     position: sticky;
     top: var(--midila-sticky-top);
     isolation: isolate;
+  }
+
+  [data-stacked] .midila-sticky::before {
+    position: absolute;
+    z-index: -1;
+    inset: 1% 0 3% 33%;
+    background: radial-gradient(circle, rgb(252 223 202 / .22) .7px, transparent 1px) 0 0 / 21px 21px;
+    mask-image: radial-gradient(ellipse at 58% 47%, #000, transparent 73%);
+    pointer-events: none;
+    content: "";
   }
 
   [data-stacked] .midila-cards {
@@ -296,10 +308,14 @@
   --on-accent: #f4f7ee;
   --midila-panel: #dddfd2;
   --midila-frame: #e4e6dd;
+  --frame: 8px;
   padding: clamp(18px, 4.5vw, 60px);
   border: 1px solid #f0e9d7;
   border-radius: 12px;
-  background: var(--surface);
+  background:
+    linear-gradient(117deg, var(--surface) 43%, transparent 88%),
+    radial-gradient(circle, rgb(63 82 60 / .19) .7px, transparent 1px) 0 0 / 15px 15px,
+    var(--surface);
   color: var(--text);
   color-scheme: light;
 }
@@ -335,7 +351,7 @@
   grid-area: 1 / 1;
   width: min(55%, 218px);
   height: auto;
-  border-radius: 7px;
+  border-radius: var(--frame);
   box-shadow: 0 12px 27px rgb(30 38 25 / .22);
 }
 
