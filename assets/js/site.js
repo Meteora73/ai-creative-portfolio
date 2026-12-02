@@ -312,7 +312,7 @@
     });
 
     const targets = document.querySelectorAll(
-      ".section-head, .independent-heading, .ip-feature, .ink-feature, .midila-card, .gallery, .reel-card, .feature-card, .project-row, .auto-group-head, .auto-still"
+      ".section-head, .independent-heading, .ip-feature, .ink-feature, .midila-card, .gallery, .reel-card, .feature-card, .auto-group-head, .auto-still"
     );
 
     for (const element of targets) {

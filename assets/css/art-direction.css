@@ -334,17 +334,6 @@
 
 .auto-works .photo-button { outline: 1px solid #aa9a86; }
 
-#experiments {
-  --accent: #d0cde8;
-  --accent-hover: #f6f2ff;
-  --muted: #c2bdcf;
-  --line: #484256;
-  --line-strong: #696177;
-  background: #272331;
-  box-shadow: 0 0 0 100vmax #272331;
-  clip-path: inset(0 -100vmax);
-}
-
 #contact {
   --accent: #ffe2cd;
   --accent-hover: #fff4ec;

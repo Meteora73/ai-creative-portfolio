@@ -342,12 +342,6 @@
 .ink-display .ink-display-back { transform: translate(26%, 7%) rotate(9deg); }
 .ink-display .ink-display-front { transform: translate(-20%, -2%) rotate(-6deg); }
 
-.more-development {
-  display: flex;
-  justify-content: end;
-  margin-top: 20px;
-}
-
 @media (max-width: 700px) {
   .ink-feature { grid-template-columns: minmax(0, 1fr); }
 }
