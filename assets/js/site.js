@@ -45,16 +45,13 @@
   const hero = document.querySelector(".hero");
   const heroBackdrop = hero.querySelector(".hero-backdrop");
   const heroVideo = heroBackdrop.querySelector("video");
-  const heroToggle = hero.querySelector(".hero-video-toggle");
   let heroInView = false;
-  let heroUserPaused = false;
 
   function syncHeroVideo() {
     const keepStill = reducedMotion.matches;
-    heroToggle.hidden = keepStill || Boolean(heroVideo.error);
     if (keepStill) heroBackdrop.classList.remove("has-played");
 
-    if (keepStill || !heroInView || document.hidden || heroUserPaused || heroVideo.error) {
+    if (keepStill || !heroInView || document.hidden || heroVideo.error) {
       heroVideo.pause();
       return;
     }
@@ -64,26 +61,13 @@
   }
 
   heroVideo.addEventListener("playing", () => {
-    if (reducedMotion.matches || !heroInView || document.hidden || heroUserPaused) {
+    if (reducedMotion.matches || !heroInView || document.hidden) {
       heroVideo.pause();
       return;
     }
     heroBackdrop.classList.add("has-played");
-    heroToggle.dataset.playing = "";
-    heroToggle.setAttribute("aria-label", "暂停首屏视频");
   });
-  heroVideo.addEventListener("pause", () => {
-    delete heroToggle.dataset.playing;
-    heroToggle.setAttribute("aria-label", "播放首屏视频");
-  });
-  heroVideo.addEventListener("error", () => {
-    heroBackdrop.classList.remove("has-played");
-    heroToggle.hidden = true;
-  });
-  heroToggle.addEventListener("click", () => {
-    heroUserPaused = !heroVideo.paused;
-    syncHeroVideo();
-  });
+  heroVideo.addEventListener("error", () => heroBackdrop.classList.remove("has-played"));
   const heroObserver = new IntersectionObserver(([entry]) => {
     heroInView = entry.isIntersecting && entry.intersectionRatio >= .15;
     syncHeroVideo();

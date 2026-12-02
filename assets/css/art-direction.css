@@ -121,45 +121,6 @@
   color: var(--accent);
 }
 
-.hero-media-controls {
-  position: absolute;
-  right: 0;
-  bottom: clamp(20px, 4.2vh, 38px);
-}
-
-.hero-video-toggle {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid rgb(254 236 225 / .42);
-  border-radius: 50%;
-  background: rgb(13 21 34 / .68);
-  color: #fff8f1;
-}
-
-.hero-video-toggle:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.hero-video-toggle > span {
-  width: 0;
-  height: 0;
-  margin-inline-start: 2px;
-  border-block: 6px solid transparent;
-  border-inline-start: 9px solid currentColor;
-}
-
-.hero-video-toggle[data-playing] > span {
-  width: 9px;
-  height: 12px;
-  margin: 0;
-  border: solid currentColor;
-  border-width: 0 2px;
-}
-
 .skills-section, .auto-works {
   --text: #222a32;
   --muted: #424d56;
