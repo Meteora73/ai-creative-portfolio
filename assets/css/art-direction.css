@@ -380,14 +380,16 @@
 
 @media (max-width: 700px) {
   .mast-inner {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 0;
-    width: calc(100% - 16px);
+    width: max-content;
+    max-width: calc(100% - 16px);
+    gap: clamp(3px, calc(5vw - 9px), 18px);
   }
+
+  .mast-inner a[href="#top"] { display: none; }
 
   .mast-inner a {
     justify-content: center;
+    min-width: 44px;
     min-height: 48px;
     font-size: clamp(.735rem, 3.25vw, .89rem);
     letter-spacing: -.015em;
@@ -440,6 +442,10 @@
   margin-top: 12px;
   font-size: clamp(1.42rem, 3.4vw, 3.5rem);
   font-weight: 580;
+}
+
+@media (min-width: 701px) {
+  .contact-email { font-size: 1.25rem; font-weight: 540; }
 }
 
 .profile-links { display: flex; justify-content: end; }
