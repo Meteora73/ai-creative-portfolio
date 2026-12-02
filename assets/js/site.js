@@ -299,11 +299,13 @@
       scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
     });
 
-    const wallpaper = document.querySelector(".wallpaper-section");
-    const observeWater = new IntersectionObserver(([entry]) => {
-      wallpaper.toggleAttribute("data-water-motion", entry.isIntersecting);
+    const decorations = document.querySelectorAll(".wallpaper-section, .decorated-card");
+    const observeMotion = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        target.toggleAttribute("data-motion-in-view", isIntersecting);
+      }
     });
-    observeWater.observe(wallpaper);
+    decorations.forEach(decoration => observeMotion.observe(decoration));
 
     const targets = document.querySelectorAll(
       ".midila-card, .reel-card, .feature-card, .auto-still"
@@ -341,8 +343,8 @@
     });
 
     return () => {
-      observeWater.disconnect();
-      wallpaper.removeAttribute("data-water-motion");
+      observeMotion.disconnect();
+      decorations.forEach(decoration => decoration.removeAttribute("data-motion-in-view"));
       for (const element of targets) delete element.dataset.scrollState;
       masthead.style.removeProperty("--reading-progress");
     };

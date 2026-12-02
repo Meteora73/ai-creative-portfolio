@@ -371,6 +371,61 @@
     #422733;
 }
 
+/* Adapted from Pattern Craft's masked grids and dot texture (MIT). */
+.decorated-card {
+  --detail-ink: var(--accent);
+  --detail-tile: 15px 15px;
+  --detail-pattern:
+    linear-gradient(to right, var(--detail-ink) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--detail-ink) 1px, transparent 1px);
+  --detail-offset: -5px;
+  position: relative;
+  isolation: isolate;
+}
+
+.decorated-card:is(.credential, .skill-row, .experience-list, .ink-project, .ink-feature, .gallery-slide) {
+  --detail-tile: 13px 13px;
+  --detail-pattern: radial-gradient(circle at 1px 1px, var(--detail-ink) .85px, transparent 1px);
+}
+
+.decorated-card:is(.reel-card, .feature-card) {
+  --detail-tile: 26px 15px;
+  --detail-pattern:
+    linear-gradient(to right, var(--detail-ink) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--detail-ink) 1px, transparent 1px),
+    radial-gradient(circle, var(--detail-ink) .7px, transparent 1px);
+}
+
+.decorated-card:is(.credential, .experience-list, .ink-project, .foot-inner) {
+  --detail-offset: 0px;
+}
+
+.decorated-card::before,
+.decorated-card::after {
+  position: absolute;
+  z-index: -1;
+  bottom: var(--detail-offset);
+  pointer-events: none;
+  content: "";
+}
+
+.decorated-card::before {
+  inset-inline: 0;
+  height: clamp(13px, 24%, 39px);
+  background-image: var(--detail-pattern);
+  background-size: var(--detail-tile);
+  mask-image: radial-gradient(ellipse at 100% 100%, #000 9%, transparent 72%);
+  opacity: .24;
+}
+
+.decorated-card::after {
+  inset-inline-start: 0;
+  width: min(67px, 30%);
+  height: 1px;
+  background: linear-gradient(90deg, var(--detail-ink) 28%, transparent);
+  opacity: .56;
+}
+
 @media (min-width: 960px) {
   .skills-section .skill-row {
     grid-template-columns: minmax(167px, .54fr) minmax(0, 1.46fr);
