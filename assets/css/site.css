@@ -117,22 +117,18 @@ ul { padding: 0; list-style: none; }
 .gallery-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 16px; margin-bottom: 12px; }
 .gallery-toolbar h4 { color: var(--accent); font-size: clamp(1.07rem, 1.55vw, 1.27rem); }
 .gallery-controls { display: flex; align-items: center; gap: 6px; }
-.gallery-count { min-width: 51px; margin-right: 4px; color: var(--muted); font: .82rem/1 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gallery-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface); color: var(--accent); transition: background .2s, border-color .2s, color .2s; }
-.gallery-controls .gallery-rotation { width: auto; padding-inline: 10px; font-size: .85rem; white-space: nowrap; }
 .gallery-controls button:not(:disabled):hover { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .gallery-controls button:disabled { opacity: .48; }
 .gallery-controls i { width: .5rem; height: .5rem; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg) translate(-1px, 1px); }
 .gallery-controls [data-gallery-step="-1"] i { transform: rotate(225deg) translate(-1px, 1px); }
-.gallery-track { --slide-width: 26.15%; --slide-gap: clamp(11px, 1.7vw, 22px); position: relative; display: flex; gap: var(--slide-gap); padding: 1px 0 9px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #5d6370 var(--surface); }
-.gallery-track::after { content: ""; flex: 0 0 max(0px, calc(100% - var(--slide-width) - var(--slide-gap))); }
-.gallery-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.gallery-track { --slide-width: 26.15%; --slide-gap: clamp(11px, 1.7vw, 22px); position: relative; display: flex; gap: var(--slide-gap); padding: 1px 0 9px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #5d6370 var(--surface); }
+.gallery-track.is-dragging { cursor: grabbing; user-select: none; }
 .gallery-track.is-dragging button { cursor: grabbing; }
-.gallery-slide { flex: 0 0 var(--slide-width); min-width: 0; scroll-snap-align: start; }
-.gallery-slide button { display: block; width: 100%; overflow: hidden; padding: 0; border: 1px solid var(--line); border-radius: var(--frame); background: var(--surface-deep); transition: border-color .25s, background .25s; }
-.gallery-slide[data-active] button, .gallery-slide button:hover { border-color: var(--accent-hover); background: #282e36; }
+.gallery-slide { flex: 0 0 var(--slide-width); min-width: 0; }
+.gallery-slide button { display: block; width: 100%; overflow: hidden; padding: 0; border: 0; border-radius: var(--frame); background: transparent; }
 .gallery-slide button:focus-visible { outline-offset: -4px; }
-.gallery-slide img { width: 100%; height: clamp(258px, 29vw, 420px); object-fit: contain; }
+.gallery-slide img { width: 100%; height: auto; aspect-ratio: 3 / 5; }
 .gallery-slide figcaption { display: flex; justify-content: space-between; gap: 3px 10px; flex-wrap: wrap; padding: 9px 0 4px; font-size: .94rem; }
 .gallery-slide figcaption small { color: var(--muted); font-size: .83rem; }
 .gallery-slide[data-active] figcaption strong { color: var(--accent); }
@@ -232,7 +228,6 @@ footer a:hover { color: var(--accent-hover); }
   .skill-row { padding-block: 15px; }
   .ip-feature { gap: 21px; }
   .gallery-track { --slide-width: 72%; }
-  .gallery-slide img { height: clamp(225px, 72vw, 370px); }
   .project-row { grid-template-columns: 1fr; }
   .reel-card { gap: 13px; }
 
@@ -255,7 +250,6 @@ footer a:hover { color: var(--accent-hover); }
   :root { --shell: calc(100% - 28px); }
   .mast-inner { gap: 11px; }
   .mast-inner a { font-size: .78rem; }
-  .gallery-controls button { width: 41px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }

@@ -44,6 +44,8 @@
     --motion-edge: 9%;
   }
 
+  .midila-card[data-scroll-state] { --motion-distance: 28px; }
+
   [data-scroll-state="below"] {
     --motion-shift: var(--motion-distance);
     --motion-clip: inset(var(--motion-edge) 0 0);

@@ -4,7 +4,6 @@
   const box = document.querySelector("#lightbox");
   const boxTitle = box.querySelector("#lightbox-title");
   const boxContent = box.querySelector("#lightbox-content");
-  const galleryRotation = new Set();
   let boxOpener;
 
   function openBox(opener, media) {
@@ -13,7 +12,6 @@
     boxContent.replaceChildren(media);
     box.showModal();
     document.body.classList.add("dialog-open");
-    galleryRotation.forEach(plan => plan());
   }
 
   box.querySelector(".close-button").addEventListener("click", () => box.close());
@@ -27,7 +25,6 @@
     boxContent.replaceChildren();
     document.body.classList.remove("dialog-open");
     boxOpener?.focus({ preventScroll: true });
-    galleryRotation.forEach(plan => plan());
   });
 
   for (const button of document.querySelectorAll("button[data-image]")) {
@@ -76,133 +73,34 @@
   document.addEventListener("visibilitychange", syncHeroVideo);
   reducedMotion.addEventListener("change", syncHeroVideo);
 
-  const tour = document.querySelector(".midila-tour");
-  if (tour) {
-    const chapters = [...tour.querySelectorAll("button[data-midila-image]")];
-    const media = tour.querySelector(".midila-stage-media");
-    const caption = tour.querySelector(".midila-stage figcaption");
-    const scrollChapters = matchMedia("(min-width: 880px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)");
-    let active = 0;
-    let requested = 0;
-    let scrollIndex = -1;
-    let frame = 0;
-
-    function markChapter(index) {
-      chapters[active].setAttribute("aria-pressed", "false");
-      chapters[index].setAttribute("aria-pressed", "true");
-      active = index;
-    }
-
-    function showChapter(index) {
-      if (index === requested) return;
-      requested = index;
-      if (index === active) return;
-
-      const chapter = chapters[index];
-      const image = new Image(600, 800);
-      image.alt = chapter.dataset.midilaAlt;
-      image.decoding = "async";
-      image.addEventListener("load", () => {
-        if (requested !== index || active === index) return;
-        const previous = media.lastElementChild;
-        const direction = index > active ? "forward" : "backward";
-        caption.textContent = chapter.dataset.midilaTitle;
-        markChapter(index);
-
-        if (reducedMotion.matches) {
-          media.replaceChildren(image);
-          return;
-        }
-
-        media.dataset.direction = direction;
-        previous.setAttribute("aria-hidden", "true");
-        previous.className = "midila-stage-outgoing";
-        image.className = "midila-stage-incoming";
-        image.addEventListener("animationend", () => {
-          previous.remove();
-          image.classList.remove("midila-stage-incoming");
-        }, { once: true });
-        media.replaceChildren(previous, image);
-      }, { once: true });
-      image.addEventListener("error", () => {
-        if (requested === index) requested = active;
-      }, { once: true });
-      image.src = `assets/img/${chapter.dataset.midilaImage}.webp`;
-    }
-
-    function updateFromScroll() {
-      frame = 0;
-      if (!scrollChapters.matches) return;
-      const referenceLine = Math.min(230, window.innerHeight * .27);
-      const bounds = tour.getBoundingClientRect();
-      if (bounds.top > referenceLine || bounds.bottom < referenceLine) return;
-
-      let nearest = 0;
-      let distance = Infinity;
-      chapters.forEach((chapter, index) => {
-        const rect = chapter.getBoundingClientRect();
-        const offset = Math.abs(rect.top + rect.height / 2 - referenceLine);
-        if (offset < distance) {
-          nearest = index;
-          distance = offset;
-        }
-      });
-
-      if (nearest === scrollIndex) return;
-      scrollIndex = nearest;
-      showChapter(nearest);
-    }
-
-    function scheduleChapters() {
-      if (!frame && scrollChapters.matches) frame = requestAnimationFrame(updateFromScroll);
-    }
-
-    chapters.forEach((chapter, index) => {
-      chapter.removeAttribute("aria-current");
-      chapter.setAttribute("aria-pressed", String(index === active));
-      chapter.addEventListener("click", () => showChapter(index));
-    });
-    tour.dataset.midilaReady = "";
-    window.addEventListener("scroll", scheduleChapters, { passive: true });
-    window.addEventListener("resize", scheduleChapters, { passive: true });
-    scrollChapters.addEventListener("change", scheduleChapters);
-    reducedMotion.addEventListener("change", event => {
-      if (!event.matches) return;
-      media.querySelector(".midila-stage-outgoing")?.remove();
-      media.lastElementChild.classList.remove("midila-stage-incoming");
-    });
-    scheduleChapters();
-  }
-
   for (const track of tracks) {
     const gallery = track.closest(".gallery");
     const slides = [...track.querySelectorAll(".gallery-slide")];
     const controls = gallery.querySelector(".gallery-controls");
     const previous = controls.querySelector('[data-gallery-step="-1"]');
     const next = controls.querySelector('[data-gallery-step="1"]');
-    const counter = controls.querySelector(".gallery-count");
-    const rotation = controls.querySelector("[data-gallery-rotation]");
     const announcement = gallery.querySelector(".gallery-announcement");
     let active = -1;
     let scrollFrame = 0;
     let drag;
     let suppressClick = false;
-    let rotating = !reducedMotion.matches;
-    let galleryInView = false;
-    let mouseOverGallery = false;
-    let rotationTimer;
-    let rotationDirection = 1;
+
+    const last = slides.length - 1;
+    function scrollRange() {
+      return Math.max(0, track.scrollWidth - track.clientWidth);
+    }
 
     function nearestSlide() {
-      const left = track.scrollLeft;
-      return slides.reduce((nearest, slide, index) => {
-        const distance = Math.abs(slide.offsetLeft - left);
-        return distance < Math.abs(slides[nearest].offsetLeft - left) ? index : nearest;
-      }, 0);
+      const range = scrollRange();
+      return range ? Math.min(last, Math.max(0, Math.round(track.scrollLeft / range * last))) : 0;
     }
 
     function updateActive() {
-      const index = nearestSlide();
+      const range = scrollRange();
+      const atEnd = range > 1 && track.scrollLeft >= range - 1;
+      const index = atEnd ? last : Math.min(Math.max(0, last - 1), nearestSlide());
+      previous.disabled = track.scrollLeft <= 1;
+      next.disabled = range <= 1 || atEnd;
       if (active === index) return;
       if (active !== -1) {
         slides[active].removeAttribute("data-active");
@@ -212,66 +110,20 @@
       active = index;
       slides[active].setAttribute("data-active", "");
       slides[active].querySelector("button").setAttribute("aria-current", "true");
-      previous.disabled = active === 0;
-      next.disabled = active === slides.length - 1;
-      const position = String(active + 1).padStart(2, "0");
-      const total = String(slides.length).padStart(2, "0");
-      counter.textContent = `${position} / ${total}`;
       const caption = slides[active].querySelector("figcaption strong").textContent;
       announcement.textContent = `第 ${active + 1} 张，共 ${slides.length} 张，${caption}`;
     }
 
     function scrollToSlide(index) {
-      const target = Math.max(0, Math.min(slides.length - 1, index));
-      track.scrollTo({ left: slides[target].offsetLeft, behavior: reducedMotion.matches ? "instant" : "smooth" });
+      const target = Math.max(0, Math.min(last, index));
+      track.scrollTo({
+        left: last ? scrollRange() * target / last : 0,
+        behavior: reducedMotion.matches ? "instant" : "smooth"
+      });
     }
 
-    function planRotation() {
-      clearTimeout(rotationTimer);
-      if (!rotating || !galleryInView || mouseOverGallery || document.hidden || box.open) return;
-      rotationTimer = setTimeout(() => {
-        if (active === 0) rotationDirection = 1;
-        if (active === slides.length - 1) rotationDirection = -1;
-        scrollToSlide(active + rotationDirection);
-        planRotation();
-      }, 4400);
-    }
-
-    function setRotation(enabled) {
-      rotating = enabled;
-      rotation.textContent = enabled ? "暂停轮播" : "开始轮播";
-      announcement.setAttribute("aria-live", enabled ? "off" : "polite");
-      planRotation();
-    }
-
-    function selectManually(index) {
-      setRotation(false);
-      scrollToSlide(index);
-    }
-
-    previous.addEventListener("click", () => selectManually(active - 1));
-    next.addEventListener("click", () => selectManually(active + 1));
-    rotation.addEventListener("click", () => setRotation(!rotating));
-    track.addEventListener("pointerenter", event => {
-      if (event.pointerType !== "mouse") return;
-      mouseOverGallery = true;
-      planRotation();
-    });
-    track.addEventListener("pointerleave", event => {
-      if (event.pointerType !== "mouse") return;
-      mouseOverGallery = false;
-      planRotation();
-    });
-    track.addEventListener("focusin", () => setRotation(false));
-    track.addEventListener("wheel", event => {
-      if (event.deltaX || event.shiftKey) setRotation(false);
-    }, { passive: true });
-    document.addEventListener("visibilitychange", planRotation);
-    galleryRotation.add(planRotation);
-    reducedMotion.addEventListener("change", event => {
-      rotation.hidden = event.matches;
-      if (event.matches) setRotation(false);
-    });
+    previous.addEventListener("click", () => scrollToSlide(active - 1));
+    next.addEventListener("click", () => scrollToSlide(active + 1));
     track.addEventListener("scroll", () => {
       if (scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => {
@@ -285,15 +137,14 @@
         ArrowLeft: active - 1,
         ArrowRight: active + 1,
         Home: 0,
-        End: slides.length - 1
+        End: last
       };
       if (typeof destinations[event.key] !== "number") return;
       event.preventDefault();
-      selectManually(destinations[event.key]);
+      scrollToSlide(destinations[event.key]);
     });
 
     track.addEventListener("pointerdown", event => {
-      setRotation(false);
       if (event.pointerType !== "mouse" || event.button !== 0) return;
       suppressClick = false;
       drag = { id: event.pointerId, start: event.clientX, left: track.scrollLeft, moved: false };
@@ -334,21 +185,104 @@
     }, true);
 
     controls.hidden = false;
-    rotation.hidden = reducedMotion.matches;
-    setRotation(rotating);
     updateActive();
-    const galleryObserver = new IntersectionObserver(([entry]) => {
-      galleryInView = entry.intersectionRatio >= .35;
-      planRotation();
-    }, { threshold: .35 });
-    galleryObserver.observe(track);
+    const gallerySize = new ResizeObserver(updateActive);
+    gallerySize.observe(track);
   }
 
   const motion = window.gsap;
   const scrollTrigger = window.ScrollTrigger;
   if (!motion || !scrollTrigger) return;
   motion.registerPlugin(scrollTrigger);
-  motion.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+  const responsiveMotion = motion.matchMedia();
+  responsiveMotion.add("(min-width: 880px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)", () => {
+    const tour = document.querySelector(".midila-tour");
+    const sequence = tour.querySelector(".midila-scroll-sequence");
+    const sticky = sequence.querySelector(".midila-sticky");
+    const navigation = sticky.querySelector(".midila-navigation");
+    const hint = tour.querySelector(".midila-scroll-hint");
+    const cards = [...sequence.querySelectorAll(".midila-card")].map(card => ({
+      card,
+      frame: card.querySelector(".midila-story-frame"),
+      caption: card.querySelector(".midila-story-caption")
+    }));
+    const buttons = [...navigation.querySelectorAll("button")];
+    const stops = cards.length - 1;
+    const clamp = motion.utils.clamp(0, 1);
+    let active = -1;
+
+    tour.dataset.stacked = "";
+    tour.style.setProperty("--midila-stops", stops);
+    navigation.hidden = false;
+    hint.hidden = false;
+    cards.forEach(({ frame }, index) => { frame.style.zIndex = cards.length - index; });
+
+    function showDeck(progress) {
+      if (!tour.hasAttribute("data-stacked")) return;
+
+      const current = progress * stops;
+      const stop = Math.floor(current);
+      const phase = clamp((current - stop - .12) / .76);
+      const position = stop + phase * phase * (3 - 2 * phase);
+      const nearest = Math.min(stops, Math.round(position));
+      const fanSpacing = window.innerWidth < 1024 ? 17 : 22;
+
+      cards.forEach(({ frame, caption }, index) => {
+        const distance = index - position;
+        const behind = Math.min(2.6, Math.max(0, distance));
+        const leaving = Math.min(1, Math.max(0, -distance));
+        const captionAlpha = clamp((.5 - Math.abs(distance)) / .32);
+        const x = fanSpacing * behind - 62 * leaving;
+        const y = 14 * behind - 82 * leaving;
+        const tilt = 7 * behind - 18 * leaving;
+        const scale = 1 - .12 * behind - .10 * leaving;
+        const fade = clamp((leaving - .32) / .61);
+
+        frame.style.transform = `translate(${x}%, ${y}px) rotate(${tilt}deg) scale(${scale})`;
+        frame.style.opacity = 1 - fade * fade * (3 - 2 * fade);
+        frame.style.setProperty("--midila-shade", .12 * behind);
+        caption.style.transform = `translateY(${24 * clamp(distance) - 24 * leaving}px)`;
+        caption.style.opacity = captionAlpha;
+      });
+
+      if (nearest === active) return;
+      active = nearest;
+      cards.forEach(({ card }, index) => card.setAttribute("aria-hidden", String(index !== active)));
+      buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(index === active)));
+    }
+
+    const trigger = scrollTrigger.create({
+      trigger: sequence,
+      start: () => `top top+=${parseFloat(getComputedStyle(sticky).top)}`,
+      end: () => `+=${Math.max(1, sequence.clientHeight - sticky.offsetHeight)}`,
+      onRefresh: self => showDeck(self.progress),
+      onUpdate: self => showDeck(self.progress)
+    });
+    showDeck(trigger.progress);
+
+    function goToScene(event) {
+      const index = buttons.indexOf(event.currentTarget);
+      const position = trigger.start + (trigger.end - trigger.start) * index / stops;
+      window.scrollTo({ top: position, behavior: "smooth" });
+    }
+    buttons.forEach(button => button.addEventListener("click", goToScene));
+
+    return () => {
+      delete tour.dataset.stacked;
+      trigger.kill();
+      buttons.forEach(button => button.removeEventListener("click", goToScene));
+      cards.forEach(({ card, frame, caption }) => {
+        card.removeAttribute("aria-hidden");
+        frame.removeAttribute("style");
+        caption.removeAttribute("style");
+      });
+      tour.style.removeProperty("--midila-stops");
+      navigation.hidden = true;
+      hint.hidden = true;
+    };
+  });
+
+  responsiveMotion.add("(prefers-reduced-motion: no-preference)", () => {
     if (!location.hash && window.scrollY < 40) {
       motion.timeline({ defaults: { ease: "power4.out" } })
         .from(".hero-line > span", {
@@ -378,11 +312,15 @@
     });
 
     const targets = document.querySelectorAll(
-      ".section-head, .independent-heading, .ip-feature, .ink-feature, .gallery, .reel-card, .feature-card, .project-row, .auto-group-head, .auto-still"
+      ".section-head, .independent-heading, .ip-feature, .ink-feature, .midila-card, .gallery, .reel-card, .feature-card, .project-row, .auto-group-head, .auto-still"
     );
 
     for (const element of targets) {
       const setScrollState = trigger => {
+        if (element.matches(".midila-card") && element.closest("[data-stacked]")) {
+          delete element.dataset.scrollState;
+          return;
+        }
         const position = trigger.scroll();
         const state = position < trigger.start ? "below" : position > trigger.end ? "above" : "visible";
         if (element.dataset.scrollState !== state) element.dataset.scrollState = state;

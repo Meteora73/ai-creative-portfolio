@@ -10,14 +10,14 @@
   <link rel="icon" href="assets/img/midila-avatar.webp" type="image/webp">
   <link rel="preload" href="assets/fonts/NotoSansSC-portfolio.woff2?v=20261202-cases" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261202-cases">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261202-cases">
-  <link rel="stylesheet" href="assets/css/motion.css?v=20261202-cases2">
-  <link rel="stylesheet" href="assets/css/midila.css?v=20261202-cases">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261203-stack">
+  <link rel="stylesheet" href="assets/css/motion.css?v=20261203-stack2">
+  <link rel="stylesheet" href="assets/css/midila.css?v=20261203-stack">
   <link rel="stylesheet" href="assets/css/open-showreel.css?v=20261202-cases2">
-  <link rel="stylesheet" href="assets/css/art-direction.css?v=20261202-cases">
+  <link rel="stylesheet" href="assets/css/art-direction.css?v=20261203-stack">
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="assets/js/site.js?v=20261202-cases"></script>
+  <script defer src="assets/js/site.js?v=20261203-stack"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
@@ -122,75 +122,65 @@
             </div>
           </div>
           <section class="midila-tour" aria-labelledby="midila-tour-title">
-            <h4 id="midila-tour-title">玩法场景</h4>
-            <div class="midila-tour-layout">
-              <ol class="midila-chapters">
-                <li class="midila-chapter">
-                  <button type="button" data-midila-image="midila-1" data-midila-title="客厅陪伴" data-midila-alt="米迪拉在日光客厅里陪伴玩家" aria-current="true">
-                    <strong>客厅陪伴</strong><span>角色按作息生活，可以聊天和互动。</span>
-                  </button>
-                </li>
-                <li class="midila-chapter">
-                  <button type="button" data-midila-image="midila-2" data-midila-title="迪士尼夜游" data-midila-alt="米迪拉站在亮灯的迪士尼城堡前">
-                    <strong>迪士尼夜游</strong><span>地点随时间切换日景和夜景，对话也会变化。</span>
-                  </button>
-                </li>
-                <li class="midila-chapter">
-                  <button type="button" data-midila-image="midila-3" data-midila-title="星巴克打工" data-midila-alt="米迪拉在星巴克店内，屏幕显示打工倒计时和金币">
-                    <strong>星巴克打工</strong><span>打工赚金币，在游戏里购买食物和道具。</span>
-                  </button>
-                </li>
-                <li class="midila-chapter">
-                  <button type="button" data-midila-image="midila-4" data-midila-title="联机拔河" data-midila-alt="两台设备的米迪拉角色在公园联机拔河">
-                    <strong>联机拔河</strong><span>双机互访时可以一起玩小游戏。</span>
-                  </button>
-                </li>
-              </ol>
-              <figure class="midila-stage">
-                <img class="midila-stage-layer midila-stage-layer-left" src="assets/img/midila-2.webp" width="600" height="800" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                <img class="midila-stage-layer midila-stage-layer-right" src="assets/img/midila-3.webp" width="600" height="800" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                <div class="midila-stage-media"><img src="assets/img/midila-1.webp" width="600" height="800" alt="米迪拉在日光客厅里陪伴玩家" loading="lazy" decoding="async"></div>
-                <figcaption>客厅陪伴</figcaption>
-              </figure>
+            <div class="midila-tour-heading">
+              <h4 id="midila-tour-title">玩法场景</h4>
+              <p class="midila-scroll-hint" hidden>上下滚动切换场景</p>
             </div>
-          </section>
-
-          <section class="gallery" data-project-reveal aria-labelledby="folotoy-gallery-title">
-            <div class="gallery-toolbar">
-              <h4 id="folotoy-gallery-title">陪伴养成实机截图</h4>
-              <div class="gallery-controls" hidden>
-                <span class="gallery-count" aria-hidden="true">01 / 04</span>
-                <button type="button" class="gallery-rotation" data-gallery-rotation aria-controls="folotoy-screenshots">暂停轮播</button>
-                <button type="button" data-gallery-step="-1" aria-label="上一张截图" aria-controls="folotoy-screenshots" disabled><i aria-hidden="true"></i></button>
-                <button type="button" data-gallery-step="1" aria-label="下一张截图" aria-controls="folotoy-screenshots"><i aria-hidden="true"></i></button>
+            <div class="midila-scroll-sequence">
+              <div class="midila-sticky">
+                <ol class="midila-cards">
+                  <li class="midila-card">
+                    <figure class="midila-story">
+                      <div class="midila-story-frame">
+                        <img src="assets/img/midila-1.webp" width="600" height="800" alt="米迪拉在日光客厅里陪伴玩家" loading="lazy" decoding="async">
+                      </div>
+                      <figcaption class="midila-story-caption">
+                        <h5>客厅陪伴</h5>
+                        <p>角色按作息生活，可以聊天和互动。</p>
+                      </figcaption>
+                    </figure>
+                  </li>
+                  <li class="midila-card">
+                    <figure class="midila-story">
+                      <div class="midila-story-frame">
+                        <img src="assets/img/midila-2.webp" width="600" height="800" alt="米迪拉站在亮灯的迪士尼城堡前" loading="lazy" decoding="async">
+                      </div>
+                      <figcaption class="midila-story-caption">
+                        <h5>迪士尼夜游</h5>
+                        <p>地点随时间切换日景和夜景，对话也会变化。</p>
+                      </figcaption>
+                    </figure>
+                  </li>
+                  <li class="midila-card">
+                    <figure class="midila-story">
+                      <div class="midila-story-frame">
+                        <img src="assets/img/midila-3.webp" width="600" height="800" alt="米迪拉在星巴克店内，屏幕显示打工倒计时和金币" loading="lazy" decoding="async">
+                      </div>
+                      <figcaption class="midila-story-caption">
+                        <h5>星巴克打工</h5>
+                        <p>打工赚金币，在游戏里购买食物和道具。</p>
+                      </figcaption>
+                    </figure>
+                  </li>
+                  <li class="midila-card">
+                    <figure class="midila-story">
+                      <div class="midila-story-frame">
+                        <img src="assets/img/midila-4.webp" width="600" height="800" alt="两台设备的米迪拉角色在公园联机拔河" loading="lazy" decoding="async">
+                      </div>
+                      <figcaption class="midila-story-caption">
+                        <h5>联机拔河</h5>
+                        <p>双机互访时可以一起玩小游戏。</p>
+                      </figcaption>
+                    </figure>
+                  </li>
+                </ol>
+                <div class="midila-navigation" role="group" aria-label="场景切换" hidden>
+                  <button type="button" aria-pressed="true">客厅陪伴</button>
+                  <button type="button" aria-pressed="false">迪士尼夜游</button>
+                  <button type="button" aria-pressed="false">星巴克打工</button>
+                  <button type="button" aria-pressed="false">联机拔河</button>
+                </div>
               </div>
-            </div>
-            <p class="visually-hidden gallery-announcement" role="status"></p>
-            <div class="gallery-track" id="folotoy-screenshots" tabindex="0" role="region" aria-label="左右滑动浏览 FoloToy 陪伴养成实机截图">
-                <figure class="gallery-slide" data-active>
-                  <button type="button" data-image="midila-1" data-title="客厅陪伴" aria-label="放大客厅陪伴截图">
-                    <img src="assets/img/midila-1.webp" alt="" width="600" height="800" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>客厅陪伴</strong></figcaption>
-                </figure>
-                <figure class="gallery-slide">
-                  <button type="button" data-image="midila-2" data-title="迪士尼夜游" aria-label="放大迪士尼夜游截图">
-                    <img src="assets/img/midila-2.webp" alt="" width="600" height="800" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>迪士尼夜游</strong></figcaption>
-                </figure>
-                <figure class="gallery-slide">
-                  <button type="button" data-image="midila-3" data-title="星巴克打工" aria-label="放大星巴克打工截图">
-                    <img src="assets/img/midila-3.webp" alt="" width="600" height="800" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>星巴克打工</strong></figcaption>
-                </figure>
-                <figure class="gallery-slide">
-                  <button type="button" data-image="midila-4" data-title="联机拔河" aria-label="放大联机拔河截图">
-                    <img src="assets/img/midila-4.webp" alt="" width="600" height="800" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>联机拔河</strong></figcaption>
-                </figure>
             </div>
           </section>
         </article>
@@ -220,8 +210,6 @@
             <div class="gallery-toolbar">
               <h4 id="xteink-gallery-title">工作伴侣实机截图</h4>
               <div class="gallery-controls" hidden>
-                <span class="gallery-count" aria-hidden="true">01 / 06</span>
-                <button type="button" class="gallery-rotation" data-gallery-rotation aria-controls="xteink-screenshots">暂停轮播</button>
                 <button type="button" data-gallery-step="-1" aria-label="上一张截图" aria-controls="xteink-screenshots" disabled><i aria-hidden="true"></i></button>
                 <button type="button" data-gallery-step="1" aria-label="下一张截图" aria-controls="xteink-screenshots"><i aria-hidden="true"></i></button>
               </div>
