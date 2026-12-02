@@ -3,49 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark light">
   <meta name="description" content="问君的个人作品集，包含 AI 视频、动态壁纸，以及围绕原创 IP 米迪拉开发的软件和游戏。">
-  <meta name="theme-color" content="#122837">
+  <meta name="theme-color" content="#111926">
   <title>问君｜AI 视频制作与原创 IP 开发</title>
   <link rel="icon" href="assets/img/midila-avatar.webp" type="image/webp">
-  <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261202-screening">
-  <link rel="stylesheet" href="assets/css/motion.css?v=20261202-screening">
-  <link rel="stylesheet" href="assets/css/midila.css?v=20261202-screening">
+  <link rel="preload" href="assets/fonts/NotoSansSC-portfolio.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261202-hero">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261202-reel">
+  <link rel="stylesheet" href="assets/css/motion.css?v=20261202-portfolio-v2">
+  <link rel="stylesheet" href="assets/css/midila.css?v=20261202-hero">
+  <link rel="stylesheet" href="assets/css/open-showreel.css?v=20261202-portfolio-v2">
+  <link rel="stylesheet" href="assets/css/art-direction.css?v=20261202-reel">
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="assets/js/site.js?v=20261202-screening"></script>
+  <script defer src="assets/js/site.js?v=20261202-hero"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
   <header class="masthead">
-    <div class="mast-inner shell">
-      <a class="identity" href="#top" aria-label="作品集首页">作品集</a>
-      <nav aria-label="主导航">
-        <a href="#works">精选作品</a><a href="#shorts">短视频</a><a href="#tools">能力与经历</a>
-      </nav>
-      <a class="nav-contact" href="#contact">联系我</a>
-    </div>
+    <nav class="mast-inner shell" aria-label="主导航">
+      <a href="#top">首页</a>
+      <a href="#tools">能力与经历</a>
+      <a href="#screening">开场作品</a>
+      <a href="#works">精选作品</a>
+      <a href="#contact">联系</a>
+    </nav>
   </header>
 
   <main id="main">
     <section class="hero" id="about" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="assets/img/phoebe-loop.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+        <video muted loop playsinline preload="none" tabindex="-1" data-src="assets/video/phoebe-hero.mp4"></video>
+      </div>
       <div class="hero-inner shell">
         <div class="hero-headline">
-          <h1 id="hero-title">
-            <span class="hero-role"><span class="hero-line"><span>AI 影像制作</span></span> <span class="hero-line"><span>与剪辑</span></span></span>
-          </h1>
-          <p class="hero-byline"><span class="hero-name">问君</span><span class="hero-location">湖南长沙</span></p>
-        </div>
-        <div class="hero-copy">
-          <div class="hero-summary">
-            <p>我做短视频，从选题、分镜和素材制作做到剪辑与发布。拍角色表演时，我用动捕设备采集动作，在 VRChat 里完成拍摄。</p>
-            <p>我也用 AI 编程做原创角色的应用和游戏，以及能在本地运行的 AI 工具。</p>
-          </div>
+          <h1 id="hero-title" class="hero-line"><span>问君</span></h1>
+          <ul class="hero-roles">
+            <li>AI 影像制作与剪辑</li>
+            <li>动作捕捉与虚拟拍摄</li>
+            <li>原创 IP 应用开发</li>
+          </ul>
           <div class="hero-actions">
-            <a class="primary-link" href="#works">查看作品</a>
-            <a class="quiet-link hero-proof" href="#phoebe-meme-1">看代表作 · 抖音 70.9 万播放</a>
+            <a class="primary-link" href="#screening">观看作品</a>
+            <a class="hero-contact" href="#contact">联系我</a>
           </div>
+        </div>
+        <div class="hero-media-controls">
+          <button type="button" class="hero-video-toggle" aria-label="播放首屏视频" hidden><span aria-hidden="true"></span></button>
         </div>
       </div>
     </section>
@@ -98,6 +104,31 @@
             <p>独立接单，从沟通需求到切片、调参、打印和交付。使用拓竹设备和 Bambu Studio。</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section reel-primary" id="screening" aria-labelledby="screening-title">
+      <div class="shell">
+        <div class="reel-heading">
+          <h2 id="screening-title">开场作品</h2>
+        </div>
+        <figure class="reel-card reel-lead" data-project-reveal id="phoebe-wallpaper">
+          <div class="inline-player reel-monitor">
+            <img src="assets/img/phoebe-loop.webp" alt="菲比在蓝天与云层间穿梭飞行" width="1600" height="900" loading="lazy" decoding="async">
+            <iframe src="https://player.bilibili.com/player.html?bvid=BV1WVTB6YErd&amp;autoplay=0&amp;danmaku=0"
+                    title="菲比飞行壁纸 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <figcaption class="card-copy">
+            <h3>菲比飞行壁纸</h3>
+            <p class="reel-stat">Steam 创意工坊 · 约 2 万订阅</p>
+            <p>用 Seedance 2.0 生成穿云飞行的镜头，完成无缝循环处理并上架创意工坊。</p>
+            <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>Seedance 2.0</li><li>无缝循环</li><li>Wallpaper Engine</li></ul>
+            <div class="media-links">
+              <a class="quiet-link" href="https://www.bilibili.com/video/BV1WVTB6YErd/" target="_blank" rel="noopener">在 B 站观看</a>
+              <a class="quiet-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3755791346" target="_blank" rel="noopener">在 Steam 创意工坊查看</a>
+            </div>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -160,6 +191,8 @@
                 </li>
               </ol>
               <figure class="midila-stage">
+                <img class="midila-stage-layer midila-stage-layer-left" src="assets/img/midila-2.webp" width="600" height="800" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <img class="midila-stage-layer midila-stage-layer-right" src="assets/img/midila-3.webp" width="600" height="800" alt="" aria-hidden="true" loading="lazy" decoding="async">
                 <div class="midila-stage-media"><img src="assets/img/midila-1.webp" width="600" height="800" alt="米迪拉在日光客厅里陪伴玩家" loading="lazy" decoding="async"></div>
                 <figcaption>客厅陪伴</figcaption>
               </figure>
@@ -252,8 +285,8 @@
           <h2 id="shorts-title">短视频</h2>
           <p class="ranking-note">按单平台最高播放量排序。抖音数据来自创作者后台，B 站数据截至 2026 年 12 月 2 日。</p>
         </div>
-        <div class="reel-grid">
-          <article class="reel-card reel-lead" data-project-reveal id="phoebe-meme-1">
+        <div class="additional-shorts">
+          <article class="reel-card" data-project-reveal id="phoebe-meme-1">
             <div class="inline-player vertical-player">
               <img src="assets/img/meme-1.webp" alt="模仿网络热门菲比表情包的画面" width="720" height="1280" loading="lazy">
               <iframe src="https://player.bilibili.com/player.html?bvid=BV1yu6qBVE4C&amp;autoplay=0&amp;danmaku=0"
@@ -267,61 +300,49 @@
               <a class="quiet-link" href="https://www.bilibili.com/video/BV1yu6qBVE4C/" target="_blank" rel="noopener">在 B 站观看</a>
             </div>
           </article>
-          <div class="additional-shorts">
-            <article class="reel-card" data-project-reveal id="film">
-              <div class="inline-player">
-                <img src="assets/img/sky-cover.webp" alt="魔理沙低空掠过山谷" width="1280" height="720" loading="lazy">
-                <iframe src="https://player.bilibili.com/player.html?bvid=BV12QTb61EP5&amp;autoplay=0&amp;danmaku=0"
-                        title="达成成就：天空即为极限 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
-              </div>
-              <div class="card-copy">
-                <h3>达成成就：天空即为极限</h3>
-                <p class="reel-stat">B 站 50.3 万播放</p>
-                <p>即梦未能生成所需镜头，改用 HappyHorse 1.1 完成魔理沙的高速飞行画面。</p>
-                <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>HappyHorse 1.1</li><li>剪辑</li></ul>
-                <a class="quiet-link" href="https://www.bilibili.com/video/BV12QTb61EP5/" target="_blank" rel="noopener">在 B 站观看</a>
-              </div>
-            </article>
-            <article class="reel-card" data-project-reveal id="vr-headsets">
-              <div class="inline-player">
-                <img src="assets/img/vr-headsets-cover.jpg" alt="五款 VR 头显与视频标题" width="1920" height="1080" loading="lazy">
-                <iframe src="https://player.bilibili.com/player.html?bvid=BV1rV3B6MEnv&amp;autoplay=0&amp;danmaku=0"
-                        title="全球五大顶级VR头显 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
-              </div>
-              <div class="card-copy">
-                <h3>全球五大顶级VR头显</h3>
-                <p class="reel-stat">抖音 17.7 万播放 · B 站 1.2 万播放</p>
-                <p>解说文案由 ChatGPT 生成。我自行搜集和筛选素材，再把画面和解说剪成成片。</p>
-                <ul class="chain" aria-label="制作类型与平台"><li>ChatGPT 文案</li><li>素材搜集</li><li>剪辑</li></ul>
-                <a class="quiet-link" href="https://www.bilibili.com/video/BV1rV3B6MEnv/" target="_blank" rel="noopener">在 B 站观看</a>
-              </div>
-            </article>
-            <article class="reel-card" data-project-reveal id="touhou-mix">
-              <div class="inline-player vertical-player">
-                <img src="assets/img/touhou.webp" alt="当车万角色遇上菲比啾比的封面" width="720" height="1280" loading="lazy">
-                <iframe src="https://player.bilibili.com/player.html?bvid=BV19GVH6DEDc&amp;autoplay=0&amp;danmaku=0"
-                        title="当车万角色遇上菲比啾比～ · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
-              </div>
-              <div class="card-copy">
-                <h3>当车万角色遇上菲比啾比～</h3>
-                <p class="reel-stat">B 站 1.9 万播放</p>
-                <p>用 GPT Image 2 生成东方角色的表情包图片，再把这些图剪成混剪短片。</p>
-                <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>混剪</li></ul>
-                <a class="quiet-link" href="https://www.bilibili.com/video/BV19GVH6DEDc/" target="_blank" rel="noopener">在 B 站观看</a>
-              </div>
-            </article>
-          </div>
+          <article class="reel-card" data-project-reveal id="film">
+            <div class="inline-player">
+              <img src="assets/img/sky-cover.webp" alt="魔理沙低空掠过山谷" width="1280" height="720" loading="lazy">
+              <iframe src="https://player.bilibili.com/player.html?bvid=BV12QTb61EP5&amp;autoplay=0&amp;danmaku=0"
+                      title="达成成就：天空即为极限 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="card-copy">
+              <h3>达成成就：天空即为极限</h3>
+              <p class="reel-stat">B 站 50.3 万播放</p>
+              <p>即梦未能生成所需镜头，改用 HappyHorse 1.1 完成魔理沙的高速飞行画面。</p>
+              <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>HappyHorse 1.1</li><li>剪辑</li></ul>
+              <a class="quiet-link" href="https://www.bilibili.com/video/BV12QTb61EP5/" target="_blank" rel="noopener">在 B 站观看</a>
+            </div>
+          </article>
+          <article class="reel-card" data-project-reveal id="vr-headsets">
+            <div class="inline-player">
+              <img src="assets/img/vr-headsets-cover.jpg" alt="五款 VR 头显与视频标题" width="1920" height="1080" loading="lazy">
+              <iframe src="https://player.bilibili.com/player.html?bvid=BV1rV3B6MEnv&amp;autoplay=0&amp;danmaku=0"
+                      title="全球五大顶级VR头显 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="card-copy">
+              <h3>全球五大顶级VR头显</h3>
+              <p class="reel-stat">抖音 17.7 万播放 · B 站 1.2 万播放</p>
+              <p>解说文案由 ChatGPT 生成。我自行搜集和筛选素材，再把画面和解说剪成成片。</p>
+              <ul class="chain" aria-label="制作类型与平台"><li>ChatGPT 文案</li><li>素材搜集</li><li>剪辑</li></ul>
+              <a class="quiet-link" href="https://www.bilibili.com/video/BV1rV3B6MEnv/" target="_blank" rel="noopener">在 B 站观看</a>
+            </div>
+          </article>
+          <article class="reel-card" data-project-reveal id="touhou-mix">
+            <div class="inline-player vertical-player">
+              <img src="assets/img/touhou.webp" alt="当车万角色遇上菲比啾比的封面" width="720" height="1280" loading="lazy">
+              <iframe src="https://player.bilibili.com/player.html?bvid=BV19GVH6DEDc&amp;autoplay=0&amp;danmaku=0"
+                      title="当车万角色遇上菲比啾比～ · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="card-copy">
+              <h3>当车万角色遇上菲比啾比～</h3>
+              <p class="reel-stat">B 站 1.9 万播放</p>
+              <p>用 GPT Image 2 生成东方角色的表情包图片，再把这些图剪成混剪短片。</p>
+              <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>混剪</li></ul>
+              <a class="quiet-link" href="https://www.bilibili.com/video/BV19GVH6DEDc/" target="_blank" rel="noopener">在 B 站观看</a>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
-
-    <section class="section shell" id="experiments" aria-labelledby="experiments-title">
-      <div class="section-head"><h2 id="experiments-title">其他开发作品</h2></div>
-      <div class="project-list">
-        <article class="project-row" data-project-reveal><h3>本地图生视频</h3><p>用 ComfyUI 在本地运行 MiniMax H3 图生视频。</p><ul class="chain" aria-label="工具链"><li>ComfyUI</li><li>MiniMax H3</li></ul></article>
-        <article class="project-row" data-project-reveal><h3>本地实时语音对话</h3><p>用 Codex 把本地 LLM、语音识别和语音合成接成实时对话。</p><ul class="chain" aria-label="工具链"><li>Codex</li><li>LM Studio</li><li>IndexTTS2</li></ul></article>
-        <article class="project-row" data-project-reveal><h3>桌面聊天客户端</h3><p>通过 LM Studio 等本地模型工具，在桌面客户端里进行对话。</p><ul class="chain" aria-label="工具链"><li>LM Studio</li></ul></article>
-        <article class="project-row" data-project-reveal><h3>图像批处理</h3><p>用脚本通过 COM 批量执行 Photoshop 操作。</p><ul class="chain" aria-label="工具链"><li>Python</li><li>Photoshop COM</li></ul></article>
       </div>
     </section>
 
@@ -345,22 +366,6 @@
               <div class="media-links">
                 <a class="quiet-link" href="https://www.bilibili.com/video/BV17cTZ6VEvy/" target="_blank" rel="noopener">在 B 站观看</a>
                 <a class="quiet-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3756997043" target="_blank" rel="noopener">在 Steam 创意工坊查看</a>
-              </div>
-            </div>
-          </article>
-          <article class="feature-card" data-project-reveal id="phoebe-wallpaper">
-            <h3 class="feature-title">菲比飞行壁纸</h3>
-            <div class="inline-player">
-              <img src="assets/img/phoebe-loop.webp" alt="菲比在蓝天与云层间穿梭飞行" width="1600" height="900">
-              <iframe src="https://player.bilibili.com/player.html?bvid=BV1WVTB6YErd&amp;autoplay=0&amp;danmaku=0"
-                      title="菲比飞行壁纸 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
-            </div>
-            <div class="card-copy">
-              <p>用 Seedance 2.0 生成穿云飞行的镜头，完成无缝循环处理并上架创意工坊。</p>
-              <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>Seedance 2.0</li><li>无缝循环</li><li>Wallpaper Engine</li></ul>
-              <div class="media-links">
-                <a class="quiet-link" href="https://www.bilibili.com/video/BV1WVTB6YErd/" target="_blank" rel="noopener">在 B 站观看</a>
-                <a class="quiet-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3755791346" target="_blank" rel="noopener">在 Steam 创意工坊查看</a>
               </div>
             </div>
           </article>
@@ -455,6 +460,16 @@
           </figure>
         </div>
       </article>
+    </section>
+
+    <section class="section shell" id="experiments" aria-labelledby="experiments-title">
+      <div class="section-head"><h2 id="experiments-title">其他开发作品</h2></div>
+      <div class="project-list">
+        <article class="project-row" data-project-reveal><h3>本地图生视频</h3><p>用 ComfyUI 在本地运行 MiniMax H3 图生视频。</p><ul class="chain" aria-label="工具链"><li>ComfyUI</li><li>MiniMax H3</li></ul></article>
+        <article class="project-row" data-project-reveal><h3>本地实时语音对话</h3><p>用 Codex 把本地 LLM、语音识别和语音合成接成实时对话。</p><ul class="chain" aria-label="工具链"><li>Codex</li><li>LM Studio</li><li>IndexTTS2</li></ul></article>
+        <article class="project-row" data-project-reveal><h3>桌面聊天客户端</h3><p>通过 LM Studio 等本地模型工具，在桌面客户端里进行对话。</p><ul class="chain" aria-label="工具链"><li>LM Studio</li></ul></article>
+        <article class="project-row" data-project-reveal><h3>图像批处理</h3><p>用脚本通过 COM 批量执行 Photoshop 操作。</p><ul class="chain" aria-label="工具链"><li>Python</li><li>Photoshop COM</li></ul></article>
+      </div>
     </section>
 
   </main>

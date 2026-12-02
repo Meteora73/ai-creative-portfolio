@@ -42,6 +42,56 @@
   const tracks = document.querySelectorAll(".gallery-track");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+  const hero = document.querySelector(".hero");
+  const heroBackdrop = hero.querySelector(".hero-backdrop");
+  const heroVideo = heroBackdrop.querySelector("video");
+  const heroToggle = hero.querySelector(".hero-video-toggle");
+  let heroInView = false;
+  let heroUserPaused = false;
+
+  function syncHeroVideo() {
+    const keepStill = reducedMotion.matches;
+    heroToggle.hidden = keepStill || Boolean(heroVideo.error);
+    if (keepStill) heroBackdrop.classList.remove("has-played");
+
+    if (keepStill || !heroInView || document.hidden || heroUserPaused || heroVideo.error) {
+      heroVideo.pause();
+      return;
+    }
+
+    if (!heroVideo.hasAttribute("src")) heroVideo.src = heroVideo.dataset.src;
+    heroVideo.play().catch(() => {});
+  }
+
+  heroVideo.addEventListener("playing", () => {
+    if (reducedMotion.matches || !heroInView || document.hidden || heroUserPaused) {
+      heroVideo.pause();
+      return;
+    }
+    heroBackdrop.classList.add("has-played");
+    heroToggle.dataset.playing = "";
+    heroToggle.setAttribute("aria-label", "暂停首屏视频");
+  });
+  heroVideo.addEventListener("pause", () => {
+    delete heroToggle.dataset.playing;
+    heroToggle.setAttribute("aria-label", "播放首屏视频");
+  });
+  heroVideo.addEventListener("error", () => {
+    heroBackdrop.classList.remove("has-played");
+    heroToggle.hidden = true;
+  });
+  heroToggle.addEventListener("click", () => {
+    heroUserPaused = !heroVideo.paused;
+    syncHeroVideo();
+  });
+  const heroObserver = new IntersectionObserver(([entry]) => {
+    heroInView = entry.isIntersecting && entry.intersectionRatio >= .15;
+    syncHeroVideo();
+  }, { threshold: .15 });
+  heroObserver.observe(hero);
+  document.addEventListener("visibilitychange", syncHeroVideo);
+  reducedMotion.addEventListener("change", syncHeroVideo);
+
   const tour = document.querySelector(".midila-tour");
   if (tour) {
     const chapters = [...tour.querySelectorAll("button[data-midila-image]")];
@@ -319,13 +369,31 @@
         .from(".hero-line > span", {
           yPercent: 110, duration: .58, stagger: .09, clearProps: "transform"
         })
-        .from(".hero-byline, .hero-copy", {
+        .from(".hero-roles, .hero-actions", {
           y: 10, opacity: .55, duration: .44, stagger: .07, clearProps: "opacity,transform"
         }, .19);
     }
 
+    motion.fromTo(".hero-backdrop", { "--hero-parallax": "0%" }, {
+      "--hero-parallax": "12%",
+      ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+    });
+
+    motion.fromTo(".wallpaper-section", {
+      "--tide-x": "3%",
+      "--tide-y": "1%",
+      "--tide-angle": "-22deg"
+    }, {
+      "--tide-x": "-8%",
+      "--tide-y": "-9%",
+      "--tide-angle": "-9deg",
+      ease: "none",
+      scrollTrigger: { trigger: ".wallpaper-section", start: "top bottom", end: "bottom top", scrub: true }
+    });
+
     const targets = document.querySelectorAll(
-      ".section-head, .works-heading, .ip-feature, .gallery, .reel-card, .feature-card, .project-row, .auto-group-head, .auto-still"
+      ".section-head, .reel-heading, .works-heading, .ip-feature, .gallery, .reel-card, .feature-card, .project-row, .auto-group-head, .auto-still"
     );
 
     for (const element of targets) {

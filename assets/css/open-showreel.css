@@ -1,0 +1,29 @@
+/* Rillmark's showreel frame, adapted from Freeframe's src/input.css (MIT). */
+.reel-primary .reel-monitor {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--screen-media);
+}
+
+/* Video Portfolio Template's responsive video grid, adapted for four works (MIT). */
+.additional-shorts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 34px);
+}
+
+@media (max-width: 1024px) {
+  .additional-shorts {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .additional-shorts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 23px;
+  }
+}
