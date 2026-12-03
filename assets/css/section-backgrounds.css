@@ -19,20 +19,8 @@
   display: block;
   height: min(100%, 100svh);
   background: var(--section-texture);
-  background-size: var(--section-texture-size, auto);
   transform: scale(1.13);
   content: "";
-}
-
-/* Broad light shapes retain their composition on narrow and wide displays. */
-.skills-section > .section-backdrop {
-  --section-texture:
-    radial-gradient(ellipse 115% 95% at 0% 6%, transparent 53%, rgb(154 125 89 / .12) 58%, rgb(255 252 235 / .62) 64%, transparent 86%),
-    radial-gradient(ellipse at 91% 28%, #fff8e7 0%, transparent 56%),
-    radial-gradient(ellipse at 8% 86%, #e4ad94 0%, transparent 63%),
-    linear-gradient(145deg, #dce4d9, #f6eedf 53%, #dedcd1);
-  --section-animation: window-light;
-  --section-duration: 14s;
 }
 
 .works-band > .section-backdrop {
@@ -43,29 +31,6 @@
     #2c1d2e;
   --section-animation: aurora-flow;
   --section-duration: 19s;
-}
-
-.screening-section > .section-backdrop {
-  --section-texture:
-    url("../img/screen-grain.png"),
-    radial-gradient(ellipse at 10% 19%, rgb(133 62 83 / .76), transparent 55%),
-    conic-gradient(from 182deg at 100% -9%, transparent 9deg, #9b6f65 36deg, #5c415d 49deg, #3d3349 63deg, transparent 85deg),
-    radial-gradient(ellipse at 76% 100%, #302d4d 0%, transparent 73%),
-    #181624;
-  --section-texture-size: 96px 96px, auto, auto, auto, auto;
-  --section-animation: projector-light;
-  --section-duration: 16s;
-}
-
-.auto-works > .section-backdrop {
-  --section-texture:
-    radial-gradient(ellipse 124% 70% at 13% -8%, transparent 56%, rgb(88 124 147 / .21) 64%, rgb(255 255 255 / .70) 69%, transparent 85%),
-    radial-gradient(ellipse at 93% 7%, #becfd8 0%, transparent 62%),
-    linear-gradient(129deg, transparent 22%, rgb(255 255 255 / .58) 43%, transparent 67%),
-    radial-gradient(ellipse at 5% 92%, #becbd3 0%, transparent 57%),
-    linear-gradient(145deg, #e3edf0, #f4f5f2 54%, #bbcbd5);
-  --section-animation: studio-reflection;
-  --section-duration: 17s;
 }
 
 #contact > .section-backdrop {
@@ -86,33 +51,8 @@
     animation-play-state: running;
   }
 
-  @keyframes window-light {
-    from { transform: translate3d(-6%, 3%, 0) scale(1.16); }
-    to { transform: translate3d(6%, -5%, 0) scale(1.22); }
-  }
-
   @keyframes aurora-flow {
     from { transform: translate3d(-5%, -3%, 0) scale(1.16); }
     to { transform: translate3d(5%, 3%, 0) scale(1.23); }
-  }
-
-  @keyframes projector-light {
-    from { transform: translate3d(-4%, -3%, 0) scale(1.16) rotate(-2deg); }
-    to { transform: translate3d(5%, 4%, 0) scale(1.29) rotate(2deg); }
-  }
-
-  @keyframes studio-reflection {
-    from { transform: translate3d(-6%, 4%, 0) scale(1.19); }
-    to { transform: translate3d(6%, -4%, 0) scale(1.19); }
-  }
-}
-
-/* The extra bleed covers the corners on a tall phone when the light plane rotates. */
-@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-  .screening-section > .section-backdrop::before { animation-name: projector-light-portrait; }
-
-  @keyframes projector-light-portrait {
-    from { transform: translate3d(-4%, -3%, 0) scale(1.2); }
-    to { transform: translate3d(6%, 4%, 0) scale(1.28); }
   }
 }
