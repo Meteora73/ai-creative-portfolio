@@ -24,14 +24,15 @@
   content: "";
 }
 
+/* Broad light shapes retain their composition on narrow and wide displays. */
 .skills-section > .section-backdrop {
   --section-texture:
-    repeating-radial-gradient(ellipse at 26% 29%, transparent 0 33px, rgb(79 103 109 / .18) 34px 35px, transparent 36px 46px),
-    radial-gradient(ellipse at 78% 15%, #dde6e4, transparent 66%),
-    radial-gradient(ellipse at 16% 72%, #f1dcc7, transparent 67%),
-    #f4eee6;
-  --section-animation: contour-drift;
-  --section-duration: 23s;
+    radial-gradient(ellipse 115% 95% at 0% 6%, transparent 53%, rgb(154 125 89 / .12) 58%, rgb(255 252 235 / .62) 64%, transparent 86%),
+    radial-gradient(ellipse at 91% 28%, #fff8e7 0%, transparent 56%),
+    radial-gradient(ellipse at 8% 86%, #e4ad94 0%, transparent 63%),
+    linear-gradient(145deg, #dce4d9, #f6eedf 53%, #dedcd1);
+  --section-animation: window-light;
+  --section-duration: 14s;
 }
 
 .works-band > .section-backdrop {
@@ -44,36 +45,27 @@
   --section-duration: 19s;
 }
 
-.ink-project > .section-backdrop {
-  --section-texture:
-    radial-gradient(circle at 1px 1px, rgb(70 90 64 / .22) .8px, transparent 1.2px),
-    radial-gradient(ellipse at 90% 30%, #d9e1d1, transparent 68%),
-    linear-gradient(105deg, #efede4, #e7eadf);
-  --section-texture-size: 17px 17px, auto, auto;
-  --section-animation: grid-drift;
-  --section-duration: 30s;
-}
-
 .screening-section > .section-backdrop {
   --section-texture:
-    repeating-linear-gradient(90deg, rgb(105 85 131 / .10) 0 1px, transparent 1px 13px, rgb(255 255 255 / .24) 20px 29px, transparent 36px 47px),
-    radial-gradient(ellipse at 21% 28%, #d6c5e4, transparent 58%),
-    radial-gradient(ellipse at 80% 77%, #e3d4df, transparent 63%),
-    #eeebf2;
-  --section-animation: glass-flow;
-  --section-duration: 25s;
+    url("../img/screen-grain.png"),
+    radial-gradient(ellipse at 10% 19%, rgb(133 62 83 / .76), transparent 55%),
+    conic-gradient(from 182deg at 100% -9%, transparent 9deg, #9b6f65 36deg, #5c415d 49deg, #3d3349 63deg, transparent 85deg),
+    radial-gradient(ellipse at 76% 100%, #302d4d 0%, transparent 73%),
+    #181624;
+  --section-texture-size: 96px 96px, auto, auto, auto, auto;
+  --section-animation: projector-light;
+  --section-duration: 16s;
 }
 
 .auto-works > .section-backdrop {
-  /* Pattern Craft's two-layer CSS grid, adapted to the sandy automotive palette (MIT). */
   --section-texture:
-    linear-gradient(to right, rgb(88 112 109 / .17) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(88 112 109 / .17) 1px, transparent 1px),
-    radial-gradient(ellipse at 76% 12%, #dfdfd5 0%, transparent 65%),
-    linear-gradient(125deg, #f4efe6 35%, #e5d5bd);
-  --section-texture-size: 51px 51px, 51px 51px, auto, auto;
-  --section-animation: grid-drift;
-  --section-duration: 28s;
+    radial-gradient(ellipse 124% 70% at 13% -8%, transparent 56%, rgb(88 124 147 / .21) 64%, rgb(255 255 255 / .70) 69%, transparent 85%),
+    radial-gradient(ellipse at 93% 7%, #becfd8 0%, transparent 62%),
+    linear-gradient(129deg, transparent 22%, rgb(255 255 255 / .58) 43%, transparent 67%),
+    radial-gradient(ellipse at 5% 92%, #becbd3 0%, transparent 57%),
+    linear-gradient(145deg, #e3edf0, #f4f5f2 54%, #bbcbd5);
+  --section-animation: studio-reflection;
+  --section-duration: 17s;
 }
 
 #contact > .section-backdrop {
@@ -94,9 +86,9 @@
     animation-play-state: running;
   }
 
-  @keyframes contour-drift {
-    from { transform: translate3d(-3%, 1%, 0) scale(1.13); }
-    to { transform: translate3d(4%, -2%, 0) scale(1.18); }
+  @keyframes window-light {
+    from { transform: translate3d(-6%, 3%, 0) scale(1.16); }
+    to { transform: translate3d(6%, -5%, 0) scale(1.22); }
   }
 
   @keyframes aurora-flow {
@@ -104,27 +96,23 @@
     to { transform: translate3d(5%, 3%, 0) scale(1.23); }
   }
 
-  @keyframes glass-flow {
-    from { transform: translate3d(-4%, 0, 0) scale(1.13); }
-    to { transform: translate3d(4%, 0, 0) scale(1.13); }
+  @keyframes projector-light {
+    from { transform: translate3d(-4%, -3%, 0) scale(1.16) rotate(-2deg); }
+    to { transform: translate3d(5%, 4%, 0) scale(1.29) rotate(2deg); }
   }
 
-  @keyframes grid-drift {
-    from { transform: translate3d(-3%, -3%, 0) scale(1.13); }
-    to { transform: translate3d(3%, 3%, 0) scale(1.13); }
+  @keyframes studio-reflection {
+    from { transform: translate3d(-6%, 4%, 0) scale(1.19); }
+    to { transform: translate3d(6%, -4%, 0) scale(1.19); }
   }
 }
 
-@media (max-width: 700px) {
-  .skills-section > .section-backdrop {
-    --section-texture:
-      repeating-radial-gradient(ellipse at 21% 29%, transparent 0 24px, rgb(79 103 109 / .14) 25px 26px, transparent 27px 36px),
-      radial-gradient(ellipse at 75% 15%, #e0e8e6, transparent 66%),
-      radial-gradient(ellipse at 16% 72%, #f2e1d0, transparent 67%),
-      #f4eee6;
-  }
+/* The extra bleed covers the corners on a tall phone when the light plane rotates. */
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .screening-section > .section-backdrop::before { animation-name: projector-light-portrait; }
 
-  .auto-works > .section-backdrop {
-    --section-texture-size: 39px 39px, 39px 39px, auto, auto;
+  @keyframes projector-light-portrait {
+    from { transform: translate3d(-4%, -3%, 0) scale(1.2); }
+    to { transform: translate3d(6%, 4%, 0) scale(1.28); }
   }
 }
