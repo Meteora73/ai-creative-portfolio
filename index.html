@@ -12,13 +12,13 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261203-skills">
   <link rel="stylesheet" href="assets/css/site.css?v=20261203-card-details">
   <link rel="stylesheet" href="assets/css/motion.css?v=20261203-section-motion">
-  <link rel="stylesheet" href="assets/css/midila.css?v=20261203-section-motion">
+  <link rel="stylesheet" href="assets/css/midila.css?v=20261203-midila-swipe">
   <link rel="stylesheet" href="assets/css/open-showreel.css?v=20261202-cases2">
   <link rel="stylesheet" href="assets/css/art-direction.css?v=20261203-studio">
   <link rel="stylesheet" href="assets/css/section-backgrounds.css?v=20261203-solid">
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="assets/js/site.js?v=20261203-section-motion"></script>
+  <script defer src="assets/js/site.js?v=20261203-midila-swipe"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
@@ -135,10 +135,15 @@
             <div class="midila-tour-heading">
               <h4 id="midila-tour-title">玩法场景</h4>
               <p class="midila-scroll-hint" hidden>上下滚动切换场景</p>
+              <div class="gallery-controls" role="group" aria-label="玩法场景切换" hidden>
+                <button type="button" data-gallery-step="-1" aria-label="上一个场景" aria-controls="midila-scenes" disabled><i aria-hidden="true"></i></button>
+                <button type="button" data-gallery-step="1" aria-label="下一个场景" aria-controls="midila-scenes"><i aria-hidden="true"></i></button>
+              </div>
             </div>
+            <p class="visually-hidden gallery-announcement" role="status"></p>
             <div class="midila-scroll-sequence">
               <div class="midila-sticky">
-                <ol class="midila-cards">
+                <ol class="midila-cards" id="midila-scenes" role="list" aria-label="米迪拉玩法场景" data-mobile-gallery-track>
                   <li class="midila-card">
                     <figure class="midila-story">
                       <div class="midila-story-frame">

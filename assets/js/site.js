@@ -36,7 +36,8 @@
     });
   }
 
-  const tracks = document.querySelectorAll(".gallery-track");
+  const tracks = document.querySelectorAll(".gallery-track, [data-mobile-gallery-track]");
+  const mobileGallery = matchMedia("(max-width: 739px), (max-width: 959px) and (max-height: 600px) and (hover: none) and (pointer: coarse)");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   const hero = document.querySelector(".hero");
@@ -74,8 +75,10 @@
   reducedMotion.addEventListener("change", syncHeroVideo);
 
   for (const track of tracks) {
-    const gallery = track.closest(".gallery");
-    const slides = [...track.querySelectorAll(".gallery-slide")];
+    const mobileOnly = track.hasAttribute("data-mobile-gallery-track");
+    const gallery = track.closest(".gallery, .midila-tour");
+    const slides = [...track.querySelectorAll(mobileOnly ? ".midila-card" : ".gallery-slide")];
+    const currentMarkers = slides.map(slide => slide.querySelector("button") ?? slide);
     const controls = gallery.querySelector(".gallery-controls");
     const previous = controls.querySelector('[data-gallery-step="-1"]');
     const next = controls.querySelector('[data-gallery-step="1"]');
@@ -90,12 +93,23 @@
       return Math.max(0, track.scrollWidth - track.clientWidth);
     }
 
+    function slidePosition(index, range) {
+      return mobileOnly ? Math.min(range, slides[index].offsetLeft) : range * index / last;
+    }
+
     function nearestSlide() {
       const range = scrollRange();
-      return range ? Math.min(last, Math.max(0, Math.round(track.scrollLeft / range * last))) : 0;
+      if (!range) return 0;
+      if (!mobileOnly) return Math.min(last, Math.max(0, Math.round(track.scrollLeft / range * last)));
+
+      const left = track.scrollLeft;
+      const distance = index => Math.abs(left - slidePosition(index, range));
+      return slides.reduce((nearest, _, index) => distance(index) < distance(nearest) ? index : nearest, 0);
     }
 
     function updateActive() {
+      if (mobileOnly && !mobileGallery.matches) return;
+
       const range = scrollRange();
       const atEnd = range > 1 && track.scrollLeft >= range - 1;
       const index = atEnd ? last : Math.min(Math.max(0, last - 1), nearestSlide());
@@ -104,20 +118,20 @@
       if (active === index) return;
       if (active !== -1) {
         slides[active].removeAttribute("data-active");
-        slides[active].querySelector("button").removeAttribute("aria-current");
+        currentMarkers[active].removeAttribute("aria-current");
         gallery.dataset.galleryDirection = index > active ? "next" : "previous";
       }
       active = index;
       slides[active].setAttribute("data-active", "");
-      slides[active].querySelector("button").setAttribute("aria-current", "true");
-      const caption = slides[active].querySelector("figcaption strong").textContent;
+      currentMarkers[active].setAttribute("aria-current", "true");
+      const caption = slides[active].querySelector("figcaption :is(strong, h5)").textContent;
       announcement.textContent = `第 ${active + 1} 张，共 ${slides.length} 张，${caption}`;
     }
 
     function scrollToSlide(index) {
       const target = Math.max(0, Math.min(last, index));
       track.scrollTo({
-        left: last ? scrollRange() * target / last : 0,
+        left: last ? slidePosition(target, scrollRange()) : 0,
         behavior: reducedMotion.matches ? "instant" : "smooth"
       });
     }
@@ -145,6 +159,7 @@
     });
 
     track.addEventListener("pointerdown", event => {
+      if (mobileOnly && !mobileGallery.matches) return;
       if (event.pointerType !== "mouse" || event.button !== 0) return;
       suppressClick = false;
       drag = { id: event.pointerId, start: event.clientX, left: track.scrollLeft, moved: false };
@@ -184,8 +199,27 @@
       event.stopPropagation();
     }, true);
 
-    controls.hidden = false;
-    updateActive();
+    function syncGalleryLayout() {
+      const show = !mobileOnly || mobileGallery.matches;
+      controls.hidden = !show;
+      if (mobileOnly) {
+        if (show) {
+          track.tabIndex = 0;
+        } else {
+          track.removeAttribute("tabindex");
+          if (active !== -1) {
+            slides[active].removeAttribute("data-active");
+            currentMarkers[active].removeAttribute("aria-current");
+            announcement.textContent = "";
+            active = -1;
+          }
+        }
+      }
+      updateActive();
+    }
+
+    if (mobileOnly) mobileGallery.addEventListener("change", syncGalleryLayout);
+    syncGalleryLayout();
     const gallerySize = new ResizeObserver(updateActive);
     gallerySize.observe(track);
   }
