@@ -14,11 +14,57 @@
   border-color: var(--line);
 }
 
-#works .ip-feature {
+#works .midila-project-intro {
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  padding-block: clamp(22px, 4vw, 56px);
-  margin-bottom: clamp(40px, 6.5vw, 90px);
+  gap: 10px 24px;
+  padding-block: clamp(20px, 3vw, 40px) clamp(16px, 2.25vw, 28px);
+  margin-bottom: clamp(12px, 1.8vw, 23px);
   border-block: 1px solid var(--line);
+}
+
+.midila-project-intro h3 {
+  color: var(--text);
+  font-size: clamp(2.05rem, 5.25vw, 4.3rem);
+  font-weight: 650;
+  letter-spacing: -.055em;
+}
+
+.midila-project-lead {
+  max-width: 46rem;
+  color: var(--muted);
+  line-height: 1.72;
+}
+
+.midila-project-intro .chain { color: var(--muted); }
+
+.midila-project-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.midila-project-actions .case-actions { gap: 6px 12px; }
+.midila-project-actions .gallery-controls { flex: none; }
+
+@media (min-width: 880px) {
+  #works .midila-project-intro {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: clamp(24px, 4vw, 60px);
+  }
+
+  .midila-project-intro > :is(.ip-category, .midila-project-lead, .chain) {
+    grid-column: 1 / -1;
+  }
+
+  .midila-project-actions {
+    grid-area: 2 / 2;
+    justify-self: start;
+    margin-top: 0;
+  }
 }
 
 #works .ip-heading {
@@ -37,12 +83,6 @@
   color: var(--accent);
 }
 
-#works .ip-overview {
-  padding-inline-start: clamp(15px, 2.5vw, 34px);
-  border: 0;
-  border-inline-start: 1px solid var(--line-strong);
-}
-
 .midila-tour {
   min-width: 0;
   margin-bottom: clamp(46px, 7vw, 96px);
@@ -54,21 +94,6 @@
   font-weight: 600;
   letter-spacing: -.035em;
 }
-
-#works .folotoy-project .ip-feature {
-  padding-bottom: clamp(16px, 2.5vw, 30px);
-  margin-bottom: clamp(12px, 1.8vw, 24px);
-}
-
-.midila-project-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-}
-
-.midila-project-meta .gallery-controls { flex: none; }
 
 .midila-cards {
   display: grid;
@@ -196,14 +221,20 @@
 @media (min-width: 880px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
   .midila-tour[data-stacked] {
     --midila-step: clamp(235px, 43vh, 395px);
-    --midila-first-column: minmax(200px, .68fr);
-    --midila-second-column: minmax(0, 1.45fr);
-    --midila-stage-height: min(630px, calc(100vh - var(--header-height) - 57px));
-    --midila-sticky-top: calc(var(--header-height) + 25px);
+    --midila-sticky-top: calc(var(--header-height) + 1px);
+    --midila-stage-height: calc(100dvh - var(--midila-sticky-top));
+    --midila-deck-gap: clamp(22px, 4.7vw, 62px);
+    --midila-art-column: .64;
+    --midila-frame-width: min(calc((100cqw - var(--midila-deck-gap)) * var(--midila-art-column) * .64), 420px, calc((var(--midila-stage-height) - 110px) * .75));
+    display: flow-root;
+    container-type: inline-size;
   }
 
   [data-stacked] .midila-scroll-sequence {
-    min-height: calc(var(--midila-stage-height) + var(--midila-step) * var(--midila-stops));
+    /* Tuck the empty top of the stage under the intro until the stage sticks. */
+    --midila-entry-overlap: max(0px, calc((var(--midila-stage-height) - var(--midila-frame-width) * 4 / 3) / 2 - 15px));
+    min-height: calc(var(--midila-stage-height) + var(--midila-entry-overlap) + var(--midila-step) * var(--midila-stops));
+    margin-block-start: calc(-1 * var(--midila-entry-overlap));
   }
 
   [data-stacked] .midila-sticky {
@@ -224,20 +255,19 @@
   }
 
   [data-stacked] .midila-story {
-    grid-template-columns: var(--midila-first-column) var(--midila-second-column);
+    grid-template-columns: minmax(0, 1fr) calc((100% - var(--midila-deck-gap)) * var(--midila-art-column));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
     align-items: center;
     justify-items: start;
-    gap: clamp(22px, 4vw, 58px);
-    min-height: var(--midila-stage-height);
+    gap: 0 var(--midila-deck-gap);
+    block-size: var(--midila-stage-height);
   }
 
   [data-stacked] .midila-story-frame {
     position: relative;
-    grid-area: 1 / 2;
-    align-self: start;
-    width: min(68%, 390px, calc(var(--midila-stage-height) * .65));
-    margin-block-start: clamp(10px, 2.5vh, 22px);
-    margin-inline-start: clamp(10px, 4.3vw, 66px);
+    grid-area: 1 / 2 / span 2;
+    width: var(--midila-frame-width);
+    border-radius: 8% / 6%;
     transform-origin: 50% 58%;
   }
 
@@ -254,9 +284,10 @@
     position: relative;
     z-index: 8;
     grid-area: 1 / 1;
+    align-self: end;
     width: 100%;
     max-width: 30ch;
-    margin-bottom: 124px;
+    margin-bottom: 11px;
     padding: 0;
     border: 0;
   }
@@ -274,20 +305,20 @@
   [data-stacked] .midila-navigation {
     position: absolute;
     z-index: 9;
-    top: calc(50% + 35px);
+    top: calc(50% + 9px);
     left: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-    width: clamp(192px, 23vw, 292px);
+    gap: 6px;
+    width: clamp(192px, 23vw, 268px);
   }
 
   .midila-navigation button {
     min-height: 44px;
     padding: 5px 9px;
     border: 1px solid var(--line);
-    border-radius: 5px;
-    background: var(--surface);
+    border-radius: 6px;
+    background: transparent;
     color: var(--muted);
     font-size: clamp(.78rem, 1vw, .94rem);
     text-align: start;
@@ -319,10 +350,6 @@
 }
 
 @media (max-width: 700px) {
-  #works .ip-feature {
-    align-items: start;
-  }
-
   #works .gallery-track {
     --slide-width: 70%;
   }

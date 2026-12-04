@@ -285,8 +285,12 @@
 
     const trigger = scrollTrigger.create({
       trigger: sequence,
-      start: () => `top top+=${parseFloat(getComputedStyle(sticky).top)}`,
-      end: () => `+=${Math.max(1, sequence.clientHeight - sticky.offsetHeight)}`,
+      start: () => {
+        const top = sequence.getBoundingClientRect().top + window.scrollY;
+        const overlap = -parseFloat(getComputedStyle(sequence).marginBlockStart);
+        return top + overlap - parseFloat(getComputedStyle(sticky).top);
+      },
+      end: "bottom bottom",
       onRefresh: self => showDeck(self.progress),
       onUpdate: self => showDeck(self.progress)
     });

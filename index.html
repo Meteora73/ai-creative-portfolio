@@ -12,13 +12,13 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261203-skills">
   <link rel="stylesheet" href="assets/css/site.css?v=20261203-card-details">
   <link rel="stylesheet" href="assets/css/motion.css?v=20261203-section-motion">
-  <link rel="stylesheet" href="assets/css/midila.css?v=20261204-midila-scenes">
+  <link rel="stylesheet" href="assets/css/midila.css?v=20261204-midila-centered">
   <link rel="stylesheet" href="assets/css/open-showreel.css?v=20261202-cases2">
   <link rel="stylesheet" href="assets/css/art-direction.css?v=20261203-studio">
   <link rel="stylesheet" href="assets/css/section-backgrounds.css?v=20261203-solid">
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="assets/js/site.js?v=20261204-midila-scenes"></script>
+  <script defer src="assets/js/site.js?v=20261204-midila-centered"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
@@ -116,27 +116,22 @@
         </header>
 
         <article class="ip-project folotoy-project" id="apps" aria-labelledby="passport-title">
-          <div class="ip-feature" data-project-reveal>
-            <div class="ip-heading">
-              <div class="midila-project-meta">
-                <p class="ip-category">FoloToy AI Passport</p>
-                <div class="gallery-controls" role="group" aria-label="玩法场景切换" hidden>
-                  <button type="button" data-gallery-step="-1" aria-label="上一个场景" aria-controls="midila-scenes" disabled><i aria-hidden="true"></i></button>
-                  <button type="button" data-gallery-step="1" aria-label="下一个场景" aria-controls="midila-scenes"><i aria-hidden="true"></i></button>
-                </div>
-              </div>
-              <h3 id="passport-title">米迪拉陪伴养成</h3>
-              <p>我用 AI 编程做了一款离线掌机游戏，让角色按作息行动。玩家可以去不同地点聊天、打工、玩小游戏，也能和另一台设备互访。</p>
-            </div>
-            <div class="ip-overview case-facts">
-              <p>我把时间、地点、状态和亲密度编进对话规则，做了外滩、迪士尼等十多个地点的日夜景。项目获平台当周精选。</p>
-              <ul class="chain" aria-label="工具链"><li>原创 IP</li><li>AI 编程</li><li>FoloToy AI Passport</li></ul>
+          <header class="ip-feature midila-project-intro" data-project-reveal>
+            <p class="ip-category">FoloToy AI Passport · 当周精选</p>
+            <h3 id="passport-title">米迪拉陪伴养成</h3>
+            <p class="midila-project-lead">我用 AI 编程做了一款可离线玩的掌机游戏。米迪拉按作息生活，对话会随时间、地点、状态和亲密度变化。玩家能探索外滩、迪士尼等十多个地点的日夜场景，也可以打工、玩小游戏，或与另一台设备互访。</p>
+            <ul class="chain" aria-label="工具链"><li>原创 IP</li><li>AI 编程</li><li>FoloToy AI Passport</li></ul>
+            <div class="midila-project-actions">
               <div class="case-actions">
                 <a class="primary-link" href="https://apsimulator.folotoy.cn/?play=1020" target="_blank" rel="noopener">在线试玩</a>
                 <a class="quiet-link" href="https://ai-passport.folotoy.cn/plays/1020/" target="_blank" rel="noopener">玩法详情</a>
               </div>
+              <div class="gallery-controls" role="group" aria-label="玩法场景切换" hidden>
+                <button type="button" data-gallery-step="-1" aria-label="上一个场景" aria-controls="midila-scenes" disabled><i aria-hidden="true"></i></button>
+                <button type="button" data-gallery-step="1" aria-label="下一个场景" aria-controls="midila-scenes"><i aria-hidden="true"></i></button>
+              </div>
             </div>
-          </div>
+          </header>
           <section class="midila-tour" id="midila-tour-title" aria-label="游戏画面">
             <p class="visually-hidden gallery-announcement" role="status"></p>
             <div class="midila-scroll-sequence">
