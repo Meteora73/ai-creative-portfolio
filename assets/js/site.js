@@ -76,7 +76,7 @@
 
   for (const track of tracks) {
     const mobileOnly = track.hasAttribute("data-mobile-gallery-track");
-    const gallery = track.closest(".gallery, .midila-tour");
+    const gallery = track.closest(mobileOnly ? ".folotoy-project" : ".gallery");
     const slides = [...track.querySelectorAll(mobileOnly ? ".midila-card" : ".gallery-slide")];
     const currentMarkers = slides.map(slide => slide.querySelector("button") ?? slide);
     const controls = gallery.querySelector(".gallery-controls");
@@ -124,7 +124,7 @@
       active = index;
       slides[active].setAttribute("data-active", "");
       currentMarkers[active].setAttribute("aria-current", "true");
-      const caption = slides[active].querySelector("figcaption :is(strong, h5)").textContent;
+      const caption = slides[active].querySelector("figcaption :is(strong, h4)").textContent;
       announcement.textContent = `第 ${active + 1} 张，共 ${slides.length} 张，${caption}`;
     }
 
@@ -234,7 +234,6 @@
     const sequence = tour.querySelector(".midila-scroll-sequence");
     const sticky = sequence.querySelector(".midila-sticky");
     const navigation = sticky.querySelector(".midila-navigation");
-    const hint = tour.querySelector(".midila-scroll-hint");
     const cards = [...sequence.querySelectorAll(".midila-card")].map(card => ({
       card,
       frame: card.querySelector(".midila-story-frame"),
@@ -248,7 +247,6 @@
     tour.dataset.stacked = "";
     tour.style.setProperty("--midila-stops", stops);
     navigation.hidden = false;
-    hint.hidden = false;
     cards.forEach(({ frame }, index) => { frame.style.zIndex = cards.length - index; });
 
     function showDeck(progress) {
@@ -312,7 +310,6 @@
       });
       tour.style.removeProperty("--midila-stops");
       navigation.hidden = true;
-      hint.hidden = true;
     };
   });
 

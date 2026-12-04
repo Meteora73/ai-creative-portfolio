@@ -48,7 +48,6 @@
   margin-bottom: clamp(46px, 7vw, 96px);
 }
 
-.midila-tour-heading h4,
 #works .gallery-toolbar h4 {
   color: var(--text);
   font-size: clamp(1.35rem, 2.45vw, 2.25rem);
@@ -56,20 +55,20 @@
   letter-spacing: -.035em;
 }
 
-.midila-tour-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: clamp(22px, 3.2vw, 44px);
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
+#works .folotoy-project .ip-feature {
+  padding-bottom: clamp(16px, 2.5vw, 30px);
+  margin-bottom: clamp(12px, 1.8vw, 24px);
 }
 
-.midila-scroll-hint {
-  color: var(--muted);
-  font-size: .85rem;
+.midila-project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
 }
+
+.midila-project-meta .gallery-controls { flex: none; }
 
 .midila-cards {
   display: grid;
@@ -108,7 +107,7 @@
   border-top: 1px solid var(--line);
 }
 
-.midila-story-caption h5 {
+.midila-story-caption h4 {
   margin: 0 0 7px;
   color: var(--accent);
   font-size: clamp(1.24rem, 2.2vw, 2rem);
@@ -128,13 +127,6 @@
 @media (max-width: 739px),
        (max-width: 959px) and (max-height: 600px) and (hover: none) and (pointer: coarse) {
   .midila-tour { margin-bottom: 32px; }
-
-  .midila-tour-heading {
-    align-items: center;
-    margin-bottom: 12px;
-    padding-bottom: 0;
-    border-bottom: 0;
-  }
 
   .midila-cards {
     position: relative;
@@ -182,7 +174,7 @@
     padding: 8px 0 2px;
   }
 
-  .midila-story-caption h5 {
+  .midila-story-caption h4 {
     margin-bottom: 4px;
     font-size: 1.12rem;
   }
@@ -242,7 +234,9 @@
   [data-stacked] .midila-story-frame {
     position: relative;
     grid-area: 1 / 2;
+    align-self: start;
     width: min(68%, 390px, calc(var(--midila-stage-height) * .65));
+    margin-block-start: clamp(10px, 2.5vh, 22px);
     margin-inline-start: clamp(10px, 4.3vw, 66px);
     transform-origin: 50% 58%;
   }
@@ -267,7 +261,7 @@
     border: 0;
   }
 
-  [data-stacked] .midila-story-caption h5 {
+  [data-stacked] .midila-story-caption h4 {
     font-size: clamp(1.8rem, 3.7vw, 3.65rem);
     letter-spacing: -.054em;
   }
