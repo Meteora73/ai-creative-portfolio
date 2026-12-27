@@ -40,39 +40,109 @@
   const mobileGallery = matchMedia("(max-width: 739px), (max-width: 959px) and (max-height: 600px) and (hover: none) and (pointer: coarse)");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const hero = document.querySelector(".hero");
-  const heroBackdrop = hero.querySelector(".hero-backdrop");
-  const heroVideo = heroBackdrop.querySelector("video");
-  let heroInView = false;
+  function setupHome() {
+    const masthead = document.querySelector(".masthead");
+    const menu = [...document.querySelectorAll(".mast-inner a")];
+    const chapters = menu.map(link => document.querySelector(link.hash));
+    const atPageEnd = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    let selected = menu[0];
+    let pendingMenuFrame = false;
 
-  function syncHeroVideo() {
-    const keepStill = reducedMotion.matches;
-    if (keepStill) heroBackdrop.classList.remove("has-played");
-
-    if (keepStill || !heroInView || document.hidden || heroVideo.error) {
-      heroVideo.pause();
-      return;
+    function followSection() {
+      pendingMenuFrame = false;
+      masthead.classList.toggle("on-paper", chapters[1].getBoundingClientRect().top <= masthead.offsetHeight);
+      const index = atPageEnd() ? menu.length - 1 :
+        chapters.reduce((found, section, i) => section.getBoundingClientRect().top <= innerHeight * .36 ? i : found, 0);
+      const current = menu[Math.max(0, index)];
+      if (current === selected) return;
+      selected.removeAttribute("aria-current");
+      current.setAttribute("aria-current", "location");
+      selected = current;
     }
 
-    if (!heroVideo.hasAttribute("src")) heroVideo.src = heroVideo.dataset.src;
-    heroVideo.play().catch(() => {});
+    function scheduleMenu() {
+      if (pendingMenuFrame) return;
+      pendingMenuFrame = true;
+      requestAnimationFrame(followSection);
+    }
+
+    window.addEventListener("scroll", scheduleMenu, { passive: true });
+    window.addEventListener("resize", scheduleMenu);
+    window.addEventListener("pageshow", scheduleMenu);
+    scheduleMenu();
+
+    for (const opener of document.querySelectorAll("[data-notes]")) {
+      const notes = document.getElementById(opener.dataset.notes);
+      opener.addEventListener("click", () => {
+        notes.showModal();
+        document.body.classList.add("dialog-open");
+      });
+      notes.addEventListener("close", () => {
+        document.body.classList.remove("dialog-open");
+        opener.focus({ preventScroll: true });
+      });
+      notes.addEventListener("click", event => {
+        if (event.target !== notes) return;
+        const r = notes.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right ||
+            event.clientY < r.top || event.clientY > r.bottom) notes.close();
+      });
+    }
+
+    const demo = document.querySelector(".display video");
+    let demoInView = false;
+    function syncDemo() {
+      if (!demoInView || reducedMotion.matches || document.hidden) {
+        demo.pause();
+        return;
+      }
+      if (!demo.hasAttribute("src")) demo.src = demo.dataset.src;
+      demo.play().catch(() => {});
+    }
+    const demoObserver = new IntersectionObserver(([entry]) => {
+      demoInView = entry.isIntersecting && entry.intersectionRatio >= .2;
+      syncDemo();
+    }, { threshold: .2 });
+    demoObserver.observe(demo);
+    document.addEventListener("visibilitychange", syncDemo);
+    reducedMotion.addEventListener("change", syncDemo);
+
+    const hero = document.querySelector(".hero");
+    const heroBackdrop = hero.querySelector(".hero-backdrop");
+    const heroVideo = heroBackdrop.querySelector("video");
+    let heroInView = false;
+
+    function syncHeroVideo() {
+      const keepStill = reducedMotion.matches;
+      if (keepStill) heroBackdrop.classList.remove("has-played");
+
+      if (keepStill || !heroInView || document.hidden || heroVideo.error) {
+        heroVideo.pause();
+        return;
+      }
+
+      if (!heroVideo.hasAttribute("src")) heroVideo.src = heroVideo.dataset.src;
+      heroVideo.play().catch(() => {});
+    }
+
+    heroVideo.addEventListener("playing", () => {
+      if (reducedMotion.matches || !heroInView || document.hidden) {
+        heroVideo.pause();
+        return;
+      }
+      heroBackdrop.classList.add("has-played");
+    });
+    heroVideo.addEventListener("error", () => heroBackdrop.classList.remove("has-played"));
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      heroInView = entry.isIntersecting && entry.intersectionRatio >= .15;
+      syncHeroVideo();
+    }, { threshold: .15 });
+    heroObserver.observe(hero);
+    document.addEventListener("visibilitychange", syncHeroVideo);
+    reducedMotion.addEventListener("change", syncHeroVideo);
+
   }
-
-  heroVideo.addEventListener("playing", () => {
-    if (reducedMotion.matches || !heroInView || document.hidden) {
-      heroVideo.pause();
-      return;
-    }
-    heroBackdrop.classList.add("has-played");
-  });
-  heroVideo.addEventListener("error", () => heroBackdrop.classList.remove("has-played"));
-  const heroObserver = new IntersectionObserver(([entry]) => {
-    heroInView = entry.isIntersecting && entry.intersectionRatio >= .15;
-    syncHeroVideo();
-  }, { threshold: .15 });
-  heroObserver.observe(hero);
-  document.addEventListener("visibilitychange", syncHeroVideo);
-  reducedMotion.addEventListener("change", syncHeroVideo);
+  if (document.querySelector(".hero")) setupHome();
 
   for (const track of tracks) {
     const mobileOnly = track.hasAttribute("data-mobile-gallery-track");
@@ -231,6 +301,7 @@
   const responsiveMotion = motion.matchMedia();
   responsiveMotion.add("(min-width: 880px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)", () => {
     const tour = document.querySelector(".midila-tour");
+    if (!tour) return;
     const sequence = tour.querySelector(".midila-scroll-sequence");
     const sticky = sequence.querySelector(".midila-sticky");
     const navigation = sticky.querySelector(".midila-navigation");
@@ -318,7 +389,7 @@
   });
 
   responsiveMotion.add("(prefers-reduced-motion: no-preference)", () => {
-    if (!location.hash && window.scrollY < 40) {
+    if (document.querySelector(".hero") && !location.hash && window.scrollY < 40) {
       motion.timeline({ defaults: { ease: "power4.out" } })
         .from(".hero-line > span", {
           yPercent: 110, duration: .58, stagger: .09, clearProps: "transform"
@@ -328,8 +399,8 @@
         }, .19);
     }
 
-    motion.fromTo(".hero-backdrop", { "--hero-parallax": "0%" }, {
-      "--hero-parallax": "12%",
+    if (document.querySelector(".hero")) motion.fromTo(".hero-backdrop", { "--hero-parallax": "0%" }, {
+      "--hero-parallax": "6%",
       ease: "none",
       scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
     });
@@ -343,7 +414,7 @@
     decorations.forEach(decoration => observeMotion.observe(decoration));
 
     const targets = document.querySelectorAll(
-      ".midila-card, .reel-card, .feature-card, .auto-still"
+      ".product, .midila-card, .reel-card, .feature-card, .auto-still"
     );
 
     for (const element of targets) {
@@ -357,31 +428,18 @@
         if (element.dataset.scrollState !== state) element.dataset.scrollState = state;
       };
       scrollTrigger.create({
-        trigger: element,
-        start: "top 94%",
-        end: "bottom 6%",
+        trigger: element.querySelector(".device-viewport") || element,
+        start: element.matches(".product") ? "top 81%" : "top 94%",
+        end: element.matches(".product") ? "bottom 23%" : "bottom 6%",
         onRefresh: setScrollState,
         onUpdate: setScrollState
       });
     }
 
-    const masthead = document.querySelector(".masthead");
-    const updateProgress = trigger => {
-      const progress = trigger.progress.toFixed(4);
-      masthead.style.setProperty("--reading-progress", progress);
-    };
-    scrollTrigger.create({
-      start: 0,
-      end: "max",
-      onRefresh: updateProgress,
-      onUpdate: updateProgress
-    });
-
     return () => {
       observeMotion.disconnect();
       decorations.forEach(decoration => decoration.removeAttribute("data-motion-in-view"));
       for (const element of targets) delete element.dataset.scrollState;
-      masthead.style.removeProperty("--reading-progress");
     };
   });
 })();

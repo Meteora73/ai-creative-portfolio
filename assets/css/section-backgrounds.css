@@ -25,19 +25,17 @@
 
 .works-band > .section-backdrop {
   --section-texture:
-    radial-gradient(ellipse at 9% 16%, rgb(110 73 108 / .70), transparent 60%),
-    radial-gradient(ellipse at 90% 30%, rgb(74 82 130 / .59), transparent 61%),
-    radial-gradient(ellipse at 46% 87%, rgb(121 58 82 / .59), transparent 57%),
-    #2c1d2e;
+    radial-gradient(ellipse at 79% 42%, #283b65, transparent 66%),
+    radial-gradient(ellipse at 20% 20%, #29243e, transparent 69%),
+    #0c1121;
   --section-animation: aurora-flow;
   --section-duration: 19s;
 }
 
 #contact > .section-backdrop {
   --section-texture:
-    radial-gradient(ellipse at 71% 13%, rgb(162 93 100 / .53), transparent 66%),
-    radial-gradient(ellipse at 13% 100%, rgb(119 63 91 / .43), transparent 68%),
-    linear-gradient(172deg, #4d2d39, #39232d 71%);
+    radial-gradient(ellipse at 86% 20%, #223654, transparent 77%),
+    linear-gradient(133deg, #0b182e, #131829);
   --section-animation: aurora-flow;
   --section-duration: 24s;
 }
@@ -55,4 +53,8 @@
     from { transform: translate3d(-5%, -3%, 0) scale(1.16); }
     to { transform: translate3d(5%, 3%, 0) scale(1.23); }
   }
+}
+
+@media (max-width: 700px) {
+  .background-section .section-backdrop::before { animation: none; transform: none; }
 }

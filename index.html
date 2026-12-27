@@ -5,26 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="description" content="问君的个人作品集，收录 AI 影像、自运营短视频、原创 IP 应用和汽车影像案例。">
-  <meta name="theme-color" content="#111926">
+  <meta name="theme-color" content="#101e35">
   <title>问君｜AI 视频制作与原创 IP 开发</title>
   <link rel="icon" href="assets/img/midila-avatar.webp" type="image/webp">
-  <link rel="preload" href="assets/fonts/NotoSansSC-portfolio.woff2?v=20261203-skills" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261203-skills">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261203-card-details">
-  <link rel="stylesheet" href="assets/css/motion.css?v=20261203-section-motion">
-  <link rel="stylesheet" href="assets/css/midila.css?v=20261204-midila-centered">
-  <link rel="stylesheet" href="assets/css/open-showreel.css?v=20261202-cases2">
-  <link rel="stylesheet" href="assets/css/art-direction.css?v=20261203-studio">
-  <link rel="stylesheet" href="assets/css/section-backgrounds.css?v=20261203-solid">
+  <link rel="preload" href="assets/fonts/NotoSansSC-portfolio.woff2?v=studio3" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=studio3">
+  <link rel="stylesheet" href="assets/css/site.css?v=studio3">
+  <link rel="stylesheet" href="assets/css/motion.css?v=studio3">
+  <link rel="stylesheet" href="assets/css/midila.css?v=studio3">
+  <link rel="stylesheet" href="assets/css/open-showreel.css?v=studio3">
+  <link rel="stylesheet" href="assets/css/art-direction.css?v=studio3">
+  <link rel="stylesheet" href="assets/css/section-backgrounds.css?v=studio3">
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="assets/js/site.js?v=20261204-midila-centered"></script>
+  <script defer src="assets/js/flight.js?v=studio3"></script>
+  <script defer src="assets/js/site.js?v=studio3"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
   <header class="masthead">
     <nav class="mast-inner shell" aria-label="主导航">
-      <a href="#top">首页</a>
+      <a href="#top" aria-current="location">首页</a>
       <a href="#tools">专业领域</a>
       <a href="#works">应用开发</a>
       <a href="#independent">独立作品</a>
@@ -37,21 +38,25 @@
     <section class="hero" id="about" aria-labelledby="hero-title">
       <div class="hero-backdrop" aria-hidden="true">
         <img src="assets/img/phoebe-loop.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
-        <video muted loop playsinline preload="none" tabindex="-1" data-src="assets/video/phoebe-hero.mp4"></video>
+        <video poster="assets/img/phoebe-loop.webp" muted loop playsinline preload="none" tabindex="-1" data-src="assets/video/phoebe-hero.mp4"></video>
       </div>
+      <div class="flight-field" aria-hidden="true"></div>
       <div class="hero-inner shell">
         <div class="hero-headline">
           <h1 id="hero-title" class="hero-line"><span>问君</span></h1>
-          <ul class="hero-roles">
-            <li>AI 影像制作</li>
-            <li>拍摄、剪辑与短视频运营</li>
-            <li>原创 IP 应用开发</li>
-          </ul>
+          <p class="hero-roles">
+            <span>AI 影像制作</span><span>原创 IP 应用开发</span>
+            <span>拍摄、剪辑与短视频运营</span>
+          </p>
           <div class="hero-actions">
-            <a class="primary-link" href="#independent">观看作品</a>
-            <a class="hero-contact" href="#contact">联系我</a>
+            <a class="primary-link" href="#works"><span class="play-mark" aria-hidden="true"></span>观看作品</a>
+            <a class="hero-contact" href="#contact">联系我<span aria-hidden="true">↗</span></a>
           </div>
         </div>
+        <a href="#tools" class="hero-down" aria-label="查看专业领域"><i aria-hidden="true"></i></a>
+        <a href="#phoebe-wallpaper" class="hero-credit">
+          <span class="film-mark" aria-hidden="true"></span>菲比飞行壁纸<i aria-hidden="true"></i>
+        </a>
       </div>
     </section>
 
@@ -59,36 +64,36 @@
       <div class="shell">
         <div class="section-head">
           <h2 id="tools-title">专业领域</h2>
-          <p class="credential">技能证书 <strong>人工智能训练师<span class="credential-level">（四级）</span></strong></p>
+          <p class="credential"><i aria-hidden="true"></i>人工智能训练师（四级）</p>
         </div>
         <div class="skills-layout">
           <dl class="skill-list" aria-label="制作能力">
             <div class="skill-row">
-              <dt>AI 生图与图像处理</dt>
+              <dt><span class="skill-symbol image-symbol" aria-hidden="true"><i></i></span>AI 生图与图像处理</dt>
               <dd>
                 <p>用 AI 生图做分镜关键帧、角色表情和封面，保持角色一致性，再用 Photoshop 修图。</p>
-                <p class="skill-tools">GPT Image 2、Z-Image-Turbo、Moss、Photoshop</p>
+                <ul class="skill-tools" aria-label="使用工具"><li>GPT Image 2</li><li>Z-Image-Turbo</li><li>Moss</li><li>Photoshop</li></ul>
               </dd>
             </div>
             <div class="skill-row">
-              <dt>AI 视频生成</dt>
+              <dt><span class="skill-symbol video-symbol" aria-hidden="true"><i></i></span>AI 视频生成</dt>
               <dd>
                 <p>根据镜头需要选择图生视频模型，处理镜头运动、超分和循环接缝。也能在 ComfyUI 本地运行图生视频。</p>
-                <p class="skill-tools">Seedance 2.0、HappyHorse 1.1、MiniMax H3、ComfyUI</p>
+                <ul class="skill-tools" aria-label="使用工具"><li>Seedance 2.0</li><li>HappyHorse 1.1</li><li>MiniMax H3</li><li>ComfyUI</li></ul>
               </dd>
             </div>
             <div class="skill-row">
-              <dt>剪辑与短视频运营</dt>
+              <dt><span class="skill-symbol edit-symbol" aria-hidden="true"><i></i></span>剪辑与短视频运营</dt>
               <dd>
                 <p>运营抖音和 B 站个人账号，负责选题、素材整理、剪辑、字幕、封面、发布和数据复盘。</p>
-                <p class="skill-tools">Premiere Pro、剪映</p>
+                <ul class="skill-tools" aria-label="使用工具"><li>Premiere Pro</li><li>剪映</li></ul>
               </dd>
             </div>
             <div class="skill-row">
-              <dt>AI 编程与开发</dt>
+              <dt><span class="skill-symbol code-symbol" aria-hidden="true"><i></i></span>AI 编程与开发</dt>
               <dd>
                 <p>围绕原创 IP 开发应用和游戏，也做过桌面聊天客户端、本地实时语音对话和 Photoshop 图像批处理脚本。</p>
-                <p class="skill-tools">Codex、DSH、LM Studio、IndexTTS2、Python</p>
+                <ul class="skill-tools" aria-label="使用工具"><li>Codex</li><li>DSH</li><li>LM Studio</li><li>IndexTTS2</li><li>Python</li></ul>
               </dd>
             </div>
           </dl>
@@ -107,243 +112,162 @@
       </div>
     </section>
 
-    <section class="works-band background-section" id="works" aria-labelledby="works-title">
-      <div class="section-backdrop" aria-hidden="true"></div>
-      <div class="shell works-inner">
-        <header class="section-head works-heading">
-          <h2 id="works-title">应用开发</h2>
-          <p>米迪拉是我的原创角色。我围绕她开发了两个独立项目：掌机上的陪伴养成游戏，以及墨水屏上的工作伴侣。</p>
-        </header>
-
-        <article class="ip-project folotoy-project" id="apps" aria-labelledby="passport-title">
-          <header class="ip-feature midila-project-intro" data-project-reveal>
-            <p class="ip-category">FoloToy AI Passport · 当周精选</p>
-            <h3 id="passport-title">米迪拉陪伴养成</h3>
-            <p class="midila-project-lead">我用 AI 编程做了一款可离线玩的掌机游戏。米迪拉按作息生活，对话会随时间、地点、状态和亲密度变化。玩家能探索外滩、迪士尼等十多个地点的日夜场景，也可以打工、玩小游戏，或与另一台设备互访。</p>
-            <ul class="chain" aria-label="工具链"><li>原创 IP</li><li>AI 编程</li><li>FoloToy AI Passport</li></ul>
-            <div class="midila-project-actions">
-              <div class="case-actions">
-                <a class="primary-link" href="https://apsimulator.folotoy.cn/?play=1020" target="_blank" rel="noopener">在线试玩</a>
-                <a class="quiet-link" href="https://ai-passport.folotoy.cn/plays/1020/" target="_blank" rel="noopener">玩法详情</a>
-              </div>
-              <div class="gallery-controls" role="group" aria-label="玩法场景切换" hidden>
-                <button type="button" data-gallery-step="-1" aria-label="上一个场景" aria-controls="midila-scenes" disabled><i aria-hidden="true"></i></button>
-                <button type="button" data-gallery-step="1" aria-label="下一个场景" aria-controls="midila-scenes"><i aria-hidden="true"></i></button>
-              </div>
-            </div>
-          </header>
-          <section class="midila-tour" id="midila-tour-title" aria-label="游戏画面">
-            <p class="visually-hidden gallery-announcement" role="status"></p>
-            <div class="midila-scroll-sequence">
-              <div class="midila-sticky">
-                <ol class="midila-cards" id="midila-scenes" role="list" aria-label="米迪拉玩法场景" data-mobile-gallery-track>
-                  <li class="midila-card">
-                    <figure class="midila-story">
-                      <div class="midila-story-frame">
-                        <img src="assets/img/midila-1.webp" width="600" height="800" alt="米迪拉在日光客厅里陪伴玩家" loading="lazy" decoding="async">
-                      </div>
-                      <figcaption class="midila-story-caption">
-                        <h4>客厅陪伴</h4>
-                        <p>角色按作息生活，可以聊天和互动。</p>
-                      </figcaption>
-                    </figure>
-                  </li>
-                  <li class="midila-card">
-                    <figure class="midila-story">
-                      <div class="midila-story-frame">
-                        <img src="assets/img/midila-2.webp" width="600" height="800" alt="米迪拉站在亮灯的迪士尼城堡前" loading="lazy" decoding="async">
-                      </div>
-                      <figcaption class="midila-story-caption">
-                        <h4>迪士尼夜游</h4>
-                        <p>地点随时间切换日景和夜景，对话也会变化。</p>
-                      </figcaption>
-                    </figure>
-                  </li>
-                  <li class="midila-card">
-                    <figure class="midila-story">
-                      <div class="midila-story-frame">
-                        <img src="assets/img/midila-3.webp" width="600" height="800" alt="米迪拉在星巴克店内，屏幕显示打工倒计时和金币" loading="lazy" decoding="async">
-                      </div>
-                      <figcaption class="midila-story-caption">
-                        <h4>星巴克打工</h4>
-                        <p>打工赚金币，在游戏里购买食物和道具。</p>
-                      </figcaption>
-                    </figure>
-                  </li>
-                  <li class="midila-card">
-                    <figure class="midila-story">
-                      <div class="midila-story-frame">
-                        <img src="assets/img/midila-4.webp" width="600" height="800" alt="两台设备的米迪拉角色在公园联机拔河" loading="lazy" decoding="async">
-                      </div>
-                      <figcaption class="midila-story-caption">
-                        <h4>联机拔河</h4>
-                        <p>双机互访时可以一起玩小游戏。</p>
-                      </figcaption>
-                    </figure>
-                  </li>
-                </ol>
-                <div class="midila-navigation" role="group" aria-label="场景切换" hidden>
-                  <button type="button" aria-pressed="true">客厅陪伴</button>
-                  <button type="button" aria-pressed="false">迪士尼夜游</button>
-                  <button type="button" aria-pressed="false">星巴克打工</button>
-                  <button type="button" aria-pressed="false">联机拔河</button>
-                </div>
-              </div>
-            </div>
-          </section>
-        </article>
-
-        <article class="ip-project ink-project" id="xteink" aria-labelledby="ink-title">
-          <div class="ink-feature" data-project-reveal>
-            <div class="ink-details">
-              <div class="ip-heading">
-                <p class="ip-category">阅星曈 InkApp · X4 Pro / S4</p>
-                <h3 id="ink-title">米迪拉工作伴侣</h3>
-                <p>给阅星曈墨水屏做的桌面工具。工作时可以看天气时钟、开番茄钟或计时，锁屏时米迪拉会出现在日夜场景中。</p>
-              </div>
-              <div class="case-facts">
-                <p>我把常用功能编进按键菜单，并给四个场景分别做了日景和夜景。1.0.1 版已上架阅星曈应用平台。</p>
-                <ul class="chain" aria-label="工具链"><li>原创 IP</li><li>AI 编程</li><li>阅星曈 InkApp</li></ul>
-                <div class="case-actions">
-                  <a class="primary-link" href="https://xtapp-ai.xteink.cn/443-mi-di-la-gong-zuo-ban-lv" target="_blank" rel="noopener">查看应用</a>
-                </div>
-              </div>
-            </div>
-            <div class="ink-display" aria-hidden="true">
-              <img class="ink-display-back" src="assets/img/eink-2.webp" width="600" height="1000" alt="" loading="lazy" decoding="async">
-              <img class="ink-display-front" src="assets/img/eink-1.webp" width="600" height="1000" alt="" loading="lazy" decoding="async">
-            </div>
+    <section class="product-line" id="works" aria-labelledby="works-title">
+      <h2 class="visually-hidden" id="works-title">应用开发</h2>
+      <article class="product passport" id="apps" aria-labelledby="passport-title">
+        <div class="product-copy">
+          <h3 id="passport-title">米迪拉陪伴养成</h3>
+          <p><span>FoloToy AI Passport</span> <span>原创角色养成游戏。</span></p>
+          <div class="product-links">
+            <a class="solid" href="passport.html" aria-label="进一步了解米迪拉陪伴养成">进一步了解</a>
+            <a class="outline" href="https://apsimulator.folotoy.cn/?play=1020" target="_blank" rel="noopener">在线试玩</a>
           </div>
-          <section class="gallery" data-project-reveal aria-labelledby="xteink-gallery-title">
-            <div class="gallery-toolbar">
-              <h4 id="xteink-gallery-title">工作伴侣实机截图</h4>
-              <div class="gallery-controls" hidden>
-                <button type="button" data-gallery-step="-1" aria-label="上一张截图" aria-controls="xteink-screenshots" disabled><i aria-hidden="true"></i></button>
-                <button type="button" data-gallery-step="1" aria-label="下一张截图" aria-controls="xteink-screenshots"><i aria-hidden="true"></i></button>
-              </div>
-            </div>
-            <p class="visually-hidden gallery-announcement" role="status"></p>
-            <div class="gallery-track" id="xteink-screenshots" tabindex="0" role="region" aria-label="左右滑动浏览阅星曈工作伴侣实机截图">
-                <figure class="gallery-slide" data-active>
-                  <button type="button" data-image="eink-1" data-title="天气时钟" aria-label="放大天气时钟截图">
-                    <img src="assets/img/eink-1.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>天气时钟</strong></figcaption>
-                </figure>
-                <figure class="gallery-slide">
-                  <button type="button" data-image="eink-2" data-title="锁屏夜景" aria-label="放大锁屏夜景截图">
-                    <img src="assets/img/eink-2.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>锁屏夜景</strong></figcaption>
-                </figure>
-                <figure class="gallery-slide">
-                  <button type="button" data-image="eink-3" data-title="番茄钟" aria-label="放大番茄钟截图">
-                    <img src="assets/img/eink-3.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>番茄钟</strong></figcaption>
-                </figure>
-                <figure class="gallery-slide">
-                  <button type="button" data-image="eink-4" data-title="公园聊天" aria-label="放大公园聊天截图">
-                    <img src="assets/img/eink-4.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>公园聊天</strong></figcaption>
-                </figure>
-                <figure class="gallery-slide">
-                  <button type="button" data-image="eink-5" data-title="商场进食" aria-label="放大商场进食截图">
-                    <img src="assets/img/eink-5.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>商场进食</strong></figcaption>
-                </figure>
-                <figure class="gallery-slide">
-                  <button type="button" data-image="eink-6" data-title="喂食菜单" aria-label="放大喂食菜单截图">
-                    <img src="assets/img/eink-6.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>喂食菜单</strong></figcaption>
-                </figure>
-            </div>
-          </section>
-        </article>
-      </div>
+        </div>
+        <a class="device-viewport" href="passport.html" aria-label="查看米迪拉陪伴养成游戏详情" tabindex="-1">
+          <span class="pair">
+            <span class="device secondary" aria-hidden="true">
+              <span class="device-stage">
+                <img class="hardware" src="assets/img/passport-studio.jpg" alt="" width="1536" height="1024" loading="lazy">
+                <span class="display"><img src="assets/img/midila-3.webp" alt="" width="600" height="800" loading="lazy"></span>
+              </span>
+            </span>
+            <span class="device lead">
+              <span class="device-stage">
+                <img class="hardware" src="assets/img/passport-studio.jpg" alt="FoloToy AI Passport 掌机展示" width="1536" height="1024" loading="lazy">
+                <span class="display">
+                  <video muted loop playsinline preload="none" poster="assets/img/midila-city.png" data-src="assets/video/midila-play.mp4" aria-label="模拟器实录，米迪拉从客厅出发，游览黄兴路、岳麓山、外滩和秋叶原"></video>
+                </span>
+              </span>
+            </span>
+          </span>
+        </a>
+      </article>
+      <article class="product reader" id="xteink" aria-labelledby="ink-title">
+        <div class="product-copy">
+          <h3 id="ink-title">米迪拉工作伴侣</h3>
+          <p><span>阅星曈墨水屏上，</span><span>专注与休息都有她陪你。</span></p>
+          <div class="product-links">
+            <a class="solid" href="ink.html" aria-label="进一步了解米迪拉工作伴侣">进一步了解</a>
+            <a class="outline" href="https://xtapp-ai.xteink.cn/443-mi-di-la-gong-zuo-ban-lv" target="_blank" rel="noopener">应用官网</a>
+          </div>
+        </div>
+        <a class="device-viewport" href="ink.html" aria-label="查看米迪拉工作伴侣应用详情" tabindex="-1">
+          <span class="pair">
+            <span class="device secondary" aria-hidden="true">
+              <span class="device-stage">
+                <img class="hardware" src="assets/img/s4-studio.jpg" alt="" width="1536" height="1024" loading="lazy">
+                <span class="display"><img src="assets/img/eink-2.webp" alt="" width="600" height="1000" loading="lazy"></span>
+              </span>
+            </span>
+            <span class="device lead">
+              <span class="device-stage">
+                <img class="hardware" src="assets/img/s4-studio.jpg" alt="阅星曈 S4 墨水屏展示" width="1536" height="1024" loading="lazy">
+                <span class="display">
+                  <img src="assets/img/eink-1.webp" alt="天气时钟" width="600" height="1000" loading="lazy">
+                  <img src="assets/img/eink-3.webp" alt="番茄钟" width="600" height="1000" loading="lazy">
+                  <img src="assets/img/eink-4.webp" alt="公园聊天" width="600" height="1000" loading="lazy">
+                </span>
+              </span>
+            </span>
+          </span>
+        </a>
+      </article>
+      <p class="product-note"><span>机身为 AI 生成的示意图。</span><span>掌机演示录自官方模拟器，墨水屏为应用截图。</span></p>
     </section>
 
     <section id="independent" aria-labelledby="independent-title">
-      <section class="section screening-section" id="shorts" aria-labelledby="shorts-title">
-        <div class="shell">
-          <div class="independent-heading">
-            <h2 id="independent-title">独立作品</h2>
-            <p>我在抖音和 B 站发布短视频，也在 Steam 创意工坊发布可以循环播放的桌面壁纸。</p>
-          </div>
-          <div class="section-head screening-heading">
-            <h3 id="shorts-title">自运营短视频</h3>
-            <p class="ranking-note">按单平台最高播放量排序。抖音数据来自创作者后台，B 站数据截至 2026 年 12 月 2 日。</p>
-          </div>
-          <div class="additional-shorts">
-            <article class="reel-card" data-project-reveal id="phoebe-meme-1">
-              <header class="short-heading">
+      <section class="screening-section" id="shorts" aria-labelledby="shorts-title">
+        <div class="shell screening-head">
+          <h2 id="independent-title">独立作品</h2>
+          <h3 id="shorts-title">自运营短视频</h3>
+        </div>
+        <div class="additional-shorts">
+          <article class="reel-card" id="phoebe-meme-1">
+            <header class="short-heading">
                 <h4><span>模仿网络热门</span><span>菲比表情包</span></h4>
                 <p class="reel-stat">抖音 70.9 万播放 · B 站 19.5 万播放</p>
               </header>
-              <div class="inline-player vertical-player">
+            <div class="product-links">
+              <button type="button" class="solid" aria-haspopup="dialog" data-notes="phoebe-meme-1-info">制作详情</button>
+              <a class="outline" href="https://www.bilibili.com/video/BV1yu6qBVE4C/" target="_blank" rel="noopener">在 B 站观看</a>
+            </div>
+            <div class="inline-player vertical-player">
                 <img src="assets/img/meme-1.webp" alt="模仿网络热门菲比表情包的画面" width="720" height="1280" loading="lazy">
                 <iframe src="https://player.bilibili.com/player.html?bvid=BV1yu6qBVE4C&amp;autoplay=0&amp;danmaku=0"
                         title="模仿网络热门菲比表情包 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
               </div>
-              <div class="card-copy">
-                <p>我用动捕设备采集表演，把动作传入 VRChat 完成虚拟拍摄，再剪成竖屏短片。</p>
+            <dialog class="video-notes" id="phoebe-meme-1-info" aria-labelledby="phoebe-meme-1-heading">
+              <form method="dialog"><button type="submit" class="close-button" aria-label="关闭" autofocus>×</button></form>
+              <h3 id="phoebe-meme-1-heading">模仿网络热门菲比表情包</h3>
+              <p>我用动捕设备采集表演，把动作传入 VRChat 完成虚拟拍摄，再剪成竖屏短片。</p>
                 <ul class="chain" aria-label="制作类型与平台"><li>动作捕捉设备</li><li>VRChat</li><li>竖屏剪辑</li></ul>
-                <a class="quiet-link" href="https://www.bilibili.com/video/BV1yu6qBVE4C/" target="_blank" rel="noopener">在 B 站观看</a>
-              </div>
-            </article>
-            <article class="reel-card" data-project-reveal id="film">
-              <header class="short-heading">
+            </dialog>
+          </article>
+          <article class="reel-card" id="film">
+            <header class="short-heading">
                 <h4>达成成就：天空即为极限</h4>
                 <p class="reel-stat">B 站 50.3 万播放</p>
               </header>
-              <div class="inline-player">
+            <div class="product-links">
+              <button type="button" class="solid" aria-haspopup="dialog" data-notes="film-info">制作详情</button>
+              <a class="outline" href="https://www.bilibili.com/video/BV12QTb61EP5/" target="_blank" rel="noopener">在 B 站观看</a>
+            </div>
+            <div class="inline-player">
                 <img src="assets/img/sky-cover.webp" alt="魔理沙低空掠过山谷" width="1280" height="720" loading="lazy">
                 <iframe src="https://player.bilibili.com/player.html?bvid=BV12QTb61EP5&amp;autoplay=0&amp;danmaku=0"
                         title="达成成就：天空即为极限 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
               </div>
-              <div class="card-copy">
-                <p>我用 GPT Image 2 定画面，切换到 HappyHorse 1.1 生成魔理沙的高速飞行镜头，再剪成完整短片。</p>
+            <dialog class="video-notes" id="film-info" aria-labelledby="film-heading">
+              <form method="dialog"><button type="submit" class="close-button" aria-label="关闭" autofocus>×</button></form>
+              <h3 id="film-heading">达成成就：天空即为极限</h3>
+              <p>我用 GPT Image 2 定画面，切换到 HappyHorse 1.1 生成魔理沙的高速飞行镜头，再剪成完整短片。</p>
                 <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>HappyHorse 1.1</li><li>剪辑</li></ul>
-                <a class="quiet-link" href="https://www.bilibili.com/video/BV12QTb61EP5/" target="_blank" rel="noopener">在 B 站观看</a>
-              </div>
-            </article>
-            <article class="reel-card" data-project-reveal id="vr-headsets">
-              <header class="short-heading">
-                <h4>全球五大顶级VR头显</h4>
+            </dialog>
+          </article>
+          <article class="reel-card" id="vr-headsets">
+            <header class="short-heading">
+                <h4>全球五大顶级 VR 头显</h4>
                 <p class="reel-stat">抖音 17.7 万播放 · B 站 1.2 万播放</p>
               </header>
-              <div class="inline-player">
+            <div class="product-links">
+              <button type="button" class="solid" aria-haspopup="dialog" data-notes="vr-headsets-info">制作详情</button>
+              <a class="outline" href="https://www.bilibili.com/video/BV1rV3B6MEnv/" target="_blank" rel="noopener">在 B 站观看</a>
+            </div>
+            <div class="inline-player">
                 <img src="assets/img/vr-headsets-cover.jpg" alt="五款 VR 头显与视频标题" width="1920" height="1080" loading="lazy">
                 <iframe src="https://player.bilibili.com/player.html?bvid=BV1rV3B6MEnv&amp;autoplay=0&amp;danmaku=0"
-                        title="全球五大顶级VR头显 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+                        title="全球五大顶级 VR 头显 · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
               </div>
-              <div class="card-copy">
-                <p>用 ChatGPT 起草解说。我自己搜集、筛选素材，按解说内容剪出五款 VR 头显的盘点视频。</p>
+            <dialog class="video-notes" id="vr-headsets-info" aria-labelledby="vr-headsets-heading">
+              <form method="dialog"><button type="submit" class="close-button" aria-label="关闭" autofocus>×</button></form>
+              <h3 id="vr-headsets-heading">全球五大顶级 VR 头显</h3>
+              <p>用 ChatGPT 起草解说。我自己搜集、筛选素材，按解说内容剪出五款 VR 头显的盘点视频。</p>
                 <ul class="chain" aria-label="制作类型与平台"><li>ChatGPT 文案</li><li>素材搜集</li><li>剪辑</li></ul>
-                <a class="quiet-link" href="https://www.bilibili.com/video/BV1rV3B6MEnv/" target="_blank" rel="noopener">在 B 站观看</a>
-              </div>
-            </article>
-            <article class="reel-card" data-project-reveal id="touhou-mix">
-              <header class="short-heading">
+            </dialog>
+          </article>
+          <article class="reel-card" id="touhou-mix">
+            <header class="short-heading">
                 <h4>当车万角色遇上菲比啾比～</h4>
                 <p class="reel-stat">B 站 1.9 万播放</p>
               </header>
-              <div class="inline-player vertical-player">
+            <div class="product-links">
+              <button type="button" class="solid" aria-haspopup="dialog" data-notes="touhou-mix-info">制作详情</button>
+              <a class="outline" href="https://www.bilibili.com/video/BV19GVH6DEDc/" target="_blank" rel="noopener">在 B 站观看</a>
+            </div>
+            <div class="inline-player vertical-player">
                 <img src="assets/img/touhou.webp" alt="当车万角色遇上菲比啾比的封面" width="720" height="1280" loading="lazy">
                 <iframe src="https://player.bilibili.com/player.html?bvid=BV19GVH6DEDc&amp;autoplay=0&amp;danmaku=0"
                         title="当车万角色遇上菲比啾比～ · B 站播放器" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
               </div>
-              <div class="card-copy">
-                <p>我用 GPT Image 2 生成东方角色的表情包图片，再把这些静帧剪成一条短视频。</p>
+            <dialog class="video-notes" id="touhou-mix-info" aria-labelledby="touhou-mix-heading">
+              <form method="dialog"><button type="submit" class="close-button" aria-label="关闭" autofocus>×</button></form>
+              <h3 id="touhou-mix-heading">当车万角色遇上菲比啾比～</h3>
+              <p>我用 GPT Image 2 生成东方角色的表情包图片，再把这些静帧剪成一条短视频。</p>
                 <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>混剪</li></ul>
-                <a class="quiet-link" href="https://www.bilibili.com/video/BV19GVH6DEDc/" target="_blank" rel="noopener">在 B 站观看</a>
-              </div>
-            </article>
-          </div>
+            </dialog>
+          </article>
         </div>
+        <p class="ranking-note">按单平台最高播放量排序。抖音数据来自创作者后台，B 站数据截至 2026 年 12 月 2 日。</p>
       </section>
 
       <section class="section wallpaper-section" id="wallpapers" aria-labelledby="wallpapers-title">
@@ -353,7 +277,7 @@
             <p>先用 GPT Image 2 定构图，再用 Seedance 2.0 生成运动，最后处理循环和清晰度，上架 Wallpaper Engine。</p>
           </div>
           <div class="feature-grid wallpaper-grid">
-            <article class="feature-card" data-project-reveal id="phoebe-wallpaper">
+            <article class="feature-card" id="phoebe-wallpaper">
               <div class="inline-player reel-monitor">
                 <img src="assets/img/phoebe-loop.webp" alt="菲比在蓝天与云层间穿梭飞行" width="1280" height="720" loading="lazy" decoding="async">
                 <iframe src="https://player.bilibili.com/player.html?bvid=BV1WVTB6YErd&amp;autoplay=0&amp;danmaku=0"
@@ -362,15 +286,18 @@
               <div class="card-copy">
                 <h4 class="feature-title">菲比飞行壁纸</h4>
                 <p class="reel-stat">Steam 创意工坊 · 约 2 万订阅</p>
-                <p>做出迎面穿云的高速镜头，再衔接循环首尾，让飞行画面能一直播放。</p>
-                <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>Seedance 2.0</li><li>循环处理</li><li>Wallpaper Engine</li></ul>
+                <details class="making">
+                  <summary>制作详情</summary>
+                  <p>做出迎面穿云的高速镜头，再衔接循环首尾，让飞行画面能一直播放。</p>
+                  <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>Seedance 2.0</li><li>循环处理</li><li>Wallpaper Engine</li></ul>
+                </details>
                 <div class="media-links">
                   <a class="quiet-link" href="https://www.bilibili.com/video/BV1WVTB6YErd/" target="_blank" rel="noopener">在 B 站观看</a>
                   <a class="quiet-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3755791346" target="_blank" rel="noopener">Steam 创意工坊</a>
                 </div>
               </div>
             </article>
-            <article class="feature-card" data-project-reveal id="fronoru-wallpaper">
+            <article class="feature-card" id="fronoru-wallpaper">
               <div class="inline-player reel-monitor">
                 <img src="assets/img/fronoru-loop.webp" alt="弗糯糯漂浮在浅海中" width="1280" height="720" loading="lazy" decoding="async">
                 <iframe src="https://player.bilibili.com/player.html?bvid=BV17cTZ6VEvy&amp;autoplay=0&amp;danmaku=0"
@@ -378,16 +305,19 @@
               </div>
               <div class="card-copy">
                 <h4 class="feature-title">弗糯糯浅海漂浮</h4>
-                <p>镜头以浅海漂浮为主。我用首尾交叉淡化接起循环，对画面超分修复后发布。</p>
-                <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>Seedance 2.0</li><li>循环处理</li><li>超分修复</li></ul>
+                <details class="making">
+                  <summary>制作详情</summary>
+                  <p>镜头以浅海漂浮为主。我用首尾交叉淡化接起循环，对画面超分修复后发布。</p>
+                  <ul class="chain" aria-label="工具链"><li>GPT Image 2</li><li>Seedance 2.0</li><li>循环处理</li><li>超分修复</li></ul>
+                </details>
                 <div class="media-links">
                   <a class="quiet-link" href="https://www.bilibili.com/video/BV17cTZ6VEvy/" target="_blank" rel="noopener">在 B 站观看</a>
                   <a class="quiet-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3756997043" target="_blank" rel="noopener">Steam 创意工坊</a>
                 </div>
               </div>
             </article>
-          </div>
         </div>
+        <p class="ranking-note">按单平台最高播放量排序。抖音数据来自创作者后台，B 站数据截至 2026 年 12 月 2 日。</p>
       </section>
     </section>
 
@@ -400,7 +330,9 @@
         <article class="auto-group" aria-labelledby="auto-tv-title">
           <div class="auto-group-head">
             <h3 id="auto-tv-title">汽车电视节目</h3>
-            <p>参与外景与车辆镜头的拍摄，用相机、稳定器和无人机取景，再用 Premiere Pro 和剪映剪辑节目正片。</p>
+            <details class="making"><summary>制作详情</summary>
+              <p>参与外景与车辆镜头的拍摄，用相机、稳定器和无人机取景，再用 Premiere Pro 和剪映剪辑节目正片。</p>
+            </details>
           </div>
           <div class="auto-tv">
             <figure class="auto-still">
@@ -438,7 +370,9 @@
         <article class="auto-group" aria-labelledby="auto-social-title">
           <div class="auto-group-head">
             <h3 id="auto-social-title">企业抖音</h3>
-            <p>负责汽车短视频的竖屏剪辑、字幕、发布和账号维护。剪辑使用 Premiere Pro 与剪映。</p>
+            <details class="making"><summary>制作详情</summary>
+              <p>负责汽车短视频的竖屏剪辑、字幕、发布和账号维护。剪辑使用 Premiere Pro 与剪映。</p>
+            </details>
           </div>
           <div class="auto-social">
             <figure class="auto-still">
@@ -489,7 +423,7 @@
     <div class="shell foot-inner">
       <div class="foot-contact">
         <h2>联系方式</h2>
-        <a class="contact-email" href="mailto:rerwf@qq.com">rerwf@qq.com</a>
+        <a class="contact-email" href="mailto:rerwf@qq.com">rerwf@qq.com<span aria-hidden="true">↗</span></a>
       </div>
       <nav class="profile-links" aria-label="内容账号">
         <a href="https://space.bilibili.com/436765892" target="_blank" rel="noopener">B 站主页</a>
