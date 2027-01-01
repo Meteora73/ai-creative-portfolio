@@ -8,16 +8,14 @@
   <meta name="theme-color" content="#101e35">
   <title>米迪拉陪伴养成｜问君</title>
   <link rel="icon" href="assets/img/midila-avatar.webp" type="image/webp">
-  <link rel="preload" href="assets/fonts/NotoSansSC-portfolio.woff2?v=studio3" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/fonts/fonts.css?v=studio3">
-  <link rel="stylesheet" href="assets/css/site.css?v=studio3">
-  <link rel="stylesheet" href="assets/css/motion.css?v=studio3">
-  <link rel="stylesheet" href="assets/css/midila.css?v=studio3">
-  <link rel="stylesheet" href="assets/css/art-direction.css?v=studio3">
-  <link rel="stylesheet" href="assets/css/section-backgrounds.css?v=studio3">
-  <script defer src="assets/vendor/gsap.min.js"></script>
-  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="assets/js/site.js?v=studio3"></script>
+  <link rel="preload" href="assets/fonts/NotoSansSC-portfolio.woff2?v=folio5" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=folio5">
+  <link rel="stylesheet" href="assets/css/site.css?v=folio5">
+  <link rel="stylesheet" href="assets/css/motion.css?v=folio5">
+  <link rel="stylesheet" href="assets/css/midila.css?v=folio5">
+  <link rel="stylesheet" href="assets/css/art-direction.css?v=folio5">
+  <link rel="stylesheet" href="assets/css/section-backgrounds.css?v=folio5">
+  <script defer src="assets/js/site.js?v=folio5"></script>
 </head>
 <body id="top" class="detail-page passport-page">
   <a class="skip" href="#main">跳到正文</a>
@@ -28,89 +26,53 @@
     </nav>
   </header>
   <main id="main">
-    <div id="works" class="works-band background-section">
-      <div class="section-backdrop" aria-hidden="true"></div>
-      <div class="shell">
-        <article class="ip-project folotoy-project" id="apps" aria-labelledby="passport-title">
-          <header class="ip-feature midila-project-intro">
-            <p class="ip-category">FoloToy AI Passport · 当周精选</p>
-            <h1 id="passport-title">米迪拉陪伴养成</h1>
-            <p class="midila-project-lead">我把原创角色米迪拉的日常做成了一款离线掌机游戏。她按作息生活，对话随时间、地点、状态和亲密度变化。你可以带她逛十多个地方、打工，还能和朋友联机拔河。</p>
-            <ul class="chain" aria-label="工具链"><li>原创 IP</li><li>AI 编程</li><li>FoloToy AI Passport</li></ul>
-            <div class="midila-project-actions">
-              <div class="case-actions">
-                <a class="primary-link" href="https://apsimulator.folotoy.cn/?play=1020" target="_blank" rel="noopener">在线试玩</a>
-                <a class="quiet-link" href="https://ai-passport.folotoy.cn/plays/1020/" target="_blank" rel="noopener">玩法详情</a>
-              </div>
-              <div class="gallery-controls" role="group" aria-label="玩法场景切换" hidden>
-                <button type="button" data-gallery-step="-1" aria-label="上一个场景" aria-controls="midila-scenes" disabled><i aria-hidden="true"></i></button>
-                <button type="button" data-gallery-step="1" aria-label="下一个场景" aria-controls="midila-scenes"><i aria-hidden="true"></i></button>
-              </div>
+    <article id="apps" class="showcase" aria-labelledby="app-title" data-showcase>
+      <div class="exhibit shell">
+        <header class="app-copy">
+          <p class="platform">FoloToy AI Passport · 当周精选</p>
+          <h1 id="app-title">米迪拉陪伴养成</h1>
+          <p class="app-intro">我为原创角色米迪拉做了一款离线掌机游戏。她有自己的作息，会随时间、地点和亲密度改变对话。</p>
+          <div class="app-actions">
+            <a class="primary-link" href="https://apsimulator.folotoy.cn/?play=1020" target="_blank" rel="noopener">在线试玩</a>
+            <a class="quiet-link" href="https://ai-passport.folotoy.cn/plays/1020/" target="_blank" rel="noopener">玩法详情</a>
+          </div>
+        </header>
+        <section class="preview" aria-label="米迪拉陪伴养成画面">
+          <button class="screen" type="button" aria-haspopup="dialog" aria-label="放大播放">
+            <video muted playsinline loop preload="none" data-gameplay data-src="assets/video/midila-play.mp4?v=one" poster="assets/img/play-1.png" aria-label="米迪拉单机玩法连续实录"></video>
+            <img class="scene-shot" src="assets/img/midila-1.webp" draggable="false" alt="黄兴路的傍晚" hidden>
+          </button>
+          <div class="transport">
+            <button type="button" data-step="-1" aria-label="上一项"><i></i></button>
+            <button type="button" class="toggle-play" aria-label="暂停播放"><i></i></button>
+            <button type="button" data-step="1" aria-label="下一项"><i></i></button>
+          </div>
+        </section>
+        <section class="selector" aria-label="选择展示内容">
+          <div class="scene-heading">
+            <h2>黄兴路的傍晚</h2>
+            <button type="button" class="switch-mode" aria-label="切换为玩法图集">玩法图集</button>
+          </div>
+          <p class="caption">喂她吃点心，帮她梳头，听她聊聊今天的心情。</p>
+          <div class="thumbs" role="group" aria-label="单机实录">
+              <button type="button" data-scene data-time="0" data-title="黄兴路的傍晚" data-caption="喂她吃点心，帮她梳头，听她聊聊今天的心情。" aria-label="黄兴路的傍晚" aria-pressed="true"><img alt="" draggable="false" src="assets/img/play-1.png"><span>街头</span></button>
+              <button type="button" data-scene data-time="37.6" data-title="收藏道具" data-caption="打开道具册，看看陪伴过程中可以收集的物品。" aria-label="收藏道具" aria-pressed="false"><img alt="" draggable="false" src="assets/img/play-2.png"><span>道具</span></button>
+              <button type="button" data-scene data-time="53" data-title="书房阅读" data-caption="回到书房，她会自己找一本书，安静地读。" aria-label="书房阅读" aria-pressed="false"><img alt="" draggable="false" src="assets/img/play-3.png"><span>阅读</span></button>
+              <button type="button" data-scene data-time="69" data-title="夜游黄兴路" data-caption="入夜后街灯亮起，同一条街也有了不同的对话。" aria-label="夜游黄兴路" aria-pressed="false"><img alt="" draggable="false" src="assets/img/play-4.png"><span>夜游</span></button>
+              <button type="button" data-scene data-time="93" data-title="公园跑酷" data-caption="按键控制跳跃和下蹲，躲开沿途的障碍。" aria-label="公园跑酷" aria-pressed="false"><img alt="" draggable="false" src="assets/img/play-5.png"><span>跑酷</span></button>
+              <button type="button" data-scene data-time="120" data-title="咖啡店打工" data-caption="在店里接下工作，帮忙做咖啡赚金币。" aria-label="咖啡店打工" aria-pressed="false"><img alt="" draggable="false" src="assets/img/play-6.png"><span>打工</span></button>
+          </div>
+          <div class="thumbs" role="group" aria-label="更多玩法" hidden>
+              <button type="button" data-scene data-title="客厅陪伴" data-caption="她按作息生活，可以和她聊天、互动。" aria-label="客厅陪伴" aria-pressed="true"><img alt="" draggable="false" src="assets/img/midila-1.webp"><span>客厅</span></button>
+              <button type="button" data-scene data-title="岳麓山漫步" data-caption="切换地点，场景和对话也会随之改变。" aria-label="岳麓山漫步" aria-pressed="false"><img alt="" draggable="false" src="assets/img/midila-mountain.png"><span>岳麓山</span></button>
+              <button type="button" data-scene data-title="星巴克打工" data-caption="打工赚金币，在游戏里购买食物和道具。" aria-label="星巴克打工" aria-pressed="false"><img alt="" draggable="false" src="assets/img/midila-3.webp"><span>打工</span></button>
+              <button type="button" data-scene data-title="联机拔河" data-caption="双机互访时，可以一起玩小游戏。" aria-label="联机拔河" aria-pressed="false"><img alt="" draggable="false" src="assets/img/midila-4.webp"><span>拔河</span></button>
             </div>
-          </header>
-          <section class="midila-tour" id="midila-tour-title" aria-label="游戏画面">
-            <p class="visually-hidden gallery-announcement" role="status"></p>
-            <div class="midila-scroll-sequence">
-              <div class="midila-sticky">
-                <ol class="midila-cards" id="midila-scenes" role="list" aria-label="米迪拉玩法场景" data-mobile-gallery-track>
-                  <li class="midila-card">
-                    <figure class="midila-story">
-                      <div class="midila-story-frame">
-                        <img src="assets/img/midila-1.webp" width="600" height="800" alt="米迪拉在日光客厅里陪伴玩家" loading="lazy" decoding="async">
-                      </div>
-                      <figcaption class="midila-story-caption">
-                        <h4>客厅陪伴</h4>
-                        <p>角色按作息生活，可以聊天和互动。</p>
-                      </figcaption>
-                    </figure>
-                  </li>
-                  <li class="midila-card">
-                    <figure class="midila-story">
-                      <div class="midila-story-frame">
-                        <img src="assets/img/midila-mountain.png" width="240" height="320" alt="米迪拉站在岳麓山的亭子前" loading="lazy" decoding="async">
-                      </div>
-                      <figcaption class="midila-story-caption">
-                        <h4>岳麓山漫步</h4>
-                        <p>地点随时间切换日景和夜景，对话也会变化。</p>
-                      </figcaption>
-                    </figure>
-                  </li>
-                  <li class="midila-card">
-                    <figure class="midila-story">
-                      <div class="midila-story-frame">
-                        <img src="assets/img/midila-3.webp" width="600" height="800" alt="米迪拉在星巴克店内，屏幕显示打工倒计时和金币" loading="lazy" decoding="async">
-                      </div>
-                      <figcaption class="midila-story-caption">
-                        <h4>星巴克打工</h4>
-                        <p>打工赚金币，在游戏里购买食物和道具。</p>
-                      </figcaption>
-                    </figure>
-                  </li>
-                  <li class="midila-card">
-                    <figure class="midila-story">
-                      <div class="midila-story-frame">
-                        <img src="assets/img/midila-4.webp" width="600" height="800" alt="两台设备的米迪拉角色在公园联机拔河" loading="lazy" decoding="async">
-                      </div>
-                      <figcaption class="midila-story-caption">
-                        <h4>联机拔河</h4>
-                        <p>双机互访时可以一起玩小游戏。</p>
-                      </figcaption>
-                    </figure>
-                  </li>
-                </ol>
-                <div class="midila-navigation" role="group" aria-label="场景切换" hidden>
-                  <button type="button" aria-pressed="true">客厅陪伴</button>
-                  <button type="button" aria-pressed="false">岳麓山漫步</button>
-                  <button type="button" aria-pressed="false">星巴克打工</button>
-                  <button type="button" aria-pressed="false">联机拔河</button>
-                </div>
-              </div>
-            </div>
-          </section>
-        </article>
-        <a class="return end-return" href="./#apps">返回作品集</a>
+          <p class="visually-hidden" aria-live="polite"></p>
+        </section>
       </div>
-    </div>
+      <div class="case-meta shell"><p>原创 IP · AI 编程 · 离线游玩</p><a class="return" href="./#apps">返回作品集</a></div>
+    </article>
   </main>
 
   <footer class="background-section" id="contact">

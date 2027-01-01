@@ -1,22 +1,3 @@
-.gallery-slide figcaption {
-  position: relative;
-}
-
-.gallery-slide figcaption::after {
-  position: absolute;
-  inset: auto auto 0 0;
-  width: 30px;
-  height: 2px;
-  background: var(--accent);
-  content: "";
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.gallery-slide[data-active] figcaption::after {
-  transform: scaleX(1);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   :root {
     --motion-ease: cubic-bezier(.16, 1, .3, 1);
@@ -28,43 +9,39 @@
     35% { translate: 0 5px; }
   }
 
-  [data-scroll-state] { --reveal-slice: 18%; }
-
-  [data-scroll-state="below"] { --reveal-cut: inset(0 var(--reveal-slice) 0 0 round var(--frame)); }
-  [data-scroll-state="above"] { --reveal-cut: inset(0 0 0 var(--reveal-slice) round var(--frame)); }
-
+  [data-scroll-state="below"] { --entry: 1; }
+  [data-scroll-state="above"] { --entry: -1; }
   :is(.reel-card, .feature-card, .auto-still)[data-scroll-state] > :is(.inline-player, .photo-button) {
-    clip-path: inset(-2px round calc(var(--frame) + 2px));
-    transition: clip-path .63s var(--motion-ease);
+    transition: transform .83s var(--motion-ease), opacity .55s ease-out;
   }
-
-  :is(.reel-card, .feature-card, .auto-still)[data-scroll-state]:not([data-scroll-state="visible"]):not(:focus-within) > :is(.inline-player, .photo-button) {
-    clip-path: var(--reveal-cut);
+  .reel-card:nth-child(even)[data-scroll-state="visible"] > .inline-player { transition-delay: .085s; }
+  .portrait[data-scroll-state]:not([data-scroll-state="visible"],:focus-within) .inline-player {
+    transform: perspective(980px) translateY(calc(var(--entry)*26px)) rotateX(calc(var(--entry)*-8deg)) scale(.96);
+    opacity: .55;
   }
-
-  :is(.reel-card, .feature-card, .auto-still)[data-scroll-state] > :is(.short-heading, .card-copy, figcaption) {
-    transition: opacity .32s ease;
+  .landscape[data-scroll-state]:not([data-scroll-state="visible"],:focus-within) .inline-player {
+    transform: scale(.925);
+    opacity: .48;
   }
-
-  :is(.reel-card, .feature-card, .auto-still)[data-scroll-state="visible"]:not(:focus-within) > :is(.short-heading, .card-copy, figcaption) {
-    transition-delay: .11s;
+  .feature-card[data-scroll-state] .inline-player {
+    clip-path: inset(0 round var(--frame));
+    transition: clip-path .85s var(--motion-ease), opacity .42s ease;
   }
-
-  :is(.reel-card, .feature-card, .auto-still)[data-scroll-state]:not([data-scroll-state="visible"]):not(:focus-within) > :is(.short-heading, .card-copy, figcaption) {
-    opacity: .70;
+  .feature-card[data-scroll-state]:not([data-scroll-state="visible"],:focus-within) .inline-player {
+    clip-path: inset(12% 0 round var(--frame));
+    opacity: .68;
   }
-
-  :is(.reel-card, .feature-card, .auto-still)[data-scroll-state]:focus-within > * {
-    transition-duration: 0s;
-    transition-delay: 0s;
+  .auto-still[data-scroll-state]:not([data-scroll-state="visible"],:focus-within) .photo-button {
+    transform: translateY(calc(var(--entry)*12px)) scale(.975);
+    opacity: .8;
   }
-
-  .midila-card[data-scroll-state] .midila-story-frame {
-    transition: filter .46s var(--motion-ease);
+  :is(.reel-card, .feature-card, .auto-still)[data-scroll-state] > :is(.card-copy, figcaption) {
+    transition: opacity .48s ease, translate .64s var(--motion-ease);
   }
-
-  .midila-card[data-scroll-state]:not([data-scroll-state="visible"]) .midila-story-frame {
-    filter: brightness(.82);
+  :is(.reel-card, .feature-card)[data-scroll-state="visible"] .card-copy { transition-delay: .1s; }
+  :is(.reel-card, .feature-card, .auto-still)[data-scroll-state]:not([data-scroll-state="visible"],:focus-within) > :is(.card-copy, figcaption) {
+    translate: 0 calc(var(--entry) * 10px);
+    opacity: .65;
   }
 
   .wallpaper-section::before,
@@ -111,14 +88,6 @@
     .auto-works .photo-button:hover img { scale: 1.065; }
   }
 
-  .gallery-slide figcaption::after {
-    transition: transform .25s var(--motion-ease);
-  }
-
-  [data-gallery-direction="previous"] .gallery-slide figcaption::after {
-    transform-origin: right;
-  }
-
   .lightbox[open] {
     animation: photo-preview-in .24s var(--motion-ease) both;
   }
@@ -128,7 +97,4 @@
     to { opacity: 1; translate: 0 0; scale: 1; }
   }
 
-  @media (max-width: 700px) {
-    [data-scroll-state] { --reveal-slice: 6%; }
-  }
 }

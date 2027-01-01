@@ -1,23 +1,65 @@
-/* Rillmark's landscape player frame, adapted from Freeframe's src/input.css (MIT). */
-.reel-monitor {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--screen-media);
-}
+/* Rillmark landscape player frame, adapted from Freeframe (MIT). */
+.reel-monitor { aspect-ratio: 16 / 9; background: var(--screen-media); }
 
-/* Video Portfolio Template's responsive video grid, adapted for four works (MIT). */
-.additional-shorts {
+/* Two films of the same aspect share each row. */
+.screening-section { padding-block: var(--section-space) calc(var(--section-space) * .68); }
+.screening-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: clamp(28px, 3vw, 44px); }
+.screening-head h3 { color: var(--muted); font-size: var(--card-title); font-weight: 450; }
+.additional-shorts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.reel-card {
+  --radius: 28px;
+  background: #f5f5f7;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  min-width: 0;
+  border-radius: var(--radius);
+  padding: 24px;
+  gap: 24px;
+  align-items: center;
 }
-
-@media (max-width: 768px) {
-  .additional-shorts {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
+.reel-card .inline-player { border-radius: 16px; }
+.portrait { grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); }
+.portrait .vertical-player { aspect-ratio: 9 / 16; }
+.landscape { align-content: start; gap: 18px; }
+.landscape .card-copy { padding-inline: 6px; }
+.short-heading h4 { font-size: clamp(1.25rem, 1.7vw, 1.55rem); line-height: 1.35; text-wrap: balance; }
+.short-heading h4 span, .short-heading .reel-stat span { display: inline-block; }
+.short-heading .reel-stat { color: var(--muted); font-size: .9375rem; font-weight: 450; margin-top: 9px; }
+.reel-card .card-copy { align-content: center; gap: 4px; }
+.reel-card :is(.making, .quiet-link) { font-size: .9375rem; }
+.reel-card .making p { margin-block: 3px 10px; font-size: var(--detail); }
+.reel-card .chain { color: var(--text); }
+.landscape .card-copy { grid-template-columns: 1fr auto; }
+.landscape .short-heading, .landscape .making[open] { grid-column: 1 / -1; }
+.landscape .quiet-link { justify-self: end; }
+.landscape:has(.making[open]) .quiet-link { grid-column: 1 / -1; }
+@media (min-width: 1081px) {
+  .portrait .reel-stat span { display: block; }
+  .portrait .reel-stat { margin-bottom: 10px; min-height: 3em; }
+  .portrait .card-copy { gap: 0; }
+}
+@media (max-width: 1080px) {
+  .additional-shorts { gap: 18px; }
+  .reel-card { grid-template-columns: minmax(0,1fr); gap: 18px; align-content: start; padding: 18px; }
+  .portrait .vertical-player { width: min(100%,242px); justify-self: center; }
+  .portrait .card-copy { grid-template-columns: 1fr auto; }
+  .portrait .short-heading, .portrait .making[open] { grid-column: 1 / -1; }
+  .portrait .quiet-link { justify-self: end; }
+}
+@media (max-width: 739px) {
+  .screening-head { flex-direction: column; gap: 8px; }
+  .additional-shorts { gap: 36px 14px; }
+  .reel-card { padding: 0; background: transparent; gap: 14px; }
+  .landscape { grid-column: 1 / -1; }
+  .landscape .card-copy { padding: 0; }
+  .short-heading h4 { font-size: 1.25rem; }
+  .portrait .short-heading h4 { font-size: clamp(.94rem, 4.26vw, 1.1rem); }
+  .portrait .card-copy { grid-template-columns: 1fr; gap: 0; }
+  .portrait .quiet-link { justify-self: start; }
+  .portrait .reel-stat span { display: block; }
+  .portrait .reel-stat { font-size: .8125rem; min-height: 3em; margin-top: 6px; }
+  .portrait :is(.making,.quiet-link) { font-size: .875rem; }
+  .portrait .inline-player { width: 100%; border-radius: 18px; }
+}
+@media (max-width: 365px) {
+  .portrait .short-heading h4 { font-size: .95rem; }
 }

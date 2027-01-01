@@ -11,7 +11,7 @@
   color: #fff;
 }
 
-.hero-backdrop, .hero::after, .flight-field {
+.hero-backdrop, .hero::after {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -44,8 +44,6 @@
     linear-gradient(0deg, rgb(5 18 41 / .67), transparent 33%, transparent 79%, rgb(4 16 40 / .24));
 }
 
-.flight-field { z-index: -1; }
-.flight-field canvas { display: block; width: 100%; height: 100%; }
 .hero-inner {
   position: relative;
   display: flex;
@@ -206,56 +204,6 @@
   --line-strong: #8e9aab;
   --screen-media: #030407;
   color: var(--text);
-}
-/* Two equal panels of short films with controls above the playable frame. */
-.screening-section { padding-block: 52px 8px; }
-.screening-head { display: flex; flex-direction: column; align-items: center; gap: 9px; margin-bottom: 34px; }
-.screening-head h3 { color: var(--muted); font-size: var(--card-title); font-weight: 400; }
-.additional-shorts { padding-inline: 12px; }
-.reel-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  padding: clamp(36px, 3.4vw, 56px) 20px clamp(36px, 3vw, 54px);
-  background: #f5f5f7;
-  text-align: center;
-}
-.short-heading { padding: 0; }
-.short-heading h4 { font-size: clamp(1.5rem, 2.45vw, 2.5rem); font-weight: 600; line-height: 1.25; }
-.short-heading h4 span { display: inline-block; }
-.short-heading .reel-stat { color: var(--text); font-size: clamp(1rem, 1.27vw, 1.25rem); margin-top: 10px; font-weight: 400; }
-.reel-card .product-links { gap: 13px; margin-block: 16px clamp(27px, 2.5vw, 43px); }
-.reel-card .product-links :is(.solid,.outline) { font-size: var(--detail); min-height: 38px; padding-inline: 17px; }
-.reel-card .inline-player { width: min(89%, 740px); margin-top: auto; border-radius: 13px; background: #000; }
-.reel-card .vertical-player { width: min(34%, 250px); aspect-ratio: 9 / 16; border-radius: 18px; }
-.reel-card .inline-player, .reel-card .vertical-player { box-shadow: 0 12px 32px -10px #1d253438; }
-.reel-card:not(:has(.vertical-player)) .inline-player { margin-block: auto; }
-.video-notes {
-  max-width: min(90vw, 560px);
-  padding: 60px 34px 38px;
-  border: 0;
-  background: white;
-  border-radius: 26px;
-  color: var(--text);
-  text-align: left;
-}
-.video-notes::backdrop { background: rgb(5 10 18 / .56); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.video-notes .close-button { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; }
-.video-notes h3 { font-size: var(--subhead); }
-.video-notes p { margin-block: 16px; color: var(--muted); }
-.video-notes .chain { color: var(--text); }
-@media (prefers-reduced-motion: no-preference) {
-  .video-notes[open] { animation: photo-preview-in .3s var(--motion-ease) both; }
-}
-@media (max-width: 768px) {
-  .additional-shorts { padding: 0; }
-  .reel-card { padding-inline: 12px; }
-  .reel-card .inline-player { width: min(95%, 560px); }
-  .reel-card .vertical-player { width: min(61%, 245px); }
-  .reel-card .product-links :is(.solid,.outline) { min-height: 44px; }
-  .screening-head { margin-bottom: 24px; }
-  .video-notes { padding-inline: 24px; }
 }
 .feature-card { display: grid; min-width: 0; align-content: start; gap: 13px; }
 .card-copy { max-width: 36rem; }

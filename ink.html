@@ -8,16 +8,14 @@
   <meta name="theme-color" content="#f6f7f9">
   <title>米迪拉工作伴侣｜问君</title>
   <link rel="icon" href="assets/img/midila-avatar.webp" type="image/webp">
-  <link rel="preload" href="assets/fonts/NotoSansSC-portfolio.woff2?v=studio3" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/fonts/fonts.css?v=studio3">
-  <link rel="stylesheet" href="assets/css/site.css?v=studio3">
-  <link rel="stylesheet" href="assets/css/motion.css?v=studio3">
-  <link rel="stylesheet" href="assets/css/midila.css?v=studio3">
-  <link rel="stylesheet" href="assets/css/art-direction.css?v=studio3">
-  <link rel="stylesheet" href="assets/css/section-backgrounds.css?v=studio3">
-  <script defer src="assets/vendor/gsap.min.js"></script>
-  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="assets/js/site.js?v=studio3"></script>
+  <link rel="preload" href="assets/fonts/NotoSansSC-portfolio.woff2?v=folio5" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=folio5">
+  <link rel="stylesheet" href="assets/css/site.css?v=folio5">
+  <link rel="stylesheet" href="assets/css/motion.css?v=folio5">
+  <link rel="stylesheet" href="assets/css/midila.css?v=folio5">
+  <link rel="stylesheet" href="assets/css/art-direction.css?v=folio5">
+  <link rel="stylesheet" href="assets/css/section-backgrounds.css?v=folio5">
+  <script defer src="assets/js/site.js?v=folio5"></script>
 </head>
 <body id="top" class="detail-page ink-page">
   <a class="skip" href="#main">跳到正文</a>
@@ -28,82 +26,47 @@
     </nav>
   </header>
   <main id="main">
-    <div id="works" class="works-band background-section">
-      <div class="section-backdrop" aria-hidden="true"></div>
-      <div class="shell">
-        <article class="ip-project ink-project" id="xteink" aria-labelledby="ink-title">
-          <div class="ink-feature">
-            <div class="ink-details">
-              <div class="ip-heading">
-                <p class="ip-category">阅星曈 InkApp · X4 Pro / S4</p>
-                <h1 id="ink-title">米迪拉工作伴侣</h1>
-                <p>我为阅星曈墨水屏做了一款桌面工具。工作时用番茄钟专注，休息时看看天气，或是跟米迪拉聊聊天。</p>
-              </div>
-              <div class="case-facts">
-                <p>我把常用功能编进按键菜单，并给四个场景分别做了日景和夜景。1.0.1 版已上架阅星曈应用平台。</p>
-                <ul class="chain" aria-label="工具链"><li>原创 IP</li><li>AI 编程</li><li>阅星曈 InkApp</li></ul>
-                <div class="case-actions">
-                  <a class="primary-link" href="https://xtapp-ai.xteink.cn/443-mi-di-la-gong-zuo-ban-lv" target="_blank" rel="noopener">查看应用</a>
-                </div>
-              </div>
-            </div>
-            <div class="ink-display" aria-hidden="true">
-              <img class="ink-display-back" src="assets/img/eink-2.webp" width="600" height="1000" alt="" loading="lazy" decoding="async">
-              <img class="ink-display-front" src="assets/img/eink-1.webp" width="600" height="1000" alt="" loading="lazy" decoding="async">
-            </div>
+    <article id="xteink" class="showcase" aria-labelledby="app-title" data-showcase>
+      <div class="exhibit shell">
+        <header class="app-copy">
+          <p class="platform">阅星曈 InkApp · X4 Pro / S4</p>
+          <h1 id="app-title">米迪拉工作伴侣</h1>
+          <p class="app-intro">我把天气时钟、番茄钟和计时器做进了墨水屏。按键就能切换功能，休息时还能和米迪拉聊天。</p>
+          <div class="app-actions">
+            <a class="primary-link" href="https://xtapp-ai.xteink.cn/443-mi-di-la-gong-zuo-ban-lv" target="_blank" rel="noopener">查看应用</a>
           </div>
-          <section class="gallery" aria-labelledby="xteink-gallery-title">
-            <div class="gallery-toolbar">
-              <h4 id="xteink-gallery-title">工作伴侣实机截图</h4>
-              <div class="gallery-controls" hidden>
-                <button type="button" data-gallery-step="-1" aria-label="上一张截图" aria-controls="xteink-screenshots" disabled><i aria-hidden="true"></i></button>
-                <button type="button" data-gallery-step="1" aria-label="下一张截图" aria-controls="xteink-screenshots"><i aria-hidden="true"></i></button>
-              </div>
-            </div>
-            <p class="visually-hidden gallery-announcement" role="status"></p>
-            <div class="gallery-track" id="xteink-screenshots" tabindex="0" role="region" aria-label="左右滑动浏览阅星曈工作伴侣实机截图">
-                <figure class="gallery-slide" data-active>
-                  <button type="button" data-image="eink-1" data-title="天气时钟" aria-label="放大天气时钟截图">
-                    <img src="assets/img/eink-1.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>天气时钟</strong></figcaption>
-                </figure>
-                <figure class="gallery-slide">
-                  <button type="button" data-image="eink-2" data-title="锁屏夜景" aria-label="放大锁屏夜景截图">
-                    <img src="assets/img/eink-2.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>锁屏夜景</strong></figcaption>
-                </figure>
-                <figure class="gallery-slide">
-                  <button type="button" data-image="eink-3" data-title="番茄钟" aria-label="放大番茄钟截图">
-                    <img src="assets/img/eink-3.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>番茄钟</strong></figcaption>
-                </figure>
-                <figure class="gallery-slide">
-                  <button type="button" data-image="eink-4" data-title="公园聊天" aria-label="放大公园聊天截图">
-                    <img src="assets/img/eink-4.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>公园聊天</strong></figcaption>
-                </figure>
-                <figure class="gallery-slide">
-                  <button type="button" data-image="eink-5" data-title="商场进食" aria-label="放大商场进食截图">
-                    <img src="assets/img/eink-5.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>商场进食</strong></figcaption>
-                </figure>
-                <figure class="gallery-slide">
-                  <button type="button" data-image="eink-6" data-title="喂食菜单" aria-label="放大喂食菜单截图">
-                    <img src="assets/img/eink-6.webp" alt="" width="600" height="1000" loading="lazy" draggable="false">
-                  </button>
-                  <figcaption><strong>喂食菜单</strong></figcaption>
-                </figure>
-            </div>
-          </section>
-        </article>
-        <a class="return end-return" href="./#xteink">返回作品集</a>
+        </header>
+        <section class="preview" aria-label="米迪拉工作伴侣画面">
+          <button class="screen" type="button" aria-haspopup="dialog" aria-label="放大截图">
+
+            <img class="scene-shot" src="assets/img/eink-1.webp" draggable="false" alt="天气时钟">
+          </button>
+          <div class="transport">
+            <button type="button" data-step="-1" aria-label="上一项"><i></i></button>
+            <button type="button" class="toggle-play" aria-label="暂停播放"><i></i></button>
+            <button type="button" data-step="1" aria-label="下一项"><i></i></button>
+          </div>
+        </section>
+        <section class="selector" aria-label="选择展示内容">
+          <div class="scene-heading">
+            <h2>天气时钟</h2>
+
+          </div>
+          <p class="caption">抬眼就能看到时间和天气，米迪拉陪在一旁。</p>
+          <div class="thumbs" role="group" aria-label="应用预览">
+              <button type="button" data-scene data-title="天气时钟" data-caption="抬眼就能看到时间和天气，米迪拉陪在一旁。" aria-label="天气时钟" aria-pressed="true"><img alt="" draggable="false" src="assets/img/eink-1.webp"><span>时钟</span></button>
+              <button type="button" data-scene data-title="锁屏夜景" data-caption="休息时，锁屏上也能看到她和窗外的夜色。" aria-label="锁屏夜景" aria-pressed="false"><img alt="" draggable="false" src="assets/img/eink-2.webp"><span>锁屏</span></button>
+              <button type="button" data-scene data-title="番茄钟" data-caption="按下按键开始一轮专注，随时查看剩余时间。" aria-label="番茄钟" aria-pressed="false"><img alt="" draggable="false" src="assets/img/eink-3.webp"><span>专注</span></button>
+              <button type="button" data-scene data-title="公园聊天" data-caption="切换到公园，和她聊几句。" aria-label="公园聊天" aria-pressed="false"><img alt="" draggable="false" src="assets/img/eink-4.webp"><span>聊天</span></button>
+              <button type="button" data-scene data-title="商场进食" data-caption="逛到商场，和她一起吃点东西。" aria-label="商场进食" aria-pressed="false"><img alt="" draggable="false" src="assets/img/eink-5.webp"><span>进食</span></button>
+              <button type="button" data-scene data-title="喂食菜单" data-caption="用按键挑选食物，确认后就能喂给她。" aria-label="喂食菜单" aria-pressed="false"><img alt="" draggable="false" src="assets/img/eink-6.webp"><span>喂食</span></button>
+          </div>
+
+          <p class="visually-hidden" aria-live="polite"></p>
+        </section>
       </div>
-    </div>
+      <div class="case-meta shell"><p>原创 IP · AI 编程 · 1.0.1 已上架</p><a class="return" href="./#xteink">返回作品集</a></div>
+    </article>
   </main>
 
   <footer class="background-section" id="contact">

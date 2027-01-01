@@ -146,19 +146,10 @@ strong { font-weight: 600; }
 }
 .section-head > p, .auto-group-head p { max-width: 31rem; color: var(--muted); }
 .section-head h2 { flex: none; }
-.ip-heading, .ip-feature { display: grid; min-width: 0; }
-.ip-category { font-size: var(--detail); font-weight: 600; }
-.ip-heading > p:not(.ip-category) { color: var(--muted); }
-.ip-heading h1, .midila-project-intro h1 { font-size: var(--title); letter-spacing: -.018em; }
-
 .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 10px; color: var(--muted); font-size: var(--detail); line-height: 1.55; font-weight: 500; }
 .chain li + li::before { color: var(--line-strong); margin-inline-end: 9px; content: "·"; }
 
-.gallery { min-width: 0; }
-.gallery-toolbar, .gallery-controls { display: flex; align-items: center; }
-.gallery-toolbar { justify-content: space-between; gap: 9px; margin-bottom: 14px; }
-.gallery-controls { gap: 8px; }
-.gallery-controls button, .close-button {
+.close-button {
   display: grid;
   place-items: center;
   width: 44px;
@@ -170,22 +161,8 @@ strong { font-weight: 600; }
   color: var(--text);
   transition: background .25s, color .25s;
 }
-.gallery-controls button:not(:disabled):hover, .close-button:hover { background: var(--text); color: var(--surface); }
-.gallery-controls button:disabled { opacity: .43; }
-.gallery-controls i { width: .56rem; height: .56rem; border: solid currentColor; border-width: 1.65px 1.65px 0 0; transform: rotate(45deg) translate(-1px, 1px); }
-.gallery-controls [data-gallery-step="-1"] i { transform: rotate(225deg) translate(-1px, 1px); }
-.gallery-track {
-  position: relative;
-  display: flex;
-  gap: var(--slide-gap);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-}
-.gallery-track.is-dragging { cursor: grabbing; user-select: none; }
-.gallery-track.is-dragging button { cursor: grabbing; }
-.gallery-slide { flex: 0 0 var(--slide-width); min-width: 0; }
-.gallery-slide button, .photo-button {
+.close-button:hover { background: var(--text); color: var(--surface); }
+.photo-button {
   display: block;
   position: relative;
   width: 100%;
@@ -195,10 +172,7 @@ strong { font-weight: 600; }
   border-radius: var(--frame);
   background: var(--surface-deep);
 }
-.gallery-slide button:focus-visible { outline-offset: -4px; }
-.gallery-slide img { width: 100%; height: auto; aspect-ratio: 3 / 5; }
-.gallery-slide figcaption { color: var(--muted); font-size: var(--detail); }
-.gallery-slide[data-active] figcaption { color: var(--text); }
+.photo-button:focus-visible { outline-offset: -4px; }
 
 .inline-player {
   position: relative;
@@ -213,6 +187,33 @@ strong { font-weight: 600; }
 .inline-player > img { object-fit: cover; }
 .inline-player > iframe { position: absolute; inset: 0; }
 .vertical-player > img { object-fit: contain; }
+.vertical-player > iframe {
+  width: var(--player-size, 100%);
+  height: var(--player-size, 100%);
+  transform: scale(var(--player-scale, 1));
+  transform-origin: left top;
+}
+.inline-player.loading-player:not(:focus-within) iframe { opacity: 0; pointer-events: none; }
+.inline-player.loading-player:not(:focus-within)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: auto 14px 14px auto;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ffffff80;
+  border-top-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 1px #14244280;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inline-player.loading-player::after { animation: wait-player .8s linear infinite; }
+  @keyframes wait-player { to { transform: rotate(360deg); } }
+}
+.inline-player:focus-within iframe { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .inline-player iframe { transition: opacity .28s ease; }
+}
 .card-copy { display: grid; align-content: start; justify-items: start; gap: 10px; }
 .card-copy > p:not(.reel-stat) { color: var(--muted); }
 .reel-stat { color: var(--accent); font-size: var(--detail); line-height: 1.5; font-weight: 550; font-variant-numeric: tabular-nums; }
@@ -250,8 +251,6 @@ strong { font-weight: 600; }
   .mast-inner a { flex: 1; padding-inline: 0; font-size: .8125rem; min-height: 44px; }
   .section-head { margin-bottom: 30px; }
   .primary-link, .hero-contact { min-height: 45px; padding-inline: 19px; font-size: var(--body); }
-  .gallery-controls { gap: 6px; }
-  .gallery-controls button { width: 42px; height: 42px; }
   .quiet-link { font-size: var(--detail); }
 }
 @media (max-width: 350px) {
